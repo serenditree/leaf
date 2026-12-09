@@ -958,7 +958,7 @@
   dependencies:
     "@mapbox/point-geometry" "^1.1.0"
 
-"@maplibre/ngx-maplibre-gl@^22.3.1":
+"@maplibre/ngx-maplibre-gl@^22.3.3":
   version "22.3.3"
   resolved "https://registry.yarnpkg.com/@maplibre/ngx-maplibre-gl/-/ngx-maplibre-gl-22.3.3.tgz#c3196e49e3faa6352db7285e9042d3de560d1330"
   integrity sha512-rIkPz20tMmHjYpmDx3/MPR1imqvthfNysF7QchwB/KolRGc8B0RLle4Q4kexgC4voWLewZbeOrzAAqGPwQl1lA==
@@ -5339,7 +5339,7 @@ typeface-quicksand@^1.1.13:
   resolved "https://registry.npmjs.org/typeface-quicksand/-/typeface-quicksand-1.1.13.tgz"
   integrity sha512-sStzisPEpHfgPDE7EQvaDj9j5kxF56xeJgVc/8F2cchmI1IeuQ5ZE3ufTchSSpKbGRddgjgfWGUyjb7RqtJORA==
 
-typescript-eslint@^8.74.0:
+typescript-eslint@^8.75.0:
   version "8.75.0"
   resolved "https://registry.yarnpkg.com/typescript-eslint/-/typescript-eslint-8.75.0.tgz#e4400528636b9e462427e248633e77af3999e184"
   integrity sha512-78XFXqlBBqxVTIeaGGx4bRah1MR7c+QOofHwMYbb7stqu81k1ZN05e9/jF6LocJO79iYbh8omJieVyybXbYmzQ==
