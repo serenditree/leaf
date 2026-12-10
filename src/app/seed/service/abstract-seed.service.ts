@@ -1,7 +1,7 @@
 import {HTTP_STATUS} from '../../utils/st-const';
 import {AbstractSeed} from '../model/abstract-seed';
 import {FilterService} from '../../search/service/filter.service';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
 import {LngLatBounds} from 'maplibre-gl';
 import {MessageService} from '../../ui/message/service/message.service';
@@ -196,14 +196,10 @@ export class AbstractSeedService<T extends AbstractSeed> {
     }
 
     private waterOrPrune(seed: Seed, waterOrPrune: 'water' | 'prune'): Observable<boolean> {
-        let params = null;
-        if (seed.gardenId) {
-            params = new HttpParams().append('garden', seed.gardenId);
-        }
 
         return new Observable((observer) => {
             this._http
-                .get<void>(StMaple.joinUrl(this._api, waterOrPrune, seed.id), {observe: 'response', params: params ?? undefined})
+                .get<void>(StMaple.joinUrl(this._api, waterOrPrune, seed.id), {observe: 'response'})
                 .subscribe({
                     next: () => {
                         console.log(`Successfully ${waterOrPrune}ed ${this._type} ${seed.id}`);

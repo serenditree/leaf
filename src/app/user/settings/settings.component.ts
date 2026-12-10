@@ -2,11 +2,11 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
 import {ConfirmComponent} from '../../ui/confirm/confirm/confirm.component';
 import {FenceService} from '../../fence/service/fence.service';
-import {Issuer} from '../model/issuer';
 import {MatDialog} from '@angular/material/dialog';
 import {Subscription} from 'rxjs';
 import {UntypedFormControl, Validators} from '@angular/forms';
 import {UserService} from '../service/user.service';
+import {VerificationProvider} from '../../fence/model/verification';
 import {environment} from '../../../environments/environment';
 
 @Component(
@@ -27,46 +27,44 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
     private _queryParamsSubscription!: Subscription;
 
-    public countryControl = new UntypedFormControl('AT', Validators.required);
-    public countries: Issuer[] = [
-        {
-            code: 'at',
-            enabled: true
-        },
-        {
-            code: 'de',
-            enabled: true
-        },
-        {
-            code: 'ch',
-            enabled: false
-        }
-    ];
+    public countryControl = new UntypedFormControl(null, Validators.required);
+    public providers: VerificationProvider[] = [];
     public includeContributions = false;
 
     ngOnInit(): void {
         this._queryParamsSubscription = this._route.queryParams.subscribe((params) => {
-            if (params.oidc) {
+            // Redirect from the ID provider: with code and state, or with an error.
+            if (params.code || params.error) {
+                // Removes the authorization code from the address bar and the history.
                 void this._router.navigate([], {
                     relativeTo: this._route,
-                    queryParams: {oidc: null},
-                    queryParamsHandling: 'merge',
+                    queryParams: {},
                     replaceUrl: true
                 });
-                this._fenceService.verify(params.oidc);
+                if (params.code && params.state) {
+                    this._fenceService.verify(String(params.code), String(params.state));
+                } else {
+                    this._fenceService.cancelVerification(String(params.error));
+                }
             }
         });
-        this.countryControl.setValue(this.countries[0].code);
+        if (!this.isVerified) {
+            this._fenceService.retrieveVerificationProviders().subscribe({
+                next: (providers) => {
+                    this.providers = providers;
+                    if (providers.length > 0) {
+                        this.countryControl.setValue(providers[0].country);
+                    }
+                },
+                error: (error) => {
+                    console.error(error);
+                }
+            });
+        }
     }
 
     ngOnDestroy(): void {
         this._queryParamsSubscription.unsubscribe();
-    }
-
-    get verifyCallback(): string {
-        return environment.API_BASE_URL_USER
-               + '/verify/callback/' + String(this.countryControl.value)
-               + '?id=' + String(this._fenceService.getUserId());
     }
 
     get isVerified(): boolean {
@@ -75,6 +73,13 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
     get isProduction(): boolean {
         return environment.production;
+    }
+
+    public verify(): void {
+        const provider = this.providers.find((candidate) => candidate.country === this.countryControl.value);
+        if (provider) {
+            void this._fenceService.requestVerification(provider);
+        }
     }
 
     public delete(): void {

@@ -10,6 +10,7 @@ import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
 import {StMaple} from '../../utils/st-maple';
 import {StOak} from '../../utils/st-oak';
 import {UiResponse} from '../../ui/model/ui-response';
+import {PendingVerification, Verification, VerificationProvider} from '../model/verification';
 import {environment} from '../../../environments/environment';
 
 @Injectable({providedIn: 'root'})
@@ -23,7 +24,6 @@ export class FenceService {
     public static readonly USERNAME_KEY = X_HTTP_HEADERS.USERNAME;
     public static readonly EMAIL_KEY = X_HTTP_HEADERS.EMAIL;
     public static readonly PASSWORD_KEY = X_HTTP_HEADERS.PASSWORD;
-    public static readonly VERIFICATION_KEY = X_HTTP_HEADERS.VERIFICATION;
     public static readonly VERIFIED_KEY = X_HTTP_HEADERS.VERIFIED;
     public static readonly TOKEN_KEY = HTTP_HEADERS.AUTHORIZATION;
     public static readonly AUTHENTICATE_KEY = HTTP_HEADERS.WWW_AUTHENTICATE;
@@ -33,6 +33,8 @@ export class FenceService {
     private static readonly BASE_URL_SEED_AUTH = StMaple.joinUrl(environment.API_BASE_URL_SEED, 'auth');
     private static readonly BASE_URL_POLL_AUTH = StMaple.joinUrl(environment.API_BASE_URL_POLL, 'auth');
     private static readonly USER_GARDEN_LANDING_PATH = '/user/garden';
+    private static readonly VERIFICATION_PATH = '/user/settings';
+    private static readonly PENDING_VERIFICATION_KEY = 'st-verification';
 
     private static readonly GREETING = new StGreetingPipe();
 
@@ -83,6 +85,41 @@ export class FenceService {
      * Sign up for new users.
      * @param principal with minimal authentication data.
      */
+    private static _randomString(): string {
+        return FenceService._base64Url(crypto.getRandomValues(new Uint8Array(32)));
+    }
+
+    private static async _codeChallenge(codeVerifier: string): Promise<string> {
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+
+        return FenceService._base64Url(new Uint8Array(digest));
+    }
+
+    private static _base64Url(bytes: Uint8Array): string {
+        return btoa(String.fromCharCode(...bytes))
+            .replace(/\+/g, '-')
+            .replace(/\//g, '_')
+            .replace(/=+$/, '');
+    }
+
+    /**
+     * Returns the verification this tab started and forgets it, so it can only be completed once.
+     */
+    private static _takePendingVerification(): PendingVerification | null {
+        let pendingVerification: PendingVerification | null = null;
+        const item = sessionStorage.getItem(FenceService.PENDING_VERIFICATION_KEY);
+        sessionStorage.removeItem(FenceService.PENDING_VERIFICATION_KEY);
+        if (item !== null) {
+            try {
+                pendingVerification = JSON.parse(item) as PendingVerification;
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        return pendingVerification;
+    }
+
     public signUp(principal: Principal): Observable<UiResponse> {
 
         return this._authenticate(
@@ -142,31 +179,105 @@ export class FenceService {
         }
     }
 
-    public verify(oidc: string): void {
-        const verificationInfo: Record<string, string> = {};
-        verificationInfo[FenceService.VERIFICATION_KEY] = oidc;
-        const verificationHeader: HttpHeaders = new HttpHeaders(verificationInfo);
-        this._http
-            .put<void>(
-                StMaple.joinUrl(FenceService.BASE_URL_USER, 'verify'),
-                null,
-                {observe: 'response', headers: verificationHeader}
-            )
-            .subscribe({
-                next: (response) => {
-                    if (response.ok) {
-                        this._messageService.info('Verified!');
-                        const token = response.headers.get(FenceService.TOKEN_KEY);
-                        const verified = response.headers.get(FenceService.VERIFIED_KEY);
-                        localStorage.setItem(FenceService.TOKEN_KEY, token ?? '');
-                        localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
+    public retrieveVerificationProviders(): Observable<VerificationProvider[]> {
+        return this._http.get<VerificationProvider[]>(
+            StMaple.joinUrl(FenceService.BASE_URL_USER, 'verify', 'providers')
+        );
+    }
+
+    /**
+     * Starts the OIDC authorization code flow with PKCE at the ID provider of a country. State, nonce and code
+     * verifier stay in the session storage of this tab: only this tab can complete the verification, and the
+     * authorization code is useless without the code verifier.
+     * @param provider ID provider of the selected country.
+     */
+    public async requestVerification(provider: VerificationProvider): Promise<void> {
+        try {
+            const pendingVerification: PendingVerification = {
+                country: provider.country,
+                state: FenceService._randomString(),
+                nonce: FenceService._randomString(),
+                codeVerifier: FenceService._randomString(),
+                redirectUri: window.location.origin + FenceService.VERIFICATION_PATH
+            };
+            const authorizationUrl = new URL(provider.authorizationEndpoint);
+            authorizationUrl.searchParams.set('response_type', 'code');
+            authorizationUrl.searchParams.set('client_id', provider.clientId);
+            authorizationUrl.searchParams.set('redirect_uri', pendingVerification.redirectUri);
+            authorizationUrl.searchParams.set('scope', provider.scope);
+            authorizationUrl.searchParams.set('state', pendingVerification.state);
+            authorizationUrl.searchParams.set('nonce', pendingVerification.nonce);
+            authorizationUrl.searchParams.set(
+                'code_challenge',
+                await FenceService._codeChallenge(pendingVerification.codeVerifier)
+            );
+            authorizationUrl.searchParams.set('code_challenge_method', 'S256');
+
+            sessionStorage.setItem(FenceService.PENDING_VERIFICATION_KEY, JSON.stringify(pendingVerification));
+            window.location.assign(authorizationUrl.toString());
+        } catch (error) {
+            // Eg no secure context (HTTPS or localhost) for the Web Crypto API.
+            this._messageService.error('Verification failed.');
+            console.error(error);
+        }
+    }
+
+    /**
+     * Completes the verification with the authorization code from the ID provider. Codes for verifications this tab
+     * did not start are ignored.
+     * @param code Authorization code.
+     * @param state State from the authorization request.
+     */
+    public verify(code: string, state: string): void {
+        const pendingVerification = FenceService._takePendingVerification();
+
+        if (pendingVerification === null || pendingVerification.state !== state) {
+            this._messageService.error('Verification failed.');
+            console.warn('Verification was not started in this tab.');
+        } else {
+            const verification: Verification = {
+                country: pendingVerification.country,
+                code: code,
+                codeVerifier: pendingVerification.codeVerifier,
+                redirectUri: pendingVerification.redirectUri,
+                nonce: pendingVerification.nonce
+            };
+            this._http
+                .put<void>(
+                    StMaple.joinUrl(FenceService.BASE_URL_USER, 'verify'),
+                    verification,
+                    {observe: 'response'}
+                )
+                .subscribe({
+                    next: (response) => {
+                        if (response.ok) {
+                            this._messageService.info('Verified!');
+                            const token = response.headers.get(FenceService.TOKEN_KEY);
+                            const verified = response.headers.get(FenceService.VERIFIED_KEY);
+                            localStorage.setItem(FenceService.TOKEN_KEY, token ?? '');
+                            localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
+                        }
+                    },
+                    error: (error: HttpErrorResponse) => {
+                        this._messageService.error(
+                            error.status === HTTP_STATUS.CONFLICT
+                                ? 'This ID has already been used for a verification.'
+                                : 'Verification failed.'
+                        );
+                        console.error(error);
                     }
-                },
-                error: (error) => {
-                    this._messageService.error('Verification failed.');
-                    console.log(error);
-                }
-            });
+                });
+        }
+    }
+
+    /**
+     * Ends a verification the ID provider did not complete, eg because the user cancelled it.
+     * @param error Error code from the ID provider.
+     */
+    public cancelVerification(error: string): void {
+        FenceService._takePendingVerification();
+        this._messageService.error('Verification cancelled.');
+        console.warn(`Verification ended by the ID provider: ${error}`);
     }
 
     public verified(): boolean {
