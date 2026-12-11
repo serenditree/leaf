@@ -1,15 +1,14 @@
 import {Component, Input, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
+import {NgClass} from '@angular/common';
 
-@Component(
-    {
-        selector: 'st-nav-container',
-        templateUrl: './nav-container.component.html',
-        styleUrls: ['./nav-container.component.scss'],
-        encapsulation: ViewEncapsulation.None,
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-nav-container',
+    templateUrl: './nav-container.component.html',
+    styleUrls: ['./nav-container.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgClass]
+})
 export class NavContainerComponent {
 
     private _responsive = true;

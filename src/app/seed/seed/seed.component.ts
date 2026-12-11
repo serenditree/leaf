@@ -1,5 +1,5 @@
 import {AbstractSeedComponent} from './abstract-seed.component';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {FenceType} from '../../fence/model/fence-type.enum';
@@ -12,16 +12,34 @@ import {SeedService} from '../service/seed.service';
 import {SeedType} from '../model/seed-type.enum';
 import {Seed} from '../model/seed';
 import {Subscription} from 'rxjs';
+import {MenuSubComponent} from '../../ui/menu/menu-sub/menu-sub.component';
+import {NavContainerComponent} from '../../ui/nav/nav-container/nav-container.component';
+import {NavItemComponent} from '../../ui/nav/nav-item/nav-item.component';
+import {MenuFabDialComponent} from '../../ui/menu/menu-fab-dial/menu-fab-dial.component';
+import {JsonComponent} from '../../utils/dev/json/json.component';
+import {ChartComponent} from '../../poll/chart/chart.component';
+import {SeedListComponent} from '../seed-list/seed-list/seed-list.component';
+import {DatePipe} from '@angular/common';
+import {StTagsPipe} from '../../utils/pipes/st-tags.pipe';
 
-@Component(
-    {
-        selector: 'st-seed',
-        templateUrl: './seed.component.html',
-        styleUrls: ['./seed.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-seed',
+    templateUrl: './seed.component.html',
+    styleUrls: ['./seed.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        MenuSubComponent,
+        NavContainerComponent,
+        NavItemComponent,
+        MenuFabDialComponent,
+        JsonComponent,
+        ChartComponent,
+        RouterLink,
+        SeedListComponent,
+        DatePipe,
+        StTagsPipe
+    ]
+})
 export class SeedComponent extends AbstractSeedComponent<Seed> implements OnInit, OnDestroy {
     protected _route: ActivatedRoute;
     protected _mapService: MapService;

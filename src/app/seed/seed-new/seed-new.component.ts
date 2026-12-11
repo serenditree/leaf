@@ -3,22 +3,24 @@ import {Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy} from '@an
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
 import {Location} from '@angular/common';
 import {MapService} from '../../map/service/map.service';
-import {MatSlideToggleChange} from '@angular/material/slide-toggle';
+import {MatSlideToggleChange, MatSlideToggle} from '@angular/material/slide-toggle';
 import {SeedService} from '../service/seed.service';
 import {Seed} from '../model/seed';
 import {StOak} from '../../utils/st-oak';
-import {UntypedFormArray, UntypedFormBuilder} from '@angular/forms';
+import {UntypedFormArray, UntypedFormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {finalize} from 'rxjs/operators';
+import {SeedNewBaseComponent} from '../seed-new-base/seed-new-base.component';
+import {ToggleComponent} from '../../ui/toggle/toggle/toggle.component';
+import {PollNewComponent} from '../../poll/poll-new/poll-new.component';
+import {MatButton} from '@angular/material/button';
 
-@Component(
-    {
-        selector: 'st-seed-new',
-        templateUrl: './seed-new.component.html',
-        styleUrls: ['./seed-new.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-seed-new',
+    templateUrl: './seed-new.component.html',
+    styleUrls: ['./seed-new.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ReactiveFormsModule, SeedNewBaseComponent, ToggleComponent, PollNewComponent, MatSlideToggle, MatButton]
+})
 export class SeedNewComponent extends AbstractSeedNewComponent<Seed> implements OnInit, OnDestroy {
     protected _location: Location;
     protected _mapService: MapService;

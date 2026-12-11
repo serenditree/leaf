@@ -1,15 +1,16 @@
 import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
-import {IsActiveMatchOptions} from '@angular/router';
+import {IsActiveMatchOptions, RouterLinkActive, RouterLink} from '@angular/router';
+import {NgClass} from '@angular/common';
+import {MatIcon} from '@angular/material/icon';
+import {MatMiniFabButton} from '@angular/material/button';
 
-@Component(
-    {
-        selector: 'st-nav-item',
-        templateUrl: './nav-item.component.html',
-        styleUrls: ['./nav-item.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-nav-item',
+    templateUrl: './nav-item.component.html',
+    styleUrls: ['./nav-item.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLinkActive, RouterLink, NgClass, MatIcon, MatMiniFabButton]
+})
 export class NavItemComponent {
     private _text!: string;
     private _textUnderline!: false;

@@ -6,15 +6,13 @@ import {Garden} from '../../model/garden';
 import {MapService} from '../../../map/service/map.service';
 import {Subscription} from 'rxjs';
 
-@Component(
-    {
-        selector: 'st-garden-list',
-        templateUrl: './garden-list.component.html',
-        styleUrls: ['./garden-list.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-garden-list',
+    templateUrl: './garden-list.component.html',
+    styleUrls: ['./garden-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [GardenListItemComponent]
+})
 export class GardenListComponent extends AbstractList<Garden> implements OnInit, OnDestroy {
     private readonly _gardenService = inject(GardenService);
     private readonly _mapService = inject(MapService);

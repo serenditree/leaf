@@ -3,16 +3,19 @@ import {FenceService} from '../../../fence/service/fence.service';
 import {MenuService} from '../service/menu.service';
 import {SearchService} from '../../../search/service/search.service';
 import {Subscription} from 'rxjs';
+import {MenuMainComponent} from '../menu-main/menu-main.component';
+import {NavItemComponent} from '../../nav/nav-item/nav-item.component';
+import {RouterLink} from '@angular/router';
+import {SearchComponent} from '../../../search/search/search.component';
+import {FilterComponent} from '../../../search/filter/filter.component';
 
-@Component(
-    {
-        selector: 'st-menu-mobile',
-        templateUrl: './menu-mobile.component.html',
-        styleUrls: ['./menu-mobile.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-menu-mobile',
+    templateUrl: './menu-mobile.component.html',
+    styleUrls: ['./menu-mobile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MenuMainComponent, NavItemComponent, RouterLink, SearchComponent, FilterComponent]
+})
 export class MenuMobileComponent implements OnInit, OnDestroy {
     private readonly _fenceService = inject(FenceService);
     private readonly _menuService = inject(MenuService);

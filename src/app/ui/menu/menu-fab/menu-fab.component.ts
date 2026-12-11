@@ -1,17 +1,17 @@
 import {Component, Input, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FilterService} from '../../../search/service/filter.service';
-import {Location} from '@angular/common';
+import {Location, NgClass} from '@angular/common';
 import {MenuService} from '../service/menu.service';
+import {MatMiniFabButton} from '@angular/material/button';
+import {MatIcon} from '@angular/material/icon';
 
-@Component(
-    {
-        selector: 'st-menu-fab',
-        templateUrl: './menu-fab.component.html',
-        styleUrls: ['./menu-fab.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-menu-fab',
+    templateUrl: './menu-fab.component.html',
+    styleUrls: ['./menu-fab.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatMiniFabButton, NgClass, MatIcon]
+})
 export class MenuFabComponent {
     private readonly _menuService = inject(MenuService);
     private readonly _filterService = inject(FilterService);

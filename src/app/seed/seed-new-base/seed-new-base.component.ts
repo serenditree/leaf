@@ -5,18 +5,37 @@ import {MapService} from '../../map/service/map.service';
 import {Observable, Subscription} from 'rxjs';
 import {SearchService} from '../../search/service/search.service';
 import {StOak} from '../../utils/st-oak';
-import {UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import {UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
 import {debounceTime} from 'rxjs/operators';
+import {MatFormField, MatLabel, MatInput, MatError, MatSuffix} from '@angular/material/input';
+import {MatTooltip} from '@angular/material/tooltip';
+import {MatAutocompleteTrigger, MatAutocomplete, MatOption} from '@angular/material/autocomplete';
+import {MatIcon} from '@angular/material/icon';
+import {AsyncPipe} from '@angular/common';
+import {StHighlightPipe} from '../../utils/pipes/st-highlight.pipe';
 
-@Component(
-    {
-        selector: 'st-seed-new-base',
-        templateUrl: './seed-new-base.component.html',
-        styleUrls: ['./seed-new-base.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-seed-new-base',
+    templateUrl: './seed-new-base.component.html',
+    styleUrls: ['./seed-new-base.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        ReactiveFormsModule,
+        MatFormField,
+        MatLabel,
+        MatInput,
+        MatTooltip,
+        MatError,
+        CdkTextareaAutosize,
+        MatAutocompleteTrigger,
+        MatIcon,
+        MatSuffix,
+        MatAutocomplete,
+        MatOption,
+        AsyncPipe,
+        StHighlightPipe
+    ]
+})
 export class SeedNewBaseComponent implements OnInit, OnDestroy {
     private readonly _mapService = inject(MapService);
     private readonly _searchService = inject(SearchService);

@@ -2,17 +2,29 @@ import {HTTP_HEADERS, HTTP_STATUS} from '../../st-const';
 import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
 import {DevService} from '../service/dev.service';
 import {Pair} from '../../model/pair';
-import {UntypedFormControl, Validators} from '@angular/forms';
+import {UntypedFormControl, Validators, ReactiveFormsModule} from '@angular/forms';
+import {MatFormField, MatLabel, MatInput} from '@angular/material/input';
+import {MatSelect} from '@angular/material/select';
+import {MatOption} from '@angular/material/autocomplete';
+import {MatButton} from '@angular/material/button';
+import {StRegexReplacePipe} from '../../pipes/st-regex-replace.pipe';
 
-@Component(
-    {
-        selector: 'st-tool',
-        templateUrl: './tools.component.html',
-        styleUrls: ['./tools.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-tool',
+    templateUrl: './tools.component.html',
+    styleUrls: ['./tools.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        MatFormField,
+        MatLabel,
+        MatSelect,
+        ReactiveFormsModule,
+        MatOption,
+        MatInput,
+        MatButton,
+        StRegexReplacePipe
+    ]
+})
 export class ToolsComponent {
     private readonly _devService = inject(DevService);
 

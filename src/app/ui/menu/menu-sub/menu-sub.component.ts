@@ -4,19 +4,21 @@ import {FenceService} from '../../../fence/service/fence.service';
 import {FilterService} from '../../../search/service/filter.service';
 import {LayoutService} from '../../layout/service/layout.service';
 import {MenuService} from '../service/menu.service';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {SearchService} from '../../../search/service/search.service';
+import {MenuComponent} from '../menu/menu.component';
+import {NgClass} from '@angular/common';
+import {NavContainerComponent} from '../../nav/nav-container/nav-container.component';
+import {NavItemComponent} from '../../nav/nav-item/nav-item.component';
 
-@Component(
-    {
-        selector: 'st-menu-sub',
-        templateUrl: './menu-sub.component.html',
-        styleUrls: ['./menu-sub.component.scss'],
-        encapsulation: ViewEncapsulation.None,
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-menu-sub',
+    templateUrl: './menu-sub.component.html',
+    styleUrls: ['./menu-sub.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MenuComponent, NgClass, NavContainerComponent, NavItemComponent, RouterLink]
+})
 export class MenuSubComponent {
     private readonly _router = inject(Router);
     private readonly _searchService = inject(SearchService);

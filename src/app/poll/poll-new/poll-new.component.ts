@@ -1,15 +1,16 @@
 import {Component, Input, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
-import {AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import {AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
+import {MatTooltip} from '@angular/material/tooltip';
+import {MatIcon} from '@angular/material/icon';
+import {MatFormField, MatLabel, MatInput, MatError, MatSuffix} from '@angular/material/input';
 
-@Component(
-    {
-        selector: 'st-poll-new',
-        templateUrl: './poll-new.component.html',
-        styleUrls: ['./poll-new.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-poll-new',
+    templateUrl: './poll-new.component.html',
+    styleUrls: ['./poll-new.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ReactiveFormsModule, MatTooltip, MatIcon, MatFormField, MatLabel, MatInput, MatError, MatSuffix]
+})
 export class PollNewComponent implements OnInit {
     private readonly _formBuilder = inject(UntypedFormBuilder);
 

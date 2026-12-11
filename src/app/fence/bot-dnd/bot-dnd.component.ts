@@ -1,15 +1,13 @@
-import {CdkDragDrop, moveItemInArray} from '@angular/cdk/drag-drop';
+import {CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag} from '@angular/cdk/drag-drop';
 import {Component, EventEmitter, Output, ChangeDetectionStrategy} from '@angular/core';
 
-@Component(
-    {
-        selector: 'st-dnd',
-        templateUrl: './bot-dnd.component.html',
-        styleUrls: ['./bot-dnd.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-dnd',
+    templateUrl: './bot-dnd.component.html',
+    styleUrls: ['./bot-dnd.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [CdkDropList, CdkDrag]
+})
 export class BotDndComponent {
 
     private readonly _onTuring = new EventEmitter<boolean>();

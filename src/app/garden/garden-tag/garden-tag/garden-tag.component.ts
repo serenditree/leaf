@@ -3,16 +3,15 @@ import {GardenTagPrintComponent} from '../garden-tag-print/garden-tag-print.comp
 import {Garden} from '../../model/garden';
 import {MatDialog} from '@angular/material/dialog';
 import {environment} from '../../../../environments/environment';
+import {QRCodeComponent} from 'angularx-qrcode';
 
-@Component(
-    {
-        selector: 'st-garden-tag',
-        templateUrl: './garden-tag.component.html',
-        styleUrls: ['./garden-tag.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-garden-tag',
+    templateUrl: './garden-tag.component.html',
+    styleUrls: ['./garden-tag.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [QRCodeComponent]
+})
 export class GardenTagComponent implements OnInit {
     private readonly _gardenTagPrintDialog = inject(MatDialog);
 

@@ -18,15 +18,13 @@ import {SeedService} from '../../service/seed.service';
 import {Seed} from '../../model/seed';
 import {Subscription} from 'rxjs';
 
-@Component(
-    {
-        selector: 'st-seed-list',
-        templateUrl: './seed-list.component.html',
-        styleUrls: ['./seed-list.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-seed-list',
+    templateUrl: './seed-list.component.html',
+    styleUrls: ['./seed-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [SeedListItemComponent]
+})
 export class SeedListComponent extends AbstractList<Seed> implements OnInit, OnDestroy {
     private readonly _seedService = inject(SeedService);
     private readonly _mapService = inject(MapService);

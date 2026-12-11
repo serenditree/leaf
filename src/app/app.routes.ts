@@ -3,8 +3,7 @@ import {FenceGuard, FenceGuardChild} from './fence/feature/fence.guard';
 import {GardenComponent} from './garden/garden/garden.component';
 import {GardenListComponent} from './garden/garden-list/garden-list/garden-list.component';
 import {GardenNewComponent} from './garden/garden-new/garden-new.component';
-import {NgModule} from '@angular/core';
-import {RouterModule, Routes} from '@angular/router';
+import {Routes} from '@angular/router';
 import {SeedComponent} from './seed/seed/seed.component';
 import {SeedListComponent} from './seed/seed-list/seed-list/seed-list.component';
 import {SeedNewComponent} from './seed/seed-new/seed-new.component';
@@ -14,7 +13,7 @@ import {SignInComponent} from './fence/sign-in/sign-in.component';
 import {SignUpComponent} from './fence/sign-up/sign-up.component';
 import {UserComponent} from './user/user/user.component';
 
-const routes: Routes = [
+export const routes: Routes = [
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //  HOME
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -139,12 +138,3 @@ const routes: Routes = [
         }
     }
 ];
-
-@NgModule(
-    {
-        imports: [RouterModule.forRoot(routes, {})],
-        exports: [RouterModule]
-    }
-)
-export class AppRoutingModule {
-}

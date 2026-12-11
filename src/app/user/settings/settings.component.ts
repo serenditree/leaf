@@ -4,20 +4,23 @@ import {ConfirmComponent} from '../../ui/confirm/confirm/confirm.component';
 import {FenceService} from '../../fence/service/fence.service';
 import {MatDialog} from '@angular/material/dialog';
 import {Subscription} from 'rxjs';
-import {UntypedFormControl, Validators} from '@angular/forms';
+import {UntypedFormControl, Validators, ReactiveFormsModule, FormsModule} from '@angular/forms';
 import {UserService} from '../service/user.service';
 import {VerificationProvider} from '../../fence/model/verification';
 import {environment} from '../../../environments/environment';
+import {MatButton} from '@angular/material/button';
+import {MatCheckbox} from '@angular/material/checkbox';
+import {MatFormField} from '@angular/material/input';
+import {MatSelect} from '@angular/material/select';
+import {MatOption} from '@angular/material/autocomplete';
 
-@Component(
-    {
-        selector: 'st-settings',
-        templateUrl: './settings.component.html',
-        styleUrls: ['./settings.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-settings',
+    templateUrl: './settings.component.html',
+    styleUrls: ['./settings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatButton, MatCheckbox, ReactiveFormsModule, FormsModule, MatFormField, MatSelect, MatOption]
+})
 export class SettingsComponent implements OnInit, OnDestroy {
     private readonly _route = inject(ActivatedRoute);
     private readonly _router = inject(Router);

@@ -3,16 +3,16 @@ import {Component, Input, OnDestroy, OnInit, inject, ChangeDetectionStrategy} fr
 import {IndicatorService} from '../service/indicator.service';
 import {Router} from '@angular/router';
 import {Subscription} from 'rxjs';
+import {MatTooltip} from '@angular/material/tooltip';
+import {NgClass} from '@angular/common';
 
-@Component(
-    {
-        selector: 'st-indicator',
-        templateUrl: './indicator.component.html',
-        styleUrls: ['./indicator.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-indicator',
+    templateUrl: './indicator.component.html',
+    styleUrls: ['./indicator.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatTooltip, NgClass]
+})
 export class IndicatorComponent implements OnInit, OnDestroy {
     private readonly _indicator = inject(IndicatorService);
     private readonly _router = inject(Router);

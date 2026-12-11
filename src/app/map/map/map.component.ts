@@ -22,19 +22,20 @@ import {Seed} from '../../seed/model/seed';
 import {Subscription} from 'rxjs';
 import {bbox, bezierSpline, lineString} from '@turf/turf';
 import {environment} from '../../../environments/environment';
+import {IndicatorComponent} from '../../ui/indicator/indicator/indicator.component';
+import {MatTooltip} from '@angular/material/tooltip';
+import {FilterComponent} from '../../search/filter/filter.component';
 
 setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString());
 
-@Component(
-    {
-        selector: 'st-map',
-        templateUrl: './map.component.html',
-        styleUrls: ['./map.component.scss'],
-        encapsulation: ViewEncapsulation.None, // styles for markers in MarkerService
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-map',
+    templateUrl: './map.component.html',
+    styleUrls: ['./map.component.scss'],
+    encapsulation: ViewEncapsulation.None, // styles for markers in MarkerService
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [IndicatorComponent, MatTooltip, FilterComponent]
+})
 export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     private readonly _mapService = inject(MapService);
     private readonly _searchService = inject(SearchService);

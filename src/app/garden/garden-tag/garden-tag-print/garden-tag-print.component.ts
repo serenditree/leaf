@@ -2,16 +2,15 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
 import {Garden} from '../../model/garden';
 import {LayoutService} from '../../../ui/layout/service/layout.service';
+import {GardenTagComponent} from '../garden-tag/garden-tag.component';
 
-@Component(
-    {
-        selector: 'st-garden-tag-print',
-        templateUrl: './garden-tag-print.component.html',
-        styleUrls: ['./garden-tag-print.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-garden-tag-print',
+    templateUrl: './garden-tag-print.component.html',
+    styleUrls: ['./garden-tag-print.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [GardenTagComponent]
+})
 export class GardenTagPrintComponent {
     private readonly _layoutService = inject(LayoutService);
     private readonly _dialogRef = inject<MatDialogRef<GardenTagPrintComponent>>(MatDialogRef);

@@ -1,17 +1,17 @@
 import {EXACT_MATCH_FALSE, EXACT_MATCH_TRUE} from '../../../utils/st-const';
 import {Component, Input, inject, ChangeDetectionStrategy} from '@angular/core';
 import {LayoutService} from '../../layout/service/layout.service';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
+import {NavContainerComponent} from '../../nav/nav-container/nav-container.component';
+import {NavItemComponent} from '../../nav/nav-item/nav-item.component';
 
-@Component(
-    {
-        selector: 'st-menu-main',
-        templateUrl: './menu-main.component.html',
-        styleUrls: ['./menu-main.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-menu-main',
+    templateUrl: './menu-main.component.html',
+    styleUrls: ['./menu-main.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NavContainerComponent, NavItemComponent, RouterLink]
+})
 export class MenuMainComponent {
     private readonly _layoutService = inject(LayoutService);
     private readonly _router = inject(Router);

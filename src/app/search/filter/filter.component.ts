@@ -1,22 +1,22 @@
 import {Component, HostListener, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {FilterService} from '../service/filter.service';
-import {MatRadioChange} from '@angular/material/radio';
-import {MatSlideToggleChange} from '@angular/material/slide-toggle';
+import {MatRadioChange, MatRadioGroup, MatRadioButton} from '@angular/material/radio';
+import {MatSlideToggleChange, MatSlideToggle} from '@angular/material/slide-toggle';
 import {SearchService} from '../service/search.service';
 import {SeedFilter} from '../../seed/model/seed-filter';
 import {SeedSortingType} from '../../seed/model/seed-sorting-type.enum';
 import {StUtils} from '../../utils/st-utils';
+import {MatButton} from '@angular/material/button';
+import {StTagsPipe} from '../../utils/pipes/st-tags.pipe';
 
-@Component(
-    {
-        selector: 'st-filter',
-        templateUrl: './filter.component.html',
-        styleUrls: ['./filter.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-filter',
+    templateUrl: './filter.component.html',
+    styleUrls: ['./filter.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatSlideToggle, MatRadioGroup, MatRadioButton, MatButton, StTagsPipe]
+})
 export class FilterComponent {
     private readonly _filterService = inject(FilterService);
     private readonly _searchService = inject(SearchService);

@@ -1,10 +1,10 @@
 import {HTTP_STATUS} from '../../utils/st-const';
-import {AbstractControl, UntypedFormBuilder, ValidationErrors, Validators} from '@angular/forms';
+import {AbstractControl, UntypedFormBuilder, ValidationErrors, Validators, ReactiveFormsModule} from '@angular/forms';
 import {AbstractFenceComponent} from '../abstract/abstract-fence.component';
 import {Component, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FenceService} from '../service/fence.service';
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
-import {MatCheckboxChange} from '@angular/material/checkbox';
+import {MatCheckboxChange, MatCheckbox} from '@angular/material/checkbox';
 import {MessageService} from '../../ui/message/service/message.service';
 import {Observable, of, timer} from 'rxjs';
 import {Principal} from '../model/principal';
@@ -12,16 +12,34 @@ import {StMaple} from '../../utils/st-maple';
 import {StOak} from '../../utils/st-oak';
 import {UserService} from '../../user/service/user.service';
 import {finalize, map, switchMap} from 'rxjs/operators';
+import {MatFormField, MatLabel, MatInput, MatError, MatHint, MatSuffix} from '@angular/material/input';
+import {MatIcon} from '@angular/material/icon';
+import {BotDndComponent} from '../bot-dnd/bot-dnd.component';
+import {MatButton} from '@angular/material/button';
+import {TermsComponent} from '../../about/terms/terms.component';
+import {ContactComponent} from '../../about/contact/contact.component';
 
-@Component(
-    {
-        selector: 'st-sign-on',
-        templateUrl: './sign-up.component.html',
-        styleUrls: ['./sign-up.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-sign-on',
+    templateUrl: './sign-up.component.html',
+    styleUrls: ['./sign-up.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        ReactiveFormsModule,
+        MatFormField,
+        MatLabel,
+        MatInput,
+        MatError,
+        MatHint,
+        MatIcon,
+        MatSuffix,
+        BotDndComponent,
+        MatCheckbox,
+        MatButton,
+        TermsComponent,
+        ContactComponent
+    ]
+})
 export class SignUpComponent extends AbstractFenceComponent implements OnInit {
     private readonly _fenceService = inject(FenceService);
     private readonly _userService = inject(UserService);

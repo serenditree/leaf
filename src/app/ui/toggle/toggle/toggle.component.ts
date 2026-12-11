@@ -1,14 +1,13 @@
 import {Component, ElementRef, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {MatSlideToggle} from '@angular/material/slide-toggle';
 
-@Component(
-    {
-        selector: 'st-toggle',
-        templateUrl: './toggle.component.html',
-        styleUrls: ['./toggle.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-toggle',
+    templateUrl: './toggle.component.html',
+    styleUrls: ['./toggle.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatSlideToggle]
+})
 export class ToggleComponent {
 
     private _isActive = false;

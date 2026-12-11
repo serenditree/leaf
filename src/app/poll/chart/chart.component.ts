@@ -6,16 +6,18 @@ import {PollOption} from '../model/poll-option';
 import {PollService} from '../service/poll.service';
 import {Poll} from '../model/poll';
 import {StUtils} from '../../utils/st-utils';
+import {NgClass} from '@angular/common';
+import {MatRadioGroup, MatRadioButton} from '@angular/material/radio';
+import {ReactiveFormsModule, FormsModule} from '@angular/forms';
+import {MatButton} from '@angular/material/button';
 
-@Component(
-    {
-        selector: 'st-chart',
-        templateUrl: './chart.component.html',
-        styleUrls: ['./chart.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-chart',
+    templateUrl: './chart.component.html',
+    styleUrls: ['./chart.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgClass, MatRadioGroup, ReactiveFormsModule, FormsModule, MatRadioButton, MatButton]
+})
 export class ChartComponent implements OnInit {
     private readonly _pollService = inject(PollService);
     private readonly _fenceService = inject(FenceService);

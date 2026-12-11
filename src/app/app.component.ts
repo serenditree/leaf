@@ -9,16 +9,19 @@ import {Subscription, BehaviorSubject} from 'rxjs';
 import {UpdateService} from './worker/service/update.service';
 import {environment} from '../environments/environment';
 import {filter} from 'rxjs/operators';
+import {MenuTopComponent} from './ui/menu/menu-top/menu-top.component';
+import {MapComponent} from './map/map/map.component';
+import {MenuSubComponent} from './ui/menu/menu-sub/menu-sub.component';
+import {MenuMobileComponent} from './ui/menu/menu-mobile/menu-mobile.component';
+import {MenuFabComponent} from './ui/menu/menu-fab/menu-fab.component';
 
-@Component(
-    {
-        selector: 'st-root',
-        templateUrl: './app.component.html',
-        styleUrls: ['./app.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MenuTopComponent, MapComponent, MenuSubComponent, MenuMobileComponent, RouterOutlet, MenuFabComponent]
+})
 export class AppComponent implements AfterViewInit, OnDestroy {
     private readonly _updateService = inject(UpdateService);
 

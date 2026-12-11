@@ -1,17 +1,17 @@
 import {Component, OnDestroy, OnInit, ViewEncapsulation, inject, ChangeDetectionStrategy} from '@angular/core';
 import {MenuService} from '../service/menu.service';
 import {Subscription} from 'rxjs';
+import {MatMiniFabButton} from '@angular/material/button';
+import {MatIcon} from '@angular/material/icon';
 
-@Component(
-    {
-        selector: 'st-menu-fab-dial',
-        templateUrl: './menu-fab-dial.component.html',
-        styleUrls: ['./menu-fab-dial.component.scss'],
-        encapsulation: ViewEncapsulation.None,
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-menu-fab-dial',
+    templateUrl: './menu-fab-dial.component.html',
+    styleUrls: ['./menu-fab-dial.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatMiniFabButton, MatIcon]
+})
 export class MenuFabDialComponent implements OnInit, OnDestroy {
     private readonly _menuService = inject(MenuService);
 

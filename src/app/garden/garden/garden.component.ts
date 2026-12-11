@@ -1,5 +1,5 @@
 import {AbstractSeedComponent} from '../../seed/seed/abstract-seed.component';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {GardenService} from '../service/garden.service';
@@ -10,16 +10,26 @@ import {MessageService} from '../../ui/message/service/message.service';
 import {SeedFilter} from '../../seed/model/seed-filter';
 import {SeedService} from '../../seed/service/seed.service';
 import {SeedType} from '../../seed/model/seed-type.enum';
+import {MenuSubComponent} from '../../ui/menu/menu-sub/menu-sub.component';
+import {NavContainerComponent} from '../../ui/nav/nav-container/nav-container.component';
+import {NavItemComponent} from '../../ui/nav/nav-item/nav-item.component';
+import {GardenTagComponent} from '../garden-tag/garden-tag/garden-tag.component';
+import {SeedListComponent} from '../../seed/seed-list/seed-list/seed-list.component';
 
-@Component(
-    {
-        selector: 'st-garden',
-        templateUrl: './garden.component.html',
-        styleUrls: ['./garden.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-garden',
+    templateUrl: './garden.component.html',
+    styleUrls: ['./garden.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        MenuSubComponent,
+        NavContainerComponent,
+        NavItemComponent,
+        GardenTagComponent,
+        RouterLink,
+        SeedListComponent
+    ]
+})
 export class GardenComponent extends AbstractSeedComponent<Garden> implements OnInit, OnDestroy {
     protected _route: ActivatedRoute;
     protected _mapService: MapService;

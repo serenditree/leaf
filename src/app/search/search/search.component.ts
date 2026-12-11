@@ -4,19 +4,34 @@ import {MatOptionSelectionChange} from '@angular/material/core';
 import {SearchService} from '../service/search.service';
 import {StUtils} from '../../utils/st-utils';
 import {Subscription} from 'rxjs';
-import {UntypedFormControl} from '@angular/forms';
+import {UntypedFormControl, ReactiveFormsModule} from '@angular/forms';
 import {User} from '../../user/model/user';
 import {debounceTime, tap} from 'rxjs/operators';
+import {MatFormField, MatLabel, MatInput} from '@angular/material/input';
+import {MatAutocompleteTrigger, MatAutocomplete, MatOptgroup, MatOption} from '@angular/material/autocomplete';
+import {StFocusDirective} from '../../utils/directives/st-focus.directive';
+import {NgClass} from '@angular/common';
+import {StHighlightPipe} from '../../utils/pipes/st-highlight.pipe';
 
-@Component(
-    {
-        selector: 'st-search',
-        templateUrl: './search.component.html',
-        styleUrls: ['./search.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-search',
+    templateUrl: './search.component.html',
+    styleUrls: ['./search.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        MatFormField,
+        MatLabel,
+        MatInput,
+        ReactiveFormsModule,
+        MatAutocompleteTrigger,
+        StFocusDirective,
+        MatAutocomplete,
+        MatOptgroup,
+        NgClass,
+        MatOption,
+        StHighlightPipe
+    ]
+})
 export class SearchComponent implements OnInit, OnDestroy {
     private static readonly MAX_TOTAL_RESULTS = 10;
 

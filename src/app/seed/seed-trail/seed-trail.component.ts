@@ -1,16 +1,19 @@
 import {Component, ChangeDetectionStrategy, inject} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {Seed} from '../model/seed';
+import {MenuSubComponent} from '../../ui/menu/menu-sub/menu-sub.component';
+import {NavContainerComponent} from '../../ui/nav/nav-container/nav-container.component';
+import {NavItemComponent} from '../../ui/nav/nav-item/nav-item.component';
+import {RouterLink} from '@angular/router';
+import {SeedListComponent} from '../seed-list/seed-list/seed-list.component';
 
-@Component(
-    {
-        selector: 'st-seed-trail',
-        templateUrl: './seed-trail.component.html',
-        styleUrls: ['./seed-trail.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-seed-trail',
+    templateUrl: './seed-trail.component.html',
+    styleUrls: ['./seed-trail.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MenuSubComponent, NavContainerComponent, NavItemComponent, RouterLink, SeedListComponent]
+})
 export class SeedTrailComponent {
 
     private readonly _fenceService = inject(FenceService);

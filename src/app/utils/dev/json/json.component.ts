@@ -1,14 +1,16 @@
 import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
+import {MatIcon} from '@angular/material/icon';
+import {MatTooltip} from '@angular/material/tooltip';
+import {NgClass, JsonPipe} from '@angular/common';
+import {StEllipsisLinePipe} from '../../pipes/st-ellipsis-line.pipe';
 
-@Component(
-    {
-        selector: 'st-json',
-        templateUrl: './json.component.html',
-        styleUrls: ['./json.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-json',
+    templateUrl: './json.component.html',
+    styleUrls: ['./json.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatIcon, MatTooltip, NgClass, JsonPipe, StEllipsisLinePipe]
+})
 export class JsonComponent {
 
     private _object: any;

@@ -5,18 +5,19 @@ import {Garden} from '../model/garden';
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
 import {Location} from '@angular/common';
 import {MapService} from '../../map/service/map.service';
-import {UntypedFormGroup} from '@angular/forms';
+import {UntypedFormGroup, ReactiveFormsModule} from '@angular/forms';
 import {finalize} from 'rxjs/operators';
+import {SeedNewBaseComponent} from '../../seed/seed-new-base/seed-new-base.component';
+import {MatSlideToggle} from '@angular/material/slide-toggle';
+import {MatButton} from '@angular/material/button';
 
-@Component(
-    {
-        selector: 'st-garden-new',
-        templateUrl: './garden-new.component.html',
-        styleUrls: ['./garden-new.component.scss'],
-        changeDetection: ChangeDetectionStrategy.Eager,
-        standalone: false
-    }
-)
+@Component({
+    selector: 'st-garden-new',
+    templateUrl: './garden-new.component.html',
+    styleUrls: ['./garden-new.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ReactiveFormsModule, SeedNewBaseComponent, MatSlideToggle, MatButton]
+})
 export class GardenNewComponent extends AbstractSeedNewComponent<Garden> implements OnInit, OnDestroy {
     protected _location: Location;
     protected _mapService: MapService;
