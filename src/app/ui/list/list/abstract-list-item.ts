@@ -26,17 +26,17 @@ export abstract class AbstractListItem<T extends AbstractSeed> {
         return this._active;
     }
 
+    @Input()
+    set active(value: boolean) {
+        this._active = value;
+    }
+
     get maxWords(): number {
         return this._maxWords;
     }
 
     get maxLines(): number {
         return this._maxLines;
-    }
-
-    @Input()
-    set active(value: boolean) {
-        this._active = value;
     }
 
     @HostListener('click', ['$event'])

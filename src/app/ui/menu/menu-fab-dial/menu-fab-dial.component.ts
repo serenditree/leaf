@@ -37,7 +37,11 @@ export class MenuFabDialComponent implements OnInit, OnDestroy {
     }
 
     public toggleFab(): void {
-        this._fabToggleActive ? this._hideItems() : this._showItems();
+        if (this._fabToggleActive) {
+            this._hideItems();
+        } else {
+            this._showItems();
+        }
     }
 
     private _showItems(): void {

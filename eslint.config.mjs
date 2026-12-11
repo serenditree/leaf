@@ -1,8 +1,7 @@
 import {defineConfig} from 'eslint/config';
-
-const eslint = require("@eslint/js");
-const typescript = require("typescript-eslint");
-const angular = require("angular-eslint");
+import eslint from '@eslint/js';
+import typescript from 'typescript-eslint';
+import angular from 'angular-eslint';
 
 export default defineConfig(
     {
@@ -15,6 +14,8 @@ export default defineConfig(
         ],
         processor: angular.processInlineTemplates,
         rules: {
+            // Components keep ChangeDetectionStrategy.Eager: moving them to OnPush changes when views update.
+            "@angular-eslint/prefer-on-push-component-change-detection": "off",
             "@typescript-eslint/no-explicit-any": "warn",
             "@angular-eslint/no-output-on-prefix": "warn",
             "@angular-eslint/prefer-standalone": "warn",
