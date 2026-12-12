@@ -1,2 +1,8 @@
 <h2>{{ username | greeting }},</h2>
 <p>welcome to your personal garden.</p>
+
+<p>
+    You can download everything Serenditree stores about you, once a week: your account, your seeds, gardens and
+    polls, and what you watered, pruned or voted for, as JSON files in a zip archive.
+</p>
+<button (click)="exportData()" color="accent" mat-button>download your data</button>

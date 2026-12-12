@@ -314,7 +314,7 @@ export class FenceService {
 
             authorizedObservable = new Observable((observer) => {
                 this._http.get<void>(
-                    StMaple.joinUrl(FenceService._getEndpoint(fence), this._principal!.id, entityId, action),
+                    StMaple.joinUrl(FenceService._getEndpoint(fence), entityId, action),
                     {observe: 'response'}
                 ).subscribe({
                     next: () => {
