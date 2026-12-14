@@ -150,13 +150,7 @@
 ----------------------------------------------------------------------------------------------------------------------->
 <section>
     <h2>Branches</h2>
-    <st-nav-item [active]="true"
-                 [iconClassList]="['st-leaf-green']"
-                 [state]="seedState"
-                 icon="fa-leaf"
-                 routerLink="/seed"
-                 text="Branch it">
-    </st-nav-item>
+    <button [state]="seedState" color="accent" mat-button routerLink="/seed">Branch it</button>
     <st-seed-list emptyListMessage="No branches to this seed yet..."></st-seed-list>
 </section>
 

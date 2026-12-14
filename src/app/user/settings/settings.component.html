@@ -1,22 +1,18 @@
 <h1>Settings</h1>
 
-<h3>Delete Account</h3>
 <div class="section">
-    <button (click)="delete()" color="accent" mat-button>delete</button>&nbsp;&nbsp;
-    <mat-checkbox [(ngModel)]="includeContributions">Check to delete all your contributions, too!</mat-checkbox>
-</div>
-
-<h3>Verify Account</h3>
-
-@if (!isVerified) {
-    <div class="section">
-        This will verify that you are a human being using the ID provider of your country. To avoid multiple
-        verifications
-        using the same ID, the subject (claim &quot;sub&quot;) of the
-        <a href="https://openid.net/specs/openid-connect-core-1_0.html#IDToken" target="_blank" class="st-underline">
-            OpenID Connect ID Token
-        </a>
-        will be stored in a separate database table without date information and no link to your account.
+    <h3>Verify Account</h3>
+    @if (!isVerified) {
+        <p>
+            This will verify that you are a human being using the ID provider of your country. To avoid multiple
+            verifications using the same ID, the subject (claim &quot;sub&quot;) of the
+            <a href="https://openid.net/specs/openid-connect-core-1_0.html#IDToken"
+               target="_blank"
+               class="st-underline">
+                OpenID Connect ID Token
+            </a>
+            will be stored in a separate database table without date information and no link to your account.
+        </p>
         <div>
             <mat-form-field class="countries">
                 <mat-select [formControl]="countryControl" required>
@@ -32,13 +28,25 @@
                 verify
             </button>
         </div>
-    </div>
-} @else {
-    <div class="section">
-        Your account is already verified.
-    </div>
-}
+    } @else {
+        <p>
+            Your account is already verified.
+        </p>
+    }
+</div>
 
+<div class="section">
+    <h3>Download Data</h3>
+    <p>
+        You can download everything Serenditree stores about you, once a week, as JSON files in a zip archive.
+    </p>
+    <button (click)="exportData()" color="accent" mat-button>download</button>
+</div>
 
-
-
+<div class="section">
+    <h3>Delete Account</h3>
+    <p>
+        <mat-checkbox [(ngModel)]="includeContributions">Check to delete all your contributions, too!</mat-checkbox>
+    </p>
+    <button (click)="delete()" color="accent" mat-button>delete</button>
+</div>

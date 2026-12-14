@@ -20,6 +20,7 @@ import {JsonComponent} from '../../utils/dev/json/json.component';
 import {ChartComponent} from '../../poll/chart/chart.component';
 import {SeedListComponent} from '../seed-list/seed-list/seed-list.component';
 import {DatePipe} from '@angular/common';
+import {MatButton} from '@angular/material/button';
 import {StTagsPipe} from '../../utils/pipes/st-tags.pipe';
 
 @Component({
@@ -37,6 +38,7 @@ import {StTagsPipe} from '../../utils/pipes/st-tags.pipe';
         RouterLink,
         SeedListComponent,
         DatePipe,
+        MatButton,
         StTagsPipe
     ]
 })

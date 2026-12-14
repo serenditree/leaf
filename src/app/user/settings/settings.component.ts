@@ -85,6 +85,10 @@ export class SettingsComponent implements OnInit, OnDestroy {
         }
     }
 
+    public exportData(): void {
+        this._userService.exportData();
+    }
+
     public delete(): void {
         let text = 'Do you really want to delete your account';
         if (this.includeContributions) {
