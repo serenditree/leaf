@@ -8,6 +8,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {MessageService} from '../../ui/message/service/message.service';
 import {PollService} from '../../poll/service/poll.service';
 import {SeedFilter} from '../model/seed-filter';
+import {SeedRelation, seedParentLink} from '../model/seed-parent';
 import {SeedService} from '../service/seed.service';
 import {SeedType} from '../model/seed-type.enum';
 import {Seed} from '../model/seed';
@@ -79,9 +80,13 @@ export class SeedComponent extends AbstractSeedComponent<Seed> implements OnInit
 
     get seedState(): any {
         return {
-            seed: this._seed,
-            isGarden: false
+            seed: this._seed
         };
+    }
+
+    get branchLink(): string | null {
+        // Null until the parent is loaded.
+        return this._seed ? seedParentLink(SeedRelation.BRANCH, this._seed.id) : null;
     }
 
     get waterOrPruneAllowed(): boolean {

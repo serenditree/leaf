@@ -8,6 +8,7 @@ import {Observable, Subscriber} from 'rxjs';
 import {Principal} from '../model/principal';
 import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
 import {StMaple} from '../../utils/st-maple';
+import {StDraft} from '../../utils/st-draft';
 import {StOak} from '../../utils/st-oak';
 import {UiResponse} from '../../ui/model/ui-response';
 import {PendingVerification, Verification, VerificationProvider} from '../model/verification';
@@ -156,6 +157,10 @@ export class FenceService {
                 // Removes all auth information.
                 this._principal = null;
                 localStorage.clear();
+                if (!expired) {
+                    // Drafts are kept across an expired session, but must not outlive a deliberate sign-out.
+                    StDraft.clearAll();
+                }
 
                 // Redirect from fenced routes if not expired.
                 if (!expired &&

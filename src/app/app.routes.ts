@@ -8,6 +8,7 @@ import {SeedComponent} from './seed/seed/seed.component';
 import {SeedListComponent} from './seed/seed-list/seed-list/seed-list.component';
 import {SeedNewComponent} from './seed/seed-new/seed-new.component';
 import {SeedTrailComponent} from './seed/seed-trail/seed-trail.component';
+import {seedParentResolver} from './seed/feature/seed-parent.resolver';
 import {SettingsComponent} from './user/settings/settings.component';
 import {SignInComponent} from './fence/sign-in/sign-in.component';
 import {SignUpComponent} from './fence/sign-up/sign-up.component';
@@ -55,6 +56,14 @@ export const routes: Routes = [
         path: 'seed',
         component: SeedNewComponent,
         canActivate: [FenceGuard]
+    },
+    {
+        path: 'seed/:relation/:id',
+        component: SeedNewComponent,
+        canActivate: [FenceGuard],
+        resolve: {
+            parent: seedParentResolver
+        }
     },
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // GARDEN

@@ -4,6 +4,7 @@ import {Component, Injector, Input, OnDestroy, OnInit, ViewChild, afterNextRende
 import {MapService} from '../../map/service/map.service';
 import {Observable, Subscription} from 'rxjs';
 import {SearchService} from '../../search/service/search.service';
+import {StDraft} from '../../utils/st-draft';
 import {StOak} from '../../utils/st-oak';
 import {UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
 import {debounceTime} from 'rxjs/operators';
@@ -99,6 +100,7 @@ export class SeedNewBaseComponent implements OnInit, OnDestroy {
         this._parentFormGroup.addControl('title', this._formBuilder.control('', [Validators.required, StOak.html()]));
         this._parentFormGroup.addControl('text', this._formBuilder.control('', [Validators.required, StOak.html()]));
         this._parentFormGroup.addControl('tags', this._formBuilder.array([]));
+        StDraft.registerItemFactory(this.tagsArray, () => this._formBuilder.control(''));
         this._parentFormGroup.addControl('tag', this._formBuilder.control('')); // helper
 
         this._searchTermSubscription = this._parentFormGroup.get('tag')!.valueChanges

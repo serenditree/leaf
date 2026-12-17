@@ -1,5 +1,4 @@
-import {EXACT_MATCH_TRUE} from '../../utils/st-const';
-
+import {EXACT_MATCH_FALSE, EXACT_MATCH_TRUE} from '../../utils/st-const';
 import {
     AfterViewInit,
     Component,
@@ -86,7 +85,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     get showIndicator(): boolean {
-        return this._router.isActive('seed', EXACT_MATCH_TRUE) ||
+        return this._router.isActive('/seed', EXACT_MATCH_FALSE) ||
                this._router.isActive('cultivate', EXACT_MATCH_TRUE);
     }
 

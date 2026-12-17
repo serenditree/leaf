@@ -17,7 +17,7 @@ export class NavItemComponent {
     private _set = 'fa';
     private _icon!: string;
     private _iconClassList!: string[];
-    private _routerLink!: string;
+    private _routerLink!: string | null;
     private _routerLinkActiveOptions: {exact: boolean} | IsActiveMatchOptions = {exact: true};
     private _disabled = false;
     private _active!: boolean;
@@ -68,12 +68,12 @@ export class NavItemComponent {
         this._iconClassList = value;
     }
 
-    get routerLink(): string {
+    get routerLink(): string | null {
         return this._routerLink;
     }
 
     @Input()
-    set routerLink(value: string) {
+    set routerLink(value: string | null) {
         this._routerLink = value;
     }
 

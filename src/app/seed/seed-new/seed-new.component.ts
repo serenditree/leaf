@@ -1,11 +1,10 @@
 import {AbstractSeedNewComponent} from './abstract-seed-new.component';
 import {Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
-import {Location} from '@angular/common';
-import {MapService} from '../../map/service/map.service';
 import {MatSlideToggleChange, MatSlideToggle} from '@angular/material/slide-toggle';
 import {SeedService} from '../service/seed.service';
 import {Seed} from '../model/seed';
+import {SeedRelation} from '../model/seed-parent';
 import {StOak} from '../../utils/st-oak';
 import {UntypedFormArray, UntypedFormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {finalize} from 'rxjs/operators';
@@ -13,17 +12,26 @@ import {SeedNewBaseComponent} from '../seed-new-base/seed-new-base.component';
 import {ToggleComponent} from '../../ui/toggle/toggle/toggle.component';
 import {PollNewComponent} from '../../poll/poll-new/poll-new.component';
 import {MatButton} from '@angular/material/button';
+import {StDraftDirective} from '../../utils/directives/st-draft.directive';
 
 @Component({
     selector: 'st-seed-new',
     templateUrl: './seed-new.component.html',
     styleUrls: ['./seed-new.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ReactiveFormsModule, SeedNewBaseComponent, ToggleComponent, PollNewComponent, MatSlideToggle, MatButton]
+    imports: [
+        ReactiveFormsModule,
+        SeedNewBaseComponent,
+        ToggleComponent,
+        PollNewComponent,
+        MatSlideToggle,
+        MatButton,
+        StDraftDirective
+    ]
 })
 export class SeedNewComponent extends AbstractSeedNewComponent<Seed> implements OnInit, OnDestroy {
-    protected _location: Location;
-    protected _mapService: MapService;
+    protected readonly _draftName = 'seed';
+
     private readonly _indicator = inject(IndicatorService);
     private readonly _formBuilder = inject(UntypedFormBuilder);
     private readonly _seedService = inject(SeedService);
@@ -33,16 +41,6 @@ export class SeedNewComponent extends AbstractSeedNewComponent<Seed> implements 
     private _parentIsTrail = false;
     private _pollsActive = false;
     private _isAnonymous = false;
-
-    constructor() {
-        const _location = inject(Location);
-        const _mapService = inject(MapService);
-
-        super(_location, _mapService);
-
-        this._location = _location;
-        this._mapService = _mapService;
-    }
 
     get isTrail(): boolean {
         return this._parentIsTrail;
@@ -54,11 +52,10 @@ export class SeedNewComponent extends AbstractSeedNewComponent<Seed> implements 
 
     ngOnInit(): void {
         super._onInit();
-        const state = this._location.getState() as Record<string, unknown>;
 
         if (this._parent) {
-            this._parentIsGarden = state['isGarden'] as boolean;
-            this._parentIsTrail = state['isTrail'] as boolean;
+            this._parentIsGarden = this._relation === SeedRelation.GARDEN;
+            this._parentIsTrail = this._relation === SeedRelation.TRAIL;
             if (!this._parentIsTrail) {
                 this._mapService.setCenter(this._parent.location);
                 this._mapService.lock();
@@ -101,7 +98,9 @@ export class SeedNewComponent extends AbstractSeedNewComponent<Seed> implements 
                         }
                     )
                 )
-                .subscribe();
+                .subscribe({
+                    next: () => this._clearDraft()
+                });
         } else {
             this._toggleHelperValidation(true);
             StOak.touch(this._formGroup);

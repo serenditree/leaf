@@ -3,35 +3,28 @@ import {Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy} from '@an
 import {GardenService} from '../service/garden.service';
 import {Garden} from '../model/garden';
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
-import {Location} from '@angular/common';
-import {MapService} from '../../map/service/map.service';
 import {UntypedFormGroup, ReactiveFormsModule} from '@angular/forms';
 import {finalize} from 'rxjs/operators';
 import {SeedNewBaseComponent} from '../../seed/seed-new-base/seed-new-base.component';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {MatButton} from '@angular/material/button';
+import {StDraftDirective} from '../../utils/directives/st-draft.directive';
 
 @Component({
     selector: 'st-garden-new',
     templateUrl: './garden-new.component.html',
     styleUrls: ['./garden-new.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ReactiveFormsModule, SeedNewBaseComponent, MatSlideToggle, MatButton]
+    imports: [ReactiveFormsModule, SeedNewBaseComponent, MatSlideToggle, MatButton, StDraftDirective]
 })
 export class GardenNewComponent extends AbstractSeedNewComponent<Garden> implements OnInit, OnDestroy {
-    protected _location: Location;
-    protected _mapService: MapService;
+    protected readonly _draftName = 'garden';
+
     private readonly _indicator = inject(IndicatorService);
     private readonly _gardenService = inject(GardenService);
 
     constructor() {
-        const _location = inject(Location);
-        const _mapService = inject(MapService);
-
-        super(_location, _mapService);
-        this._location = _location;
-        this._mapService = _mapService;
-
+        super();
         this._formGroup = new UntypedFormGroup({});
     }
 
@@ -57,7 +50,9 @@ export class GardenNewComponent extends AbstractSeedNewComponent<Garden> impleme
                         }
                     )
                 )
-                .subscribe();
+                .subscribe({
+                    next: () => this._clearDraft()
+                });
         }
     }
 }

@@ -3,6 +3,7 @@ import {AbstractControl, UntypedFormArray, UntypedFormBuilder, UntypedFormGroup,
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatIcon} from '@angular/material/icon';
 import {MatFormField, MatLabel, MatInput, MatError, MatSuffix} from '@angular/material/input';
+import {StDraft} from '../../utils/st-draft';
 
 @Component({
     selector: 'st-poll-new',
@@ -32,6 +33,7 @@ export class PollNewComponent implements OnInit {
 
     ngOnInit(): void {
         this._pollsArray = this._parentFormGroup.get('polls') as UntypedFormArray;
+        StDraft.registerItemFactory(this._pollsArray, () => this._initPoll());
         this.addPoll();
     }
 
@@ -81,15 +83,18 @@ export class PollNewComponent implements OnInit {
     }
 
     private _initPoll(): UntypedFormGroup {
+        const options = this._formBuilder.array(
+            [],
+            Validators.compose([Validators.required, Validators.minLength(2)])
+        );
+        StDraft.registerItemFactory(options, () => this._initOption(''));
+
         return this._formBuilder.group(
             {
                 title: ['', Validators.required],
                 // View only. Validator always false to trigger mat-error for options
                 optionInput: ['', Validators.requiredTrue],
-                options: this._formBuilder.array(
-                    [],
-                    Validators.compose([Validators.required, Validators.minLength(2)])
-                )
+                options
             }
         );
     }

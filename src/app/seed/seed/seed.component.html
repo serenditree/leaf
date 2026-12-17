@@ -150,7 +150,7 @@
 ----------------------------------------------------------------------------------------------------------------------->
 <section>
     <h2>Branches</h2>
-    <button [state]="seedState" color="accent" mat-button routerLink="/seed">Branch it</button>
+    <button [routerLink]="branchLink" [state]="seedState" color="accent" mat-button>Branch it</button>
     <st-seed-list emptyListMessage="No branches to this seed yet..."></st-seed-list>
 </section>
 

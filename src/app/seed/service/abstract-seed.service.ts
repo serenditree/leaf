@@ -5,7 +5,7 @@ import {HttpClient} from '@angular/common/http';
 import {IndicatorService} from '../../ui/indicator/service/indicator.service';
 import {LngLatBounds} from 'maplibre-gl';
 import {MessageService} from '../../ui/message/service/message.service';
-import {Observable, Subject} from 'rxjs';
+import {Observable, Subject, of} from 'rxjs';
 import {Router} from '@angular/router';
 import {SeedFilter} from '../model/seed-filter';
 import {SeedType} from '../model/seed-type.enum';
@@ -54,7 +54,6 @@ export class AbstractSeedService<T extends AbstractSeed> {
     }
 
     public create(seed: T): Observable<T> {
-
         return new Observable<T>((observer) => {
             this._http
                 .post<T>(StMaple.joinUrl(this._api, 'create'), seed)
@@ -76,26 +75,23 @@ export class AbstractSeedService<T extends AbstractSeed> {
                     }
                 });
         });
-
     }
 
     public retrieveById(id: string): void {
+        this.retrieveByIdObservable(id).subscribe({
+            next: (seed) => {
+                this._seedSubject.next(seed);
+            },
+            error: (error) => {
+                console.error(`Could not retrieve ${this._type} with id ${id}`, error);
+            }
+        });
+    }
+
+    public retrieveByIdObservable(id: string): Observable<T> {
         const cachedSeed = this._seeds.find((seed) => seed.id === id);
 
-        if (cachedSeed) {
-            this._seedSubject.next(cachedSeed);
-        } else {
-            this._http
-                .get<T>(StMaple.joinUrl(this._api, id))
-                .subscribe({
-                    next: (response) => {
-                        this._seedSubject.next(response);
-                    },
-                    error: (error) => {
-                        console.error(`Could not retrieve ${this._type} with id ${id}`, error);
-                    }
-                });
-        }
+        return cachedSeed ? of(cachedSeed) : this._http.get<T>(StMaple.joinUrl(this._api, id));
     }
 
     public retrieveByGlobalFilter(bounds?: LngLatBounds): void {
@@ -167,7 +163,6 @@ export class AbstractSeedService<T extends AbstractSeed> {
     }
 
     public water(seed: Seed): Observable<boolean> {
-
         return this.waterOrPrune(seed, 'water');
     }
 
@@ -176,7 +171,6 @@ export class AbstractSeedService<T extends AbstractSeed> {
     }
 
     public delete(id: string): void {
-
         this._http
             .delete<void>(StMaple.joinUrl(this._api, id), {observe: 'response'})
             .subscribe({
@@ -196,7 +190,6 @@ export class AbstractSeedService<T extends AbstractSeed> {
     }
 
     private waterOrPrune(seed: Seed, waterOrPrune: 'water' | 'prune'): Observable<boolean> {
-
         return new Observable((observer) => {
             this._http
                 .get<void>(StMaple.joinUrl(this._api, waterOrPrune, seed.id), {observe: 'response'})

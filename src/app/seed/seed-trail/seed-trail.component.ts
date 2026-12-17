@@ -1,6 +1,7 @@
 import {Component, ChangeDetectionStrategy, inject} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {Seed} from '../model/seed';
+import {SeedRelation, seedParentLink} from '../model/seed-parent';
 import {MenuSubComponent} from '../../ui/menu/menu-sub/menu-sub.component';
 import {NavContainerComponent} from '../../ui/nav/nav-container/nav-container.component';
 import {NavItemComponent} from '../../ui/nav/nav-item/nav-item.component';
@@ -27,10 +28,13 @@ export class SeedTrailComponent {
 
     get trailState(): any {
         return {
-            seed: this._parent,
-            isGarden: false,
-            isTrail: true
+            seed: this._parent
         };
+    }
+
+    get trailLink(): string | null {
+        // Null until the parent is loaded.
+        return this._parent ? seedParentLink(SeedRelation.TRAIL, this._parent.id) : null;
     }
 
     public onSeedsUpdate(seeds: Seed[]): void {

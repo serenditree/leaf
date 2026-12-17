@@ -8,6 +8,7 @@ import {MapService} from '../../map/service/map.service';
 import {MatDialog} from '@angular/material/dialog';
 import {MessageService} from '../../ui/message/service/message.service';
 import {SeedFilter} from '../../seed/model/seed-filter';
+import {SeedRelation, seedParentLink} from '../../seed/model/seed-parent';
 import {SeedService} from '../../seed/service/seed.service';
 import {SeedType} from '../../seed/model/seed-type.enum';
 import {MenuSubComponent} from '../../ui/menu/menu-sub/menu-sub.component';
@@ -63,9 +64,13 @@ export class GardenComponent extends AbstractSeedComponent<Garden> implements On
 
     get gardenState(): any {
         return {
-            seed: this._seed,
-            isGarden: true
+            seed: this._seed
         };
+    }
+
+    get seedInGardenLink(): string | null {
+        // Null until the parent is loaded.
+        return this._seed ? seedParentLink(SeedRelation.GARDEN, this._seed.id) : null;
     }
 
     ngOnInit(): void {

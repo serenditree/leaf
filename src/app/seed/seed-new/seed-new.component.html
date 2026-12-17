@@ -8,7 +8,10 @@
     <h1>Seed of trail "{{ parent.title }}"</h1>
 }
 
-<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+<form (ngSubmit)="onSubmit()"
+      [formGroup]="formGroup"
+      [stDraft]="draftKey"
+      [stDraftExclude]="['location', 'tag']">
     <div class="flex-row">
         <div>
             <st-seed-new-base [formGroup]="formGroup" [parent]="parent"></st-seed-new-base>
