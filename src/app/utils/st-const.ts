@@ -169,5 +169,6 @@ export const X_HTTP_HEADERS = {
     USERNAME: X_HTTP_HEADER_PREFIX + 'Username',
     EMAIL: X_HTTP_HEADER_PREFIX + 'Email',
     PASSWORD: X_HTTP_HEADER_PREFIX + 'Password',
-    VERIFIED: X_HTTP_HEADER_PREFIX + 'Verified'
+    VERIFIED: X_HTTP_HEADER_PREFIX + 'Verified',
+    REQUESTED_WITH: X_HTTP_HEADER_PREFIX + 'Requested-With'
 };

@@ -26,7 +26,6 @@ export class FenceService {
     public static readonly EMAIL_KEY = X_HTTP_HEADERS.EMAIL;
     public static readonly PASSWORD_KEY = X_HTTP_HEADERS.PASSWORD;
     public static readonly VERIFIED_KEY = X_HTTP_HEADERS.VERIFIED;
-    public static readonly TOKEN_KEY = HTTP_HEADERS.AUTHORIZATION;
     public static readonly AUTHENTICATE_KEY = HTTP_HEADERS.WWW_AUTHENTICATE;
 
     private static readonly BASE_URL_USER = environment.API_BASE_URL_USER;
@@ -154,9 +153,12 @@ export class FenceService {
             try {
                 const username = this._principal!.username;
 
-                // Removes all auth information.
+                // Removes all auth information. Only the server can delete the HttpOnly session cookie.
                 this._principal = null;
                 localStorage.clear();
+                this._http.post<void>(StMaple.joinUrl(FenceService.BASE_URL_USER, 'sign-out'), null).subscribe({
+                    error: (error: HttpErrorResponse) => console.warn('Session cookie not deleted.', error)
+                });
                 if (!expired) {
                     // Drafts are kept across an expired session, but must not outlive a deliberate sign-out.
                     StDraft.clearAll();
@@ -257,9 +259,8 @@ export class FenceService {
                     next: (response) => {
                         if (response.ok) {
                             this._messageService.info('Verified!');
-                            const token = response.headers.get(FenceService.TOKEN_KEY);
+                            // The new token comes in the session cookie.
                             const verified = response.headers.get(FenceService.VERIFIED_KEY);
-                            localStorage.setItem(FenceService.TOKEN_KEY, token ?? '');
                             localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
                         }
                     },
@@ -302,9 +303,8 @@ export class FenceService {
         if (this._principal === null) {
             const id = localStorage.getItem(FenceService.ID_KEY);
             const username = localStorage.getItem(FenceService.USERNAME_KEY);
-            const token = localStorage.getItem(FenceService.TOKEN_KEY);
-            if (StOak.isNotBlank(username) && StOak.isNotBlank(token)) {
-                this._principal = new Principal(+id!, username!, null, null, token);
+            if (StOak.isNotBlank(id) && StOak.isNotBlank(username)) {
+                this._principal = new Principal(+id!, username!);
             }
         }
 
@@ -352,15 +352,13 @@ export class FenceService {
                 next: (response) => {
                     const id = response.headers.get(FenceService.ID_KEY);
                     const username = response.headers.get(FenceService.USERNAME_KEY);
-                    const token = response.headers.get(FenceService.TOKEN_KEY);
                     const verified = response.headers.get(FenceService.VERIFIED_KEY);
 
                     localStorage.setItem(FenceService.ID_KEY, id ?? '');
                     localStorage.setItem(FenceService.USERNAME_KEY, username ?? '');
-                    localStorage.setItem(FenceService.TOKEN_KEY, token ?? '');
                     localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
 
-                    this._principal = new Principal(+id!, username!, null, null, token);
+                    this._principal = new Principal(+id!, username!);
 
                     if (redirect !== FenceService.USER_GARDEN_LANDING_PATH) {
                         // Landing page already greets...
