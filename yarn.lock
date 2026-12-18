@@ -197,17 +197,17 @@
     yargs "18.2.0"
     zod "4.6.7"
 
-"@angular/common@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/common/-/common-22.3.3.tgz#39844c0ff684d0a93a37f6c44e3751af0175862b"
-  integrity sha512-MfxzPjvdgEt56hPJQyBHsBZeIF5v8stQTgpLptf000B/6mmt5LVI6R99d46qexEAmdaYCoIX7X4NMY+iZoNtlA==
+"@angular/common@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/common/-/common-22.3.4.tgz#8844ffb77b41768d3d282f4a2a87ee26a24bd096"
+  integrity sha512-nivKOQs7Pq7uGhhGm06C8lgGxsbHHXocwNoMLnFeQwgMgr32oIvDyHBW06EOA31L1SDnea3a6mRbFWW4wo0n1A==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/compiler-cli@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/compiler-cli/-/compiler-cli-22.3.3.tgz#7eb042d3505442e39d1229683a15ea8f1d9057dd"
-  integrity sha512-nPZavr03VG1vovF/FecCidIRgLLlu9BkD/4W2gwPwQ/Z+l7kXQaB50SeQICaDcFSOFbhgYT/eR47rmk9VlFu7w==
+"@angular/compiler-cli@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/compiler-cli/-/compiler-cli-22.3.4.tgz#0baa6300f6024402357bb002fa79913f2709ae10"
+  integrity sha512-XKdPDdLgSh93nMfvn91OdvMppUfsVFjXa+TqYc6a1JWKUfe/wOT3jOBwytBOsIUFXpqdm2AQzaxuuXJgfP/JFQ==
   dependencies:
     "@babel/core" "8.1.0"
     "@jridgewell/sourcemap-codec" "^1.6.0"
@@ -218,33 +218,33 @@
     tslib "^2.3.0"
     yargs "^18.0.0"
 
-"@angular/compiler@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/compiler/-/compiler-22.3.3.tgz#8e4e1890fe631415c5d47685bf1e6053d37c4018"
-  integrity sha512-pCHuR0XN0wnB3v89LAip/Qvvjcec7XsqX2XadhmxhQhInNzRPrsN72HynciANWnANDBLcaQYPlLrhy/kioJ15A==
+"@angular/compiler@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/compiler/-/compiler-22.3.4.tgz#304e9dbaae81f9efa908fc4320641fe645a472cf"
+  integrity sha512-CRW1Ce7HFJzW35JHdK5YDwbvKN8I3sFs8liGN/eAWVqqWr9goCDKGRm6TRtRlmTHWNJhfsjkBhGDKIF9hM8prQ==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/core@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/core/-/core-22.3.3.tgz#3066b1de79411bc210ddfedf856a55614e544b07"
-  integrity sha512-ZjYy8TiFYBS+yXAut9zFMYUj4s5G6Mv3RoWztG+D9Ls8eD/a8wQML+cNLghiHWXOfWRr4nBe/c+U4xRdttTFEw==
+"@angular/core@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/core/-/core-22.3.4.tgz#4cf6262a2d33e762f9928978f0689eacbe783a4f"
+  integrity sha512-j6TCDtgMzSEir749yvJocIWK/x+OEPDrdZ2gCTO/NLeMydH35if78ozgUIMMFO6s6HcFFK+i2XbGsfLBORTDjg==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/forms@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/forms/-/forms-22.3.3.tgz#2cd2928082f6a98b55603bda969514ba3f369096"
-  integrity sha512-tazx+xehMf2jQXex+dl3jOo7yajUvJ0VLTfkI2wiq2+vmI9LEvs4VTlSBL12aGQnXkeazKOSDsnmhxARLbHU0w==
+"@angular/forms@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/forms/-/forms-22.3.4.tgz#3991fa070f53ccf5850eb4790fd2014d9d114973"
+  integrity sha512-H+PhQ0TL3ElGhiIYeqmOjrflmVSoq+z4NUJizUXWg9p9GIIUWaJS/t2TLcCZvU8o0W1lbvUntoTlp8rrRYjl0g==
   dependencies:
     "@standard-schema/spec" "^1.0.0"
     tslib "^2.3.0"
     zod "^4.0.10"
 
-"@angular/language-service@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-22.3.3.tgz#49a594ca815e444e31563b1fc5350334feeafe9b"
-  integrity sha512-O+aNP3WB3PoVx1mNOw1lOlgIvJO/yq1XF9iM7/xNM6Od69TII8LuJEFDm2FFtVI28vg6Y00BOF0/Apiaw+DYaQ==
+"@angular/language-service@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-22.3.4.tgz#5fb6cd67e33360e77f9aac02a2e6dc3ee2f9fbe8"
+  integrity sha512-kES8gORh5fa1UL+sKzH4T7+BNHMj2+3cv/TqwR6zcbDfku+M+/qwvoPHGptUxRdcmBq6fB7HFZw7CtFnVeFt6A==
 
 "@angular/material@^22.3.4":
   version "22.3.4"
@@ -253,24 +253,24 @@
   dependencies:
     tslib "^2.3.0"
 
-"@angular/platform-browser@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/platform-browser/-/platform-browser-22.3.3.tgz#8dddec4cc49641aa5d9ba0b0933a26601c0e10aa"
-  integrity sha512-JDBPFi8OWIFw6+2F2pe/KD7OG7DvXLS73pt4zO/KjBB31jBDGpIF+7W6L89LfNWtjjeAvyHfvx7c1TbatikMKQ==
+"@angular/platform-browser@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/platform-browser/-/platform-browser-22.3.4.tgz#d9061d48b7a96c604b745ece1e2aba516f5719fb"
+  integrity sha512-TUjE3rK+EgT1CGTRGcRtoQuFoge/SSdqWFUa/eAje4HU7I5bap8GdSaHlDB5ja2TeB/AqcJ/o2+tofAQD588Tw==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/router@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/router/-/router-22.3.3.tgz#b8a8621ab934d4c808a9dda79523a1370d25cded"
-  integrity sha512-hSwL0BH5ooWURKyliALedDzbBGlMxir6xBGZXUGVE63DbuobtvXvpIdgDg27+xqAhKRqc/acL+qCpjDq+FMxlw==
+"@angular/router@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/router/-/router-22.3.4.tgz#2159b22dc88005856cc9ec3cd11e1b923fd30fbb"
+  integrity sha512-lUQV6dlhjk4yuEjraTLYtLl9ts/mMM1B9D/OscEFdajcysGDPC1S1Tme78PmC0kaVo837tKBJjnLmiqjQy/aBg==
   dependencies:
     tslib "^2.3.0"
 
-"@angular/service-worker@^22.3.3":
-  version "22.3.3"
-  resolved "https://registry.yarnpkg.com/@angular/service-worker/-/service-worker-22.3.3.tgz#66d489849f2e9f178b0160bc842dd10f61c63c26"
-  integrity sha512-eosuKHYKJ5k10bQWqoPO1w5qMxeEJCXAqI8d+Sf/p92G8ymkjGF2xotggNwx1SVQOQlQDDnkEGpb3LNOF4Ay9Q==
+"@angular/service-worker@^22.3.4":
+  version "22.3.4"
+  resolved "https://registry.yarnpkg.com/@angular/service-worker/-/service-worker-22.3.4.tgz#6c71381648c71583a9c3ae64c50166a6b76cea38"
+  integrity sha512-E8utPYg1RaRXR0k9YTtFIB425kJ5J32/ccgbPoqDZXwEt9ImcOnv5KWU4aB2oT4A0RU+TdY3JmThDkZgG4ld+A==
   dependencies:
     tslib "^2.3.0"
 
@@ -3494,9 +3494,9 @@ balanced-match@^4.0.2:
   integrity sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==
 
 baseline-browser-mapping@^2.11.37:
-  version "2.11.44"
-  resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.44.tgz#fe622137f53b0def4f979493662b55ec3dddb564"
-  integrity sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==
+  version "2.11.45"
+  resolved "https://registry.yarnpkg.com/baseline-browser-mapping/-/baseline-browser-mapping-2.11.45.tgz#eb6340ef1cd166acfbca0eb4b9cd58e06be14bc4"
+  integrity sha512-jGxu1T0sEMbUclTZUWjvzFS07g157xXDJsNtift5Tj/j1anqGYRDV9YriaNBWImKyzOMvKS4VLP7azfl4D4gWQ==
 
 beasties@0.5.5:
   version "0.5.5"
@@ -3570,9 +3570,9 @@ camelcase@^5.0.0:
   integrity sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==
 
 caniuse-lite@^1.0.30001826:
-  version "1.0.30001834"
-  resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001834.tgz#92c3855fce18e01a12ad50f6dd2df5e7017521e9"
-  integrity sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==
+  version "1.0.30001835"
+  resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001835.tgz#531bb9317d0e57b67c7eb6c8a2b433a63f8f1801"
+  integrity sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==
 
 chalk@^6.0.1:
   version "6.0.1"
@@ -3824,9 +3824,9 @@ earcut@^3.2.4:
   integrity sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==
 
 electron-to-chromium@^1.5.486:
-  version "1.5.509"
-  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.509.tgz#a70420725be7ac4c892f6194a79439827f2f5280"
-  integrity sha512-p8zAumtCz6co5gn5GYkHl5F490LuFCbbq6ZSOicjuLN3p8O9fGHRdUCDzn7z3bO9Y59BIqYwx1BMqrMI1sQhfg==
+  version "1.5.513"
+  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.513.tgz#b15f803f35555c0c323feac2ab0b64b0aeebc91a"
+  integrity sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==
 
 emoji-regex@^10.3.0:
   version "10.6.0"
@@ -4619,9 +4619,9 @@ node-gyp-build-optional-packages@5.2.2:
     detect-libc "^2.0.1"
 
 node-releases@^2.0.64:
-  version "2.0.69"
-  resolved "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.69.tgz#f20925a596924ad77b783792f53b02314e65b81a"
-  integrity sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==
+  version "2.0.70"
+  resolved "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.70.tgz#d892183cbd118108b63c1abf2e7f285dedade473"
+  integrity sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==
 
 normalize.css@^8.0.1:
   version "8.0.1"
