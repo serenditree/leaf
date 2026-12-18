@@ -30,6 +30,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
     private _queryParamsSubscription!: Subscription;
 
+    public readonly exportCount = UserService.EXPORT_COUNT;
     public countryControl = new UntypedFormControl(null, Validators.required);
     public providers: VerificationProvider[] = [];
     public includeContributions = false;

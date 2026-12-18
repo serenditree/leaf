@@ -12,6 +12,8 @@ import {environment} from '../../../environments/environment';
 
 @Injectable({providedIn: 'root'})
 export class UserService {
+    public static readonly EXPORT_COUNT = "twice a week";
+
     private readonly _http = inject(HttpClient);
     private readonly _fenceService = inject(FenceService);
     private readonly _router = inject(Router);
@@ -21,7 +23,6 @@ export class UserService {
     private readonly BASE_URL_USER = environment.API_BASE_URL_USER;
 
     public retrieveByUsername(username: string): Observable<User> {
-
         return new Observable((observer) => {
             this._http
                 .get<User>(StMaple.joinUrl(this.BASE_URL_USER, username))
@@ -40,7 +41,6 @@ export class UserService {
     }
 
     public retrieveBySubstring(substring: string): Observable<User[]> {
-
         return new Observable((observer) => {
             this._http
                 .get<User[]>(StMaple.joinUrl(this.BASE_URL_USER, 'retrieve', substring))
@@ -58,7 +58,6 @@ export class UserService {
     }
 
     public delete(includeContributions: boolean): void {
-
         const id = this._fenceService.getUserId();
 
         this._http
@@ -82,7 +81,6 @@ export class UserService {
     }
 
     public exportData(): void {
-
         const id = this._fenceService.getUserId();
         this._indicatorService.progressStart();
 
@@ -97,7 +95,7 @@ export class UserService {
                     this._indicatorService.progressEnd();
                     console.error(`Could not export the data of user ${id}`, error);
                     if (error.status === HTTP_STATUS.FORBIDDEN) {
-                        this._messageService.error('You can download your data once a week.');
+                        this._messageService.error(`You can download your data ${UserService.EXPORT_COUNT}.`);
                     } else {
                         this._messageService.error('Could not download your data. Please try again later.');
                     }
@@ -106,7 +104,6 @@ export class UserService {
     }
 
     private save(file: Blob, filename: string): void {
-
         const url = URL.createObjectURL(file);
         const anchor = document.createElement('a');
         anchor.href = url;
