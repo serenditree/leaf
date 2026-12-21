@@ -14,7 +14,7 @@
             will be stored in a separate database table without date information and no link to your account.
         </p>
         <div>
-            <mat-form-field class="countries">
+            <mat-form-field class="countries" subscriptSizing="dynamic">
                 <mat-select [formControl]="countryControl" required>
                     @for (provider of providers; track provider.country) {
                         <mat-option [value]="provider.country">
@@ -45,8 +45,25 @@
 
 <div class="section">
     <h3>Delete Account</h3>
+    @if (isVerified) {
+        <p>
+            You need to sign in with the ID provider you verified it with, so the stored subject is without link to your
+            account gets deleted, too, and your ID can verify another account. Please select your country:<br>
+            <mat-form-field class="countries" subscriptSizing="dynamic">
+                <mat-select [formControl]="countryControl" required>
+                    @for (provider of providers; track provider.country) {
+                        <mat-option [value]="provider.country">
+                            {{ provider.country.toUpperCase() }}
+                        </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </p>
+    }
     <p>
-        <mat-checkbox [(ngModel)]="includeContributions">Check to delete all your contributions, too!</mat-checkbox>
+        <mat-checkbox [(ngModel)]="includeContributions">Select to delete all your contributions, too!</mat-checkbox>
     </p>
-    <button (click)="delete()" color="accent" mat-button>delete</button>
+    <button (click)="delete()" color="accent" [disabled]="isVerified && !countryControl.value" mat-button>
+        delete
+    </button>
 </div>

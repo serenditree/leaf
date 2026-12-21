@@ -11,7 +11,8 @@ import {StMaple} from '../../utils/st-maple';
 import {StDraft} from '../../utils/st-draft';
 import {StOak} from '../../utils/st-oak';
 import {UiResponse} from '../../ui/model/ui-response';
-import {PendingVerification, Verification, VerificationProvider} from '../model/verification';
+import {CompletedVerification, PendingVerification, Verification, VerificationProvider} from '../model/verification';
+import {VerificationPurpose} from '../model/verification-purpose.enum';
 import {environment} from '../../../environments/environment';
 
 @Injectable({providedIn: 'root'})
@@ -97,8 +98,8 @@ export class FenceService {
 
     private static _base64Url(bytes: Uint8Array): string {
         return btoa(String.fromCharCode(...bytes))
-            .replace(/\+/g, '-')
-            .replace(/\//g, '_')
+            .replaceAll('+', '-')
+            .replaceAll('/', '_')
             .replace(/=+$/, '');
     }
 
@@ -194,13 +195,21 @@ export class FenceService {
 
     /**
      * Starts the OIDC authorization code flow with PKCE at the ID provider of a country. State, nonce and code
-     * verifier stay in the session storage of this tab: only this tab can complete the verification, and the
+     * verifier stay in the session storage of this tab. Only this tab can complete the verification, and the
      * authorization code is useless without the code verifier.
      * @param provider ID provider of the selected country.
+     * @param purpose Verification of the account, or deletion of a verified account, which frees its ID.
+     * @param includeContributions Deletion only: whether the contributions of the user are deleted, too.
      */
-    public async requestVerification(provider: VerificationProvider): Promise<void> {
+    public async requestVerification(
+        provider: VerificationProvider,
+        purpose = VerificationPurpose.VERIFY,
+        includeContributions = false
+    ): Promise<void> {
         try {
             const pendingVerification: PendingVerification = {
+                purpose: purpose,
+                includeContributions: includeContributions,
                 country: provider.country,
                 state: FenceService._randomString(),
                 nonce: FenceService._randomString(),
@@ -230,59 +239,78 @@ export class FenceService {
     }
 
     /**
-     * Completes the verification with the authorization code from the ID provider. Codes for verifications this tab
-     * did not start are ignored.
+     * Completes the authorization code flow with the code from the ID provider. Codes for flows this tab did not start
+     * are ignored.
      * @param code Authorization code.
      * @param state State from the authorization request.
+     * @return Verification for the purpose the flow was started for, or null if this tab did not start it.
      */
-    public verify(code: string, state: string): void {
+    public completeVerification(code: string, state: string): CompletedVerification | null {
         const pendingVerification = FenceService._takePendingVerification();
+        let completedVerification: CompletedVerification | null = null;
 
-        if (pendingVerification === null || pendingVerification.state !== state) {
+        if (pendingVerification?.state !== state) {
             this._messageService.error('Verification failed.');
             console.warn('Verification was not started in this tab.');
         } else {
-            const verification: Verification = {
-                country: pendingVerification.country,
-                code: code,
-                codeVerifier: pendingVerification.codeVerifier,
-                redirectUri: pendingVerification.redirectUri,
-                nonce: pendingVerification.nonce
+            completedVerification = {
+                purpose: pendingVerification.purpose,
+                includeContributions: pendingVerification.includeContributions,
+                verification: {
+                    country: pendingVerification.country,
+                    code: code,
+                    codeVerifier: pendingVerification.codeVerifier,
+                    redirectUri: pendingVerification.redirectUri,
+                    nonce: pendingVerification.nonce
+                }
             };
-            this._http
-                .put<void>(
-                    StMaple.joinUrl(FenceService.BASE_URL_USER, 'verify'),
-                    verification,
-                    {observe: 'response'}
-                )
-                .subscribe({
-                    next: (response) => {
-                        if (response.ok) {
-                            this._messageService.info('Verified!');
-                            // The new token comes in the session cookie.
-                            const verified = response.headers.get(FenceService.VERIFIED_KEY);
-                            localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
-                        }
-                    },
-                    error: (error: HttpErrorResponse) => {
-                        this._messageService.error(
-                            error.status === HTTP_STATUS.CONFLICT
-                                ? 'This ID has already been used for a verification.'
-                                : 'Verification failed.'
-                        );
-                        console.error(error);
-                    }
-                });
         }
+
+        return completedVerification;
     }
 
     /**
-     * Ends a verification the ID provider did not complete, eg because the user cancelled it.
+     * Verifies the account with a completed authorization code flow.
+     * @param verification Authorization code, code verifier, nonce and redirect URI.
+     */
+    public verify(verification: Verification): void {
+        this._http
+            .put<void>(
+                StMaple.joinUrl(FenceService.BASE_URL_USER, 'verify'),
+                verification,
+                {observe: 'response'}
+            )
+            .subscribe({
+                next: (response) => {
+                    if (response.ok) {
+                        this._messageService.info('Verified!');
+                        // The new token comes in the session cookie.
+                        const verified = response.headers.get(FenceService.VERIFIED_KEY);
+                        localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
+                    }
+                },
+                error: (error: HttpErrorResponse) => {
+                    this._messageService.error(
+                        error.status === HTTP_STATUS.CONFLICT
+                            ? 'This ID has already been used for a verification.'
+                            : 'Verification failed.'
+                    );
+                    console.error(error);
+                }
+            });
+    }
+
+    /**
+     * Ends an incomplete verification at the ID provider.
      * @param error Error code from the ID provider.
      */
     public cancelVerification(error: string): void {
-        FenceService._takePendingVerification();
-        this._messageService.error('Verification cancelled.');
+        const pendingVerification = FenceService._takePendingVerification();
+        this._messageService.error(
+            pendingVerification?.purpose === VerificationPurpose.DELETE
+                ? 'Deletion cancelled.'
+                : 'Verification cancelled.'
+        );
         console.warn(`Verification ended by the ID provider: ${error}`);
     }
 

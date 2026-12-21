@@ -8,6 +8,7 @@ import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {StMaple} from '../../utils/st-maple';
 import {User} from '../model/user';
+import {Verification} from '../../fence/model/verification';
 import {environment} from '../../../environments/environment';
 
 @Injectable({providedIn: 'root'})
@@ -57,13 +58,13 @@ export class UserService {
         });
     }
 
-    public delete(includeContributions: boolean): void {
+    public delete(includeContributions: boolean, verification?: Verification): void {
         const id = this._fenceService.getUserId();
 
         this._http
             .delete<void>(
                 this.BASE_URL_USER,
-                {params: {includeContributions}, observe: 'response'}
+                {params: {includeContributions}, body: verification, observe: 'response'}
             )
             .subscribe({
                 next: () => {
@@ -74,7 +75,12 @@ export class UserService {
                     );
 
                 },
-                error: (error) => {
+                error: (error: HttpErrorResponse) => {
+                    this._messageService.error(
+                        error.status === HTTP_STATUS.FORBIDDEN
+                            ? 'This ID has not been used for a verification.'
+                            : 'Could not delete your account.'
+                    );
                     console.error(`Could not delete user ${id}`, error);
                 }
             });

@@ -7,6 +7,7 @@ import {Subscription} from 'rxjs';
 import {UntypedFormControl, Validators, ReactiveFormsModule, FormsModule} from '@angular/forms';
 import {UserService} from '../service/user.service';
 import {VerificationProvider} from '../../fence/model/verification';
+import {VerificationPurpose} from '../../fence/model/verification-purpose.enum';
 import {environment} from '../../../environments/environment';
 import {MatButton} from '@angular/material/button';
 import {MatCheckbox} from '@angular/material/checkbox';
@@ -46,25 +47,24 @@ export class SettingsComponent implements OnInit, OnDestroy {
                     replaceUrl: true
                 });
                 if (params.code && params.state) {
-                    this._fenceService.verify(String(params.code), String(params.state));
+                    this._completeVerification(String(params.code), String(params.state));
                 } else {
                     this._fenceService.cancelVerification(String(params.error));
                 }
             }
         });
-        if (!this.isVerified) {
-            this._fenceService.retrieveVerificationProviders().subscribe({
-                next: (providers) => {
-                    this.providers = providers;
-                    if (providers.length > 0) {
-                        this.countryControl.setValue(providers[0].country);
-                    }
-                },
-                error: (error) => {
-                    console.error(error);
+
+        this._fenceService.retrieveVerificationProviders().subscribe({
+            next: (providers) => {
+                this.providers = providers;
+                if (providers.length > 0) {
+                    this.countryControl.setValue(providers[0].country);
                 }
-            });
-        }
+            },
+            error: (error) => {
+                console.error(error);
+            }
+        });
     }
 
     ngOnDestroy(): void {
@@ -80,7 +80,7 @@ export class SettingsComponent implements OnInit, OnDestroy {
     }
 
     public verify(): void {
-        const provider = this.providers.find((candidate) => candidate.country === this.countryControl.value);
+        const provider = this._selectedProvider();
         if (provider) {
             void this._fenceService.requestVerification(provider);
         }
@@ -105,9 +105,29 @@ export class SettingsComponent implements OnInit, OnDestroy {
         });
 
         dialogRef.afterClosed().subscribe((confirmed) => {
-            if (confirmed) {
+            const provider = this._selectedProvider();
+            if (confirmed && this.isVerified && provider) {
+                void this._fenceService.requestVerification(
+                    provider,
+                    VerificationPurpose.DELETE,
+                    this.includeContributions
+                );
+            } else if (confirmed && !this.isVerified) {
                 this._userService.delete(this.includeContributions);
             }
         });
+    }
+
+    private _selectedProvider(): VerificationProvider | undefined {
+        return this.providers.find((candidate) => candidate.country === this.countryControl.value);
+    }
+
+    private _completeVerification(code: string, state: string): void {
+        const completedVerification = this._fenceService.completeVerification(code, state);
+        if (completedVerification?.purpose === VerificationPurpose.DELETE) {
+            this._userService.delete(completedVerification.includeContributions, completedVerification.verification);
+        } else if (completedVerification !== null) {
+            this._fenceService.verify(completedVerification.verification);
+        }
     }
 }
