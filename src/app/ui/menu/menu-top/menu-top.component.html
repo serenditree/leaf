@@ -7,7 +7,7 @@
 
     <div class="st-menu-top-top">
         <st-nav-container align="right">
-            <st-nav-item routerLink="/about" text="About"></st-nav-item>
+            <st-nav-item routerLink="/about" text="About/Legal"></st-nav-item>
             @if (!fenceService.isAuthenticated()) {
                 <st-nav-item (click)="fenceService.signInRedirect()"
                              class="st-menu-top-icon-margin"

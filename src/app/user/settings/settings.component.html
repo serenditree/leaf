@@ -47,8 +47,9 @@
     <h3>Delete Account</h3>
     @if (isVerified) {
         <p>
-            You need to sign in with the ID provider you verified it with, so the stored subject is without link to your
-            account gets deleted, too, and your ID can verify another account. Please select your country:<br>
+            You need to sign in with the ID provider you verified it with, so the stored subject without link to your
+            account gets deleted, too, and your ID can verify another account. Please select your country:
+            <br>
             <mat-form-field class="countries" subscriptSizing="dynamic">
                 <mat-select [formControl]="countryControl" required>
                     @for (provider of providers; track provider.country) {
