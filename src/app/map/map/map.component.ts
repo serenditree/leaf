@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import {FilterService} from '../../search/service/filter.service';
 import {LayoutService} from '../../ui/layout/service/layout.service';
-import {AddLayerObject, LngLat, LngLatBounds, LngLatBoundsLike, Map, Point, setWorkerUrl} from 'maplibre-gl';
+import {AddLayerObject, LngLat, LngLatBounds, LngLatBoundsLike, LngLatLike, Map, Point, setWorkerUrl} from 'maplibre-gl';
 import {MapService} from '../service/map.service';
 import {MarkerContainer} from '../model/marker-container';
 import {Router} from '@angular/router';
@@ -149,7 +149,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         return this._map.getCenter();
     }
 
-    public setCenter(center: LngLat): void {
+    public setCenter(center: LngLatLike): void {
         this._map.setCenter(center);
     }
 
@@ -189,16 +189,16 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         const mapContainer = this._mapContainer.nativeElement;
         const mapOverlay = this._mapOverlay.nativeElement;
 
-        const sw = new Point(
+        const southWest = new Point(
             mapOverlay.offsetWidth + MapComponent.MAP_VIEWPORT_OFFSET,
             mapContainer.offsetHeight - MapComponent.MAP_VIEWPORT_OFFSET
         );
-        const ne = new Point(
+        const northEast = new Point(
             mapContainer.offsetWidth - mapOverlay.offsetWidth - MapComponent.MAP_VIEWPORT_OFFSET,
             MapComponent.MAP_VIEWPORT_OFFSET
         );
 
-        return new LngLatBounds(this._map.unproject(sw), this._map.unproject(ne));
+        return new LngLatBounds(this._map.unproject(southWest), this._map.unproject(northEast));
     }
 
     public fitBounds(boundingBox: LngLatBoundsLike): void {
@@ -258,7 +258,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         let isTrailOnMap = false;
         if (seeds.length > 1) {
             const trail = lineString(
-                seeds.map(seed => [seed.location.lng, seed.location.lat])
+                seeds.map(seed => [seed.location.lon, seed.location.lat])
             );
 
             this._map.addSource(

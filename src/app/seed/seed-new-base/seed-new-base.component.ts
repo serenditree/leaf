@@ -83,7 +83,7 @@ export class SeedNewBaseComponent implements OnInit, OnDestroy {
 
         this._parentFormGroup.addControl('location', this._formBuilder.group(
             {
-                lng: [
+                lon: [
                     {
                         value: initialCenter.lng,
                         disabled: true
@@ -116,7 +116,7 @@ export class SeedNewBaseComponent implements OnInit, OnDestroy {
 
         if (this.isLocationMutable()) {
             this._centerSubscription = this._mapService.centerObservable.subscribe((center) => {
-                this._parentFormGroup.get(['location', 'lng'])!.setValue(center.lng);
+                this._parentFormGroup.get(['location', 'lon'])!.setValue(center.lng);
                 this._parentFormGroup.get(['location', 'lat'])!.setValue(center.lat);
             });
         }

@@ -3,7 +3,7 @@ import {BehaviorSubject, Observable, Subject, Subscription} from 'rxjs';
 import {GardenService} from '../../garden/service/garden.service';
 import {Injectable, NgZone, OnDestroy, inject} from '@angular/core';
 import {ListEventService} from '../../ui/list/service/list-event.service';
-import {LngLat, Marker} from 'maplibre-gl';
+import {LngLat, LngLatLike, Marker} from 'maplibre-gl';
 import {MapComponent} from '../map/map.component';
 import {MarkerContainer} from '../model/marker-container';
 import {MarkerContext} from '../model/marker-context';
@@ -119,7 +119,7 @@ export class MapService implements OnDestroy {
         return this._center;
     }
 
-    public setCenter(center: LngLat): void {
+    public setCenter(center: LngLatLike): void {
         this._mapComponent.setCenter(center);
         this._mapComponent.setZoom(MapComponent.MARKER_FLY_TO_ZOOM);
     }
@@ -128,7 +128,7 @@ export class MapService implements OnDestroy {
         return this._mapComponent.getZoom();
     }
 
-    public addSingleMarker(id: string, lngLat: LngLat, type: MarkerType): void {
+    public addSingleMarker(id: string, lngLat: LngLatLike, type: MarkerType): void {
         if (!this._markerContext.fromList) {
             this._removeSingleMarker();
             this._singleMarker = this._createMarker(id, lngLat, this.MARKER_FONT_SIZE_DEFAULT, type);
@@ -375,7 +375,7 @@ export class MapService implements OnDestroy {
         seeds.forEach((seed, index) => {
             markerContainer.push(this._createMarker(
                 seed.id,
-                new LngLat(seed.location.lng, seed.location.lat),
+                seed.location,
                 this.MARKER_FONT_SIZE_MAX - index,
                 type,
                 type === this._markerContext.type
@@ -465,7 +465,7 @@ export class MapService implements OnDestroy {
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private _createMarker(id: string,
-                          lngLat: LngLat,
+                          lngLat: LngLatLike,
                           size: number,
                           type: MarkerType,
                           show = true): MarkerContainer {

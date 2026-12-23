@@ -1,4 +1,6 @@
 import {LngLatBounds} from 'maplibre-gl';
+import {LonLat} from './lon-lat';
+import {LonLatBounds} from './lon-lat-bounds';
 import {SeedFilter} from './seed-filter';
 import {SeedSortingType} from './seed-sorting-type.enum';
 import {Seed} from './seed';
@@ -14,7 +16,10 @@ export class SeedFilterBuilder extends Seed {
     }
 
     public setBounds(bounds: LngLatBounds): SeedFilterBuilder {
-        this._filter.bounds = bounds;
+        this._filter.bounds = new LonLatBounds(
+            new LonLat(bounds.getWest(), bounds.getSouth()),
+            new LonLat(bounds.getEast(), bounds.getNorth())
+        );
         return this;
     }
 
