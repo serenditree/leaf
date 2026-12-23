@@ -16,6 +16,7 @@ import {NavContainerComponent} from '../../ui/nav/nav-container/nav-container.co
 import {NavItemComponent} from '../../ui/nav/nav-item/nav-item.component';
 import {GardenTagComponent} from '../garden-tag/garden-tag/garden-tag.component';
 import {SeedListComponent} from '../../seed/seed-list/seed-list/seed-list.component';
+import {MatButton} from '@angular/material/button';
 
 @Component({
     selector: 'st-garden',
@@ -28,7 +29,8 @@ import {SeedListComponent} from '../../seed/seed-list/seed-list/seed-list.compon
         NavItemComponent,
         GardenTagComponent,
         RouterLink,
-        SeedListComponent
+        SeedListComponent,
+        MatButton
     ]
 })
 export class GardenComponent extends AbstractSeedComponent<Garden> implements OnInit, OnDestroy {

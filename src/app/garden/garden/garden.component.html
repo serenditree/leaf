@@ -25,11 +25,6 @@
 ----------------------------------------------------------------------------------------------------------------------->
 <div class="st-seed-section">
     <h2>Seeds</h2>
-    <st-nav-item [iconClassList]="['st-leaf-green']"
-                 [routerLink]="seedInGardenLink"
-                 [state]="gardenState"
-                 icon="fa-leaf"
-                 text="Seed in garden">
-    </st-nav-item>
+    <button [routerLink]="seedInGardenLink" [state]="gardenState" color="accent" mat-button>Seed in garden</button>
     <st-seed-list></st-seed-list>
 </div>
