@@ -13,7 +13,7 @@
             </a>
             will be stored in a separate database table without date information and no link to your account.
         </p>
-        <div>
+        <p>
             <mat-form-field class="countries" subscriptSizing="dynamic">
                 <mat-select [formControl]="countryControl" required>
                     @for (provider of providers; track provider.country) {
@@ -23,11 +23,10 @@
                     }
                 </mat-select>
             </mat-form-field>
-            <br>
-            <button (click)="verify()" color="accent" [disabled]="isProduction || !countryControl.value" mat-button>
-                verify
-            </button>
-        </div>
+        </p>
+        <button (click)="verify()" color="accent" [disabled]="isProduction || !countryControl.value" mat-button>
+            verify
+        </button>
     } @else {
         <p>
             Your account is already verified.
