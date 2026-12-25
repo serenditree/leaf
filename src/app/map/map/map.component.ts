@@ -12,7 +12,16 @@ import {
 } from '@angular/core';
 import {FilterService} from '../../search/service/filter.service';
 import {LayoutService} from '../../ui/layout/service/layout.service';
-import {AddLayerObject, LngLat, LngLatBounds, LngLatBoundsLike, LngLatLike, Map, Point, setWorkerUrl} from 'maplibre-gl';
+import {
+    AddLayerObject,
+    LngLat,
+    LngLatBounds,
+    LngLatBoundsLike,
+    LngLatLike,
+    Map,
+    Point,
+    setWorkerUrl
+} from 'maplibre-gl';
 import {MapService} from '../service/map.service';
 import {MarkerContainer} from '../model/marker-container';
 import {Router} from '@angular/router';
