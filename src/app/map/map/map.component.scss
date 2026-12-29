@@ -141,6 +141,7 @@ $st-map-control-left: -$st-map-control-size - $st-map-control-margin;
 }
 
 .st-map-control:hover {
+    color: inherit;
     @include styles.st-transparency(.7);
 }
 

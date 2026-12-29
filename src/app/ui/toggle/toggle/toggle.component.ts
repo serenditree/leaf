@@ -12,7 +12,7 @@ export class ToggleComponent {
 
     private _isActive = false;
     private _name!: string;
-    private readonly _onToggle = new EventEmitter<boolean>();
+    private readonly _toggled = new EventEmitter<boolean>();
 
     @ViewChild('slideContent')
     private readonly _slideContent!: ElementRef<HTMLElement>;
@@ -27,8 +27,8 @@ export class ToggleComponent {
     }
 
     @Output()
-    get onToggle(): EventEmitter<boolean> {
-        return this._onToggle;
+    get toggled(): EventEmitter<boolean> {
+        return this._toggled;
     }
 
     public onSlideToggle(): void {
@@ -49,6 +49,6 @@ export class ToggleComponent {
             );
         }
 
-        this._onToggle.emit(this._isActive);
+        this._toggled.emit(this._isActive);
     }
 }

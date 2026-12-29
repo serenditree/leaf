@@ -160,8 +160,8 @@ export class SeedNewComponent extends AbstractSeedNewComponent<Seed> implements 
             seed.polls = [];
         } else {
             // remove helper-control
-            seed.polls.forEach((poll: any) => {
-                delete poll['optionInput'];
+            seed.polls.forEach((poll: {optionInput?: string}) => {
+                delete poll.optionInput;
             });
         }
 

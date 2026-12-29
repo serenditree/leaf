@@ -1,4 +1,4 @@
-import {Chart} from 'chart.js/auto';
+import {Chart, TooltipItem} from 'chart.js/auto';
 import {Component, ElementRef, Input, OnInit, ViewChild, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {FenceType} from '../../fence/model/fence-type.enum';
@@ -191,13 +191,13 @@ export class ChartComponent implements OnInit {
         this._chart.update();
     }
 
-    private _setTooltipTitle(data: any): string {
+    private _setTooltipTitle(data: TooltipItem<'doughnut'>[]): string {
         const label = this._chart.data.labels![data[0].dataIndex] as string;
 
         return StUtils.ellipsis(label, 16);
     }
 
-    private _setTooltipLabel(data: any): string {
+    private _setTooltipLabel(data: TooltipItem<'doughnut'>): string {
         const votes = this._chart.data.datasets[0].data[data.dataIndex] as number;
         const percentage = Math.round(votes / this._totalVotes * 100);
 

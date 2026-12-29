@@ -150,7 +150,7 @@ export class AbstractSeedService<T extends AbstractSeed> {
     public retrieveTags(name: string): Observable<string[]> {
         return new Observable((observer) => {
             this._http
-                .get<string[]>(StMaple.joinUrl(this._api, 'retrieve', 'tags', name))
+                .get<string[]>(StMaple.joinUrl(this._api, 'retrieve', 'tags', encodeURIComponent(name)))
                 .subscribe({
                     next: (response) => {
                         observer.next(response);

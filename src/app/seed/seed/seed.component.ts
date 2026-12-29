@@ -78,7 +78,7 @@ export class SeedComponent extends AbstractSeedComponent<Seed> implements OnInit
         return this._seed;
     }
 
-    get seedState(): any {
+    get seedState(): {seed: Seed} {
         return {
             seed: this._seed
         };

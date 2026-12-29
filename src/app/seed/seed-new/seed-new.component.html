@@ -17,7 +17,7 @@
             <st-seed-new-base [formGroup]="formGroup" [parent]="parent"></st-seed-new-base>
             <br>
             <br>
-            <st-toggle (onToggle)="onPollToggle($event)" name="Add polls">
+            <st-toggle (toggled)="onPollToggle($event)" name="Add polls">
                 <br>
                 <st-poll-new [formGroup]="formGroup"></st-poll-new>
                 <br>

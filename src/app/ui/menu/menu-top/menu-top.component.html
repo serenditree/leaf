@@ -58,9 +58,9 @@
         <div
             animate.enter="st-fade-enter" animate.leave="st-fade-leave"
             class="st-menu-top-close-btn">
-            <a (click)="toggleSearch($event)">
-                <st-nav-item icon="fa-close"></st-nav-item>
-            </a>
+            <button (click)="toggleSearch($event)" aria-label="close search" class="st-button" type="button">
+                <mat-icon fontIcon="fa-close" fontSet="fa"></mat-icon>
+            </button>
         </div>
     }
 </st-menu>

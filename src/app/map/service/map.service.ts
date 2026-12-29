@@ -45,7 +45,7 @@ export class MapService implements OnDestroy {
     private _gardensSubscription!: Subscription;
     private _listItemEventSubscription!: Subscription;
     private readonly _markerContext: MarkerContext = new MarkerContext();
-    private _updateMarkersTimeout: any;
+    private _updateMarkersTimeout?: ReturnType<typeof setTimeout>;
     private _center!: LngLat;
     private readonly _centerSubject = new Subject<LngLat>();
     private _zoom!: number;

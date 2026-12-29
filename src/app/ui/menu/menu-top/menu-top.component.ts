@@ -8,6 +8,7 @@ import {MenuService} from '../service/menu.service';
 import {MenuComponent} from '../menu/menu.component';
 import {NavContainerComponent} from '../../nav/nav-container/nav-container.component';
 import {NavItemComponent} from '../../nav/nav-item/nav-item.component';
+import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MenuMainComponent} from '../menu-main/menu-main.component';
 import {SearchComponent} from '../../../search/search/search.component';
@@ -23,6 +24,7 @@ import {SearchComponent} from '../../../search/search/search.component';
         RouterLink,
         NavContainerComponent,
         NavItemComponent,
+        MatIcon,
         MatTooltip,
         MenuMainComponent,
         SearchComponent

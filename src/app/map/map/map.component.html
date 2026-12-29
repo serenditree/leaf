@@ -3,18 +3,20 @@
     <div #mapOverlay class="st-map-container-overlay"></div>
     <st-indicator [show]="showIndicator" tooltip="the map you shall move"></st-indicator>
     <div class="st-map-container-overlay right">
-        <div (click)="locate()" class="st-map-control">
+        <button (click)="locate()" aria-label="locate me" class="st-button st-map-control" type="button">
             <em class="material-icons st-map-control-icon">near_me</em>
-        </div>
-        <div
+        </button>
+        <button
             #tooltip="matTooltip"
             (click)="tooltip.toggle()"
             matTooltip="&copy; OpenMapTiles &copy; OpenStreetMap contributors"
             matTooltipPosition="left"
             matTooltipTouchGestures="off"
-            class="st-map-control st-map-control-info">
+            aria-label="map attribution"
+            class="st-button st-map-control st-map-control-info"
+            type="button">
             <em class="material-icons st-map-control-icon st-flip-vertically">priority_high</em>
-        </div>
+        </button>
     </div>
     @if (showSearchOverlay) {
         <div class="st-map-container-overlay-search" animate.enter="st-fade-enter" animate.leave="st-fade-leave"></div>

@@ -26,7 +26,7 @@ export class SeedTrailComponent {
         return this._ownerId !== null && this._ownerId === this._fenceService.getUserId();
     }
 
-    get trailState(): any {
+    get trailState(): {seed: Seed} {
         return {
             seed: this._parent
         };

@@ -161,6 +161,21 @@ a:hover {
     color: $st-color-green-leaf !important;
 }
 
+:where(.st-button) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+:where(.st-button):hover {
+    color: $st-color-green-leaf;
+}
+
 /**********************************************************************************************************************
  * MATERIAL OVERRIDE
  **********************************************************************************************************************

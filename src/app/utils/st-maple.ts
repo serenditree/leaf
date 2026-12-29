@@ -2,15 +2,17 @@ export class StMaple {
 
     /**
      * Maps the property values of an original object to a target object based on property keys/names.
-     * @param {[key: string]: any} from Original object.
+     * @param {[key: string]: unknown} from Original object.
      * @param {T} to Target object.
      * @returns {T} Target object with property values from the original object.
      */
-    public static map<T extends object>(from: Record<string, any>, to: T): T {
+    public static map<T extends object>(from: Record<string, unknown>, to: T): T {
+        const target = to as Record<string, unknown>;
+
         Object.keys(from).forEach((key) => {
             // eslint-disable-next-line no-prototype-builtins
-            if (from.hasOwnProperty(key) && (to as any).hasOwnProperty(key)) {
-                (to as any)[key] = from[key];
+            if (from.hasOwnProperty(key) && target.hasOwnProperty(key)) {
+                target[key] = from[key];
             }
         });
 

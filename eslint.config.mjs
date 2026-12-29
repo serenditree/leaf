@@ -14,9 +14,8 @@ export default defineConfig(
         ],
         processor: angular.processInlineTemplates,
         rules: {
-            // Components keep ChangeDetectionStrategy.Eager: moving them to OnPush changes when views update.
             "@angular-eslint/prefer-on-push-component-change-detection": "off",
-            "@typescript-eslint/no-explicit-any": "off",
+            "@typescript-eslint/no-explicit-any": "warn",
             "@angular-eslint/no-output-on-prefix": "warn",
             "@angular-eslint/prefer-standalone": "error",
             "@angular-eslint/directive-selector": [

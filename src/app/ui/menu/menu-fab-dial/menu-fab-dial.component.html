@@ -1,5 +1,9 @@
 @if (fabToggleActive) {
-    <div (click)="toggleFab()" class="fab-backdrop" animate.enter="st-fade-enter" animate.leave="st-fade-leave"></div>
+    <div
+        (click)="toggleFab()"
+        animate.enter="st-fade-enter" animate.leave="st-fade-leave"
+        class="fab-backdrop"
+        role="presentation"></div>
 }
 <div class="fab-container" animate.enter="st-fade-enter" animate.leave="st-fade-leave">
     <button (click)="toggleFab()" class="fab-toggle" mat-mini-fab>
@@ -10,7 +14,7 @@
             <mat-icon class="st-fab-icon">close</mat-icon>
         }
     </button>
-    <div (click)="toggleFab()">
+    <div (click)="toggleFab()" role="presentation">
         @if (fabToggleActive) {
             <ng-content></ng-content>
         }

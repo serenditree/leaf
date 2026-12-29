@@ -82,12 +82,11 @@ export class StOak {
 
     /**
      * Touches everything... and triggers validation feedback.
-     * @param {FormGroup | FormArray} control FormGroup or FormArray to be touched
+     * @param {UntypedFormGroup | UntypedFormArray} control FormGroup or FormArray to be touched
      */
     public static touch(control: UntypedFormGroup | UntypedFormArray): void {
         control.markAsTouched();
-        for (const i in control.controls) {
-            const c = (control.controls as any)[i] as AbstractControl;
+        for (const c of Object.values<AbstractControl>(control.controls)) {
             if (c instanceof UntypedFormControl) {
                 c.markAsTouched();
             } else {

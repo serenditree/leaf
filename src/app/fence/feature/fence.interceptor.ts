@@ -17,7 +17,7 @@ export class FenceInterceptor implements HttpInterceptor {
 
     private readonly _fenceService = inject(FenceService);
 
-    intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
         let fenceReq;
 
         // The session cookie goes to the API only, and counts there only with this header.

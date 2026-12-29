@@ -4,6 +4,7 @@ import {Component, Injector, Input, OnDestroy, OnInit, ViewChild, afterNextRende
 import {MapService} from '../../map/service/map.service';
 import {Observable, Subscription} from 'rxjs';
 import {SearchService} from '../../search/service/search.service';
+import {Seed} from '../model/seed';
 import {StDraft} from '../../utils/st-draft';
 import {StOak} from '../../utils/st-oak';
 import {UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
@@ -159,6 +160,6 @@ export class SeedNewBaseComponent implements OnInit, OnDestroy {
     }
 
     public isLocationMutable(): boolean {
-        return typeof this._parent === 'undefined' || (this._parent as any).trail;
+        return typeof this._parent === 'undefined' || (this._parent as Seed).trail;
     }
 }

@@ -13,15 +13,15 @@ import {StEllipsisLinePipe} from '../../pipes/st-ellipsis-line.pipe';
 })
 export class JsonComponent {
 
-    private _object: any;
+    private _object: unknown;
     private _isActive = false;
 
     @Input()
-    set object(object: any) {
+    set object(object: unknown) {
         this._object = object;
     }
 
-    get object(): any {
+    get object(): unknown {
         return this._object;
     }
 

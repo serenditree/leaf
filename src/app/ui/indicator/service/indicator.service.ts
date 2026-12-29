@@ -5,7 +5,7 @@ import {Injectable} from '@angular/core';
 export class IndicatorService {
 
     private readonly _isVisibleSubject = new BehaviorSubject<boolean>(false);
-    private _timeout: any;
+    private _timeout?: ReturnType<typeof setTimeout>;
 
     get isVisibleObservable(): Observable<boolean> {
         return this._isVisibleSubject.asObservable();

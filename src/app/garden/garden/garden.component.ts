@@ -64,7 +64,7 @@ export class GardenComponent extends AbstractSeedComponent<Garden> implements On
         return this._seed;
     }
 
-    get gardenState(): any {
+    get gardenState(): {seed: Garden} {
         return {
             seed: this._seed
         };

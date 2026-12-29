@@ -4,11 +4,14 @@
             <div animate.enter="st-slide-enter-vertical" animate.leave="st-slide-leave-vertical">
                 <h2>Poll {{ pollIndex + 1 }} &nbsp;
                     @if (pollsArray.controls.length > 1) {
-                        <a (click)="removePoll(pollIndex)"
-                           matTooltip="remove poll {{pollIndex + 1}}"
-                           matTooltipShowDelay="700">
+                        <button (click)="removePoll(pollIndex)"
+                                [attr.aria-label]="'remove poll ' + (pollIndex + 1)"
+                                class="st-button"
+                                matTooltip="remove poll {{pollIndex + 1}}"
+                                matTooltipShowDelay="700"
+                                type="button">
                             <mat-icon fontIcon="fa-minus-circle" fontSet="fa"></mat-icon>
-                        </a>
+                        </button>
                     }
                 </h2>
                 <div [formGroupName]="pollIndex">
@@ -42,11 +45,14 @@
                     <ul>
                         @for (option of optionControls(pollIndex); track option; let optionIndex = $index) {
                             <li>
-                                <a (click)="removeOption(pollIndex, optionIndex)"
-                                   matTooltip="remove option"
-                                   matTooltipShowDelay="700">
+                                <button (click)="removeOption(pollIndex, optionIndex)"
+                                        aria-label="remove option"
+                                        class="st-button"
+                                        matTooltip="remove option"
+                                        matTooltipShowDelay="700"
+                                        type="button">
                                     <mat-icon fontIcon="fa-minus-circle" fontSet="fa"></mat-icon>
-                                </a>
+                                </button>
                                 &nbsp;{{ option.get('text')?.value }}
                             </li>
                         }
@@ -56,8 +62,8 @@
         }
     </div>
     <br>
-    <a (click)="addPoll()">
+    <button (click)="addPoll()" class="st-button" type="button">
         <mat-icon fontIcon="fa-plus-circle" fontSet="fa"></mat-icon>
         Add another poll
-    </a>
+    </button>
 </form>
