@@ -26,7 +26,7 @@ export class UserService {
     public retrieveByUsername(username: string): Observable<User> {
         return new Observable((observer) => {
             this._http
-                .get<User>(StMaple.joinUrl(this.BASE_URL_USER, username))
+                .get<User>(StMaple.joinUrl(this.BASE_URL_USER, encodeURIComponent(username)))
                 .subscribe({
                     next: (response) => {
                         observer.next(response);
@@ -44,7 +44,7 @@ export class UserService {
     public retrieveBySubstring(substring: string): Observable<User[]> {
         return new Observable((observer) => {
             this._http
-                .get<User[]>(StMaple.joinUrl(this.BASE_URL_USER, 'retrieve', substring))
+                .get<User[]>(StMaple.joinUrl(this.BASE_URL_USER, 'retrieve', encodeURIComponent(substring)))
                 .subscribe({
                     next: (response) => {
                         observer.next(response);
