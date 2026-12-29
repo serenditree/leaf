@@ -69,6 +69,11 @@ $st-content-margin-gt-lg: (100% - $st-content-width-gt-lg) * 0.5;
 
 $st-content-bottom-spacer: 10000px; // enable scrolling past bottom of content and always hide map
 
+$st-zoom: var(--st-zoom, 1); // set per breakpoint below
+$st-zoom-gt-sm: 1.1;
+$st-zoom-gt-md: 1.2;
+$st-zoom-gt-md-min-height: 750px; // shorter windows keep the smaller zoom to leave room for content
+
 $st-input-width: 100%;
 $st-input-width-gt-sm: 400px;
 /**********************************************************************************************************************
@@ -132,6 +137,29 @@ body {
     color: $st-color-gray-primary;
     background-color: $st-background-color;
     -webkit-tap-highlight-color: transparent; // PWA
+}
+
+@include media.gt-sm {
+    :root {
+        --st-zoom: #{$st-zoom-gt-sm};
+    }
+}
+
+@media #{media.$gt-md} and (min-height: $st-zoom-gt-md-min-height) {
+    :root {
+        --st-zoom: #{$st-zoom-gt-md};
+    }
+}
+
+// Overlay panes are positioned in viewport pixels by the cdk. Hence, only their content is allowed to be zoomed.
+st-root,
+.cdk-overlay-pane > * {
+    zoom: $st-zoom;
+}
+
+// Inline popovers (e.g. autocomplete) are rendered within the zoomed root.
+st-root .cdk-overlay-popover {
+    zoom: calc(1 / $st-zoom);
 }
 
 h1 {

@@ -3,6 +3,7 @@ import {
     AfterViewInit,
     Component,
     ElementRef,
+    HostListener,
     OnDestroy,
     OnInit,
     ViewChild,
@@ -109,7 +110,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
                 style: MapComponent.MAP_STYLE,
                 center: MapComponent.MAP_DEFAULT_CENTER,
                 zoom: MapComponent.MAP_DEFAULT_ZOOM,
-                attributionControl: false
+                attributionControl: false,
+                pixelRatio: this._getPixelRatio()
             }
         );
 
@@ -148,6 +150,18 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         this._mapNavigationSubscription.unsubscribe();
         this._isSearchFocusedSubscription.unsubscribe();
         this._isFilterFocusedSubscription.unsubscribe();
+    }
+
+    @HostListener('window:resize', [])
+    private _onWindowResize(): void {
+        this._map.setPixelRatio(this._getPixelRatio());
+    }
+
+    /**
+     * Includes the css zoom (see styles.scss) to keep the map sharp.
+     */
+    private _getPixelRatio(): number {
+        return window.devicePixelRatio * (this._mapContainer.nativeElement.currentCSSZoom ?? 1);
     }
 
     public locate(): void {

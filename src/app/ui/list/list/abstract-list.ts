@@ -61,7 +61,8 @@ export abstract class AbstractList<T extends AbstractSeed> implements OnInit {
         if (itemElement) {
             window.scroll(
                 {
-                    top: itemElement.offsetTop + this._offset,
+                    // offsets are relative to the css zoom (see styles.scss) but the window is not zoomed
+                    top: (itemElement.offsetTop + this._offset) * (itemElement.currentCSSZoom ?? 1),
                     behavior: 'smooth'
                 }
             );
