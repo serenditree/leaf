@@ -79,9 +79,6 @@
     </div>
     <br>
     <br>
-    <st-dnd (turing)="onTuring($event)"></st-dnd>
-    <br>
-    <br>
     <mat-checkbox (change)="onAgreement($event)">
         By checking this checkbox and pressing "Submit" you agree to the "Terms of Use" and confirm that you have read
         the "Privacy Policy" below.
@@ -89,7 +86,7 @@
     <br>
     <br>
     <br>
-    <button (click)="onSubmit()" [disabled]="submitted || !turing || !agreed" color="accent" mat-button>Submit</button>
+    <button (click)="onSubmit()" [disabled]="submitted || !agreed" color="accent" mat-button>Submit</button>
     <br>
     <br>
     <st-terms></st-terms>

@@ -62,12 +62,14 @@ export class FenceService {
         if (error.error instanceof ErrorEvent) {
             console.error(`Client or transport error: ${error.error.message}`);
             observer.error(new UiResponse(1, error.error.message));
+        } else if (error.status === HTTP_STATUS.TOO_MANY_REQUESTS) {
+            observer.error(new UiResponse(error.status, 'Too many attempts. Please try again later.'));
         } else {
             if (error.status !== HTTP_STATUS.UNAUTHORIZED &&
                 error.status !== HTTP_STATUS.CONFLICT) {
                 console.warn(error);
             }
-            observer.error(new UiResponse(error.status, error.error ? error.error.message : error.statusText));
+            observer.error(new UiResponse(error.status, error.error?.message ?? 'Sorry, something went wrong'));
         }
     }
 
@@ -82,10 +84,6 @@ export class FenceService {
         return new HttpHeaders(authInfo);
     }
 
-    /**
-     * Sign up for new users.
-     * @param principal with minimal authentication data.
-     */
     private static _randomString(): string {
         return FenceService._base64Url(crypto.getRandomValues(new Uint8Array(32)));
     }
@@ -232,7 +230,6 @@ export class FenceService {
             sessionStorage.setItem(FenceService.PENDING_VERIFICATION_KEY, JSON.stringify(pendingVerification));
             window.location.assign(authorizationUrl.toString());
         } catch (error) {
-            // Eg no secure context (HTTPS or localhost) for the Web Crypto API.
             this._messageService.error('Verification failed.');
             console.error(error);
         }

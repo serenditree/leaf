@@ -14,7 +14,6 @@ import {UserService} from '../../user/service/user.service';
 import {finalize, map, switchMap} from 'rxjs/operators';
 import {MatFormField, MatLabel, MatInput, MatError, MatHint, MatSuffix} from '@angular/material/input';
 import {MatIcon} from '@angular/material/icon';
-import {BotDndComponent} from '../bot-dnd/bot-dnd.component';
 import {MatButton} from '@angular/material/button';
 import {TermsComponent} from '../../about/terms/terms.component';
 import {ContactComponent} from '../../about/contact/contact.component';
@@ -33,7 +32,6 @@ import {ContactComponent} from '../../about/contact/contact.component';
         MatHint,
         MatIcon,
         MatSuffix,
-        BotDndComponent,
         MatCheckbox,
         MatButton,
         TermsComponent,
@@ -47,12 +45,7 @@ export class SignUpComponent extends AbstractFenceComponent implements OnInit {
     private readonly _indicator = inject(IndicatorService);
     private readonly _messageService = inject(MessageService);
 
-    private _turing = false;
     private _agreed = false;
-
-    get turing(): boolean {
-        return this._turing;
-    }
 
     get agreed(): boolean {
         return this._agreed;
@@ -72,16 +65,12 @@ export class SignUpComponent extends AbstractFenceComponent implements OnInit {
         );
     }
 
-    onTuring(event: boolean): void {
-        this._turing = event.valueOf();
-    }
-
     onAgreement($event: MatCheckboxChange): void {
         this._agreed = $event.checked;
     }
 
     onSubmit(): void {
-        if (this._formGroup.valid && this._turing && this._agreed) {
+        if (this._formGroup.valid && this._agreed) {
             this._indicator.progressStart();
             this._submitted = true;
 
@@ -99,7 +88,8 @@ export class SignUpComponent extends AbstractFenceComponent implements OnInit {
                         console.log(uiResponse);
                     },
                     error: (uiResponse) => {
-                        if (uiResponse.code === HTTP_STATUS.CONFLICT) {
+                        if (uiResponse.code === HTTP_STATUS.CONFLICT ||
+                            uiResponse.code === HTTP_STATUS.TOO_MANY_REQUESTS) {
                             this._messageService.error(uiResponse.text);
                         } else {
                             this._messageService.error('Sorry, something went wrong');
