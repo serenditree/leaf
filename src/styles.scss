@@ -177,6 +177,18 @@ a:hover {
 }
 
 /**********************************************************************************************************************
+ * LIST
+ **********************************************************************************************************************/
+// Full page lists rest at the distance to the map that is used for scrolling to an item (see abstract-list.ts).
+@include media.lt-md {
+    .st-content-elevator > st-seed-list > .st-seed-list-item:first-child,
+    .st-content-elevator > st-garden-list > .st-seed-list-item:first-child,
+    .st-content-elevator > st-seed-trail > st-seed-list > .st-seed-list-item:first-child {
+        margin-top: -25px;
+    }
+}
+
+/**********************************************************************************************************************
  * MATERIAL OVERRIDE
  **********************************************************************************************************************
  * INPUT

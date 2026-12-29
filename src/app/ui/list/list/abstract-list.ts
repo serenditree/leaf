@@ -57,17 +57,11 @@ export abstract class AbstractList<T extends AbstractSeed> implements OnInit {
     }
 
     protected _scrollToItem(id: string): void {
-        if (this._itemElements) {
-            let itemIndex = 0;
-            const itemElement = this._itemElements.find(
-                (item, index) => {
-                    itemIndex = index;
-                    return item.nativeElement.id === id;
-                }
-            );
+        const itemElement = this._itemElements?.find((item) => item.nativeElement.id === id)?.nativeElement;
+        if (itemElement) {
             window.scroll(
                 {
-                    top: itemIndex === 0 ? 0 : itemElement?.nativeElement.offsetTop + this._offset,
+                    top: itemElement.offsetTop + this._offset,
                     behavior: 'smooth'
                 }
             );
@@ -77,9 +71,9 @@ export abstract class AbstractList<T extends AbstractSeed> implements OnInit {
     @HostListener('window:resize', [])
     private _onInitAndWindowResize(): void {
         if (this._layoutService.isMobile()) {
-            this._offset = 0;
+            this._offset = -25;
         } else {
-            this._offset = 40;
+            this._offset = 0;
         }
     }
 }

@@ -4,6 +4,10 @@
 
 @include animations.st-slide-enter(horizontal);
 
+:host {
+    display: block; // offsetTop of inline hosts is not reliable for scrolling
+}
+
 .st-seed-list-item {
     margin-top: 40px;
     cursor: pointer;
