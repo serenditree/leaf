@@ -1,7 +1,5 @@
-import {Component, HostBinding, HostListener, Input, OnInit, inject, ChangeDetectionStrategy} from '@angular/core';
-import {GardenTagPrintComponent} from '../garden-tag-print/garden-tag-print.component';
+import {Component, HostBinding, HostListener, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Garden} from '../../model/garden';
-import {MatDialog} from '@angular/material/dialog';
 import {environment} from '../../../../environments/environment';
 import {QRCodeComponent} from 'angularx-qrcode';
 
@@ -13,8 +11,6 @@ import {QRCodeComponent} from 'angularx-qrcode';
     imports: [QRCodeComponent]
 })
 export class GardenTagComponent implements OnInit {
-    private readonly _gardenTagPrintDialog = inject(MatDialog);
-
     private static readonly TAG_FOREGROUND_ACTIVE = '#000';
     private static readonly TAG_FOREGROUND_INACTIVE = '#666';
 
@@ -22,9 +18,6 @@ export class GardenTagComponent implements OnInit {
     private _size!: number;
     private _color = GardenTagComponent.TAG_FOREGROUND_INACTIVE;
     private _clickable = true;
-
-    @HostListener('click')
-    private readonly _clickListener = this._onClick;
 
     @HostListener('mouseover')
     private readonly _mouseOverListener = this._onMouseOver;
@@ -71,15 +64,6 @@ export class GardenTagComponent implements OnInit {
 
         if (!this._clickable) {
             this._noHover = true;
-        }
-    }
-
-    private _onClick(): void {
-        if (this._clickable) {
-            this._gardenTagPrintDialog.open(
-                GardenTagPrintComponent,
-                {data: this._garden}
-            );
         }
     }
 

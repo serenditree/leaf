@@ -16,7 +16,7 @@
 <div class="st-seed-text">
     <h1>{{ garden?.title }}</h1>
     @if (garden) {
-        <st-garden-tag [garden]="garden" [size]="70"></st-garden-tag>
+        <st-garden-tag (click)="openTag()" [garden]="garden" [size]="70"></st-garden-tag>
     }
     <p class="st-text">{{ garden?.text }}</p>
 </div>

@@ -14,6 +14,7 @@ import {SeedType} from '../../seed/model/seed-type.enum';
 import {MenuSubComponent} from '../../ui/menu/menu-sub/menu-sub.component';
 import {NavContainerComponent} from '../../ui/nav/nav-container/nav-container.component';
 import {NavItemComponent} from '../../ui/nav/nav-item/nav-item.component';
+import {GardenTagPrintComponent} from '../garden-tag/garden-tag-print/garden-tag-print.component';
 import {GardenTagComponent} from '../garden-tag/garden-tag/garden-tag.component';
 import {SeedListComponent} from '../../seed/seed-list/seed-list/seed-list.component';
 import {MatButton} from '@angular/material/button';
@@ -81,6 +82,13 @@ export class GardenComponent extends AbstractSeedComponent<Garden> implements On
 
     ngOnDestroy(): void {
         super._onDestroy();
+    }
+
+    public openTag(): void {
+        this._confirmDialog.open(
+            GardenTagPrintComponent,
+            {data: this.garden}
+        );
     }
 
     protected _onSeedResponse(garden: Garden): void {
