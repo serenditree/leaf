@@ -14,14 +14,26 @@ import {MatCheckbox} from '@angular/material/checkbox';
 import {MatFormField} from '@angular/material/input';
 import {MatSelect} from '@angular/material/select';
 import {MatOption} from '@angular/material/autocomplete';
+import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
 
-@Component({
-    selector: 'st-settings',
-    templateUrl: './settings.component.html',
-    styleUrls: ['./settings.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MatButton, MatCheckbox, ReactiveFormsModule, FormsModule, MatFormField, MatSelect, MatOption]
-})
+@Component(
+    {
+        selector: 'st-settings',
+        templateUrl: './settings.component.html',
+        styleUrls: ['./settings.component.scss'],
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [
+            MatButton,
+            MatCheckbox,
+            ReactiveFormsModule,
+            FormsModule,
+            MatFormField,
+            MatSelect,
+            MatOption,
+            StGreetingPipe
+        ]
+    }
+)
 export class SettingsComponent implements OnInit, OnDestroy {
     private readonly _route = inject(ActivatedRoute);
     private readonly _router = inject(Router);
@@ -55,20 +67,24 @@ export class SettingsComponent implements OnInit, OnDestroy {
         });
 
         this._fenceService.retrieveVerificationProviders().subscribe({
-            next: (providers) => {
-                this.providers = providers;
-                if (providers.length > 0) {
-                    this.countryControl.setValue(providers[0].country);
-                }
-            },
-            error: (error) => {
-                console.error(error);
-            }
-        });
+                                                                         next: (providers) => {
+                                                                             this.providers = providers;
+                                                                             if (providers.length > 0) {
+                                                                                 this.countryControl.setValue(providers[0].country);
+                                                                             }
+                                                                         },
+                                                                         error: (error) => {
+                                                                             console.error(error);
+                                                                         }
+                                                                     });
     }
 
     ngOnDestroy(): void {
         this._queryParamsSubscription.unsubscribe();
+    }
+
+    get username(): string {
+        return this._fenceService.getUsername() ?? '';
     }
 
     get isVerified(): boolean {

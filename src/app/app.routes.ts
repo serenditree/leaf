@@ -12,7 +12,6 @@ import {seedParentResolver} from './seed/feature/seed-parent.resolver';
 import {SettingsComponent} from './user/settings/settings.component';
 import {SignInComponent} from './fence/sign-in/sign-in.component';
 import {SignUpComponent} from './fence/sign-up/sign-up.component';
-import {UserComponent} from './user/user/user.component';
 
 export const routes: Routes = [
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -106,19 +105,12 @@ export const routes: Routes = [
     {
         path: 'user',
         pathMatch: 'full',
-        redirectTo: '/user/garden'
+        redirectTo: '/user/settings'
     },
     {
         path: 'user',
         canActivateChild: [FenceGuardChild],
         children: [
-            {
-                path: 'garden',
-                component: UserComponent,
-                data: {
-                    submenu: true
-                }
-            },
             {
                 path: 'settings',
                 component: SettingsComponent,

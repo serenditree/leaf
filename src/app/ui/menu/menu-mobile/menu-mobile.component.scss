@@ -17,6 +17,7 @@
     background-color: variables.$st-background-color;
     display: flex;
     flex-direction: column;
+    overflow-y: auto; // small screens
     @include variables.st-transparency(.9);
 }
 

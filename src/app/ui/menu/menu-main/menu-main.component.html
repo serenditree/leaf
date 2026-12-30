@@ -28,19 +28,11 @@
                  routerLink="/cultivate"
                  text="Cultivate">
     </st-nav-item>
-    @if (!isMobile) {
-        <st-nav-item
-            [routerLinkActiveOptions]="{exact: false}"
-            routerLink="/user"
-            text="Garden">
-        </st-nav-item>
-    }
     @if (isMobile) {
         <st-nav-item [iconOutlined]="true"
-                     [routerLinkActiveOptions]="{exact: true}"
-                     iconRight="person"
-                     routerLink="/user/settings"
-                     text="Settings">
+                     iconRight="home"
+                     routerLink="/"
+                     text="Home">
         </st-nav-item>
     }
 </st-nav-container>

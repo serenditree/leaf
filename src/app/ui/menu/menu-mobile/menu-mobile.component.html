@@ -15,6 +15,11 @@
                                      [iconRight]="themeService.isDark ? 'light_mode' : 'dark_mode'"
                                      [text]="themeService.isDark ? 'Light mode' : 'Dark mode'">
                         </st-nav-item>
+                        <st-nav-item [iconOutlined]="true"
+                                     iconRight="person"
+                                     routerLink="/user/settings"
+                                     text="Settings">
+                        </st-nav-item>
                         @if (!fenceService.isAuthenticated()) {
                             <st-nav-item (click)="fenceService.signInRedirect()"
                                          iconRight="power_settings_new"
