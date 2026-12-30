@@ -287,12 +287,14 @@ mat-slide-toggle {
 .mat-snack-bar {
     @include mat.snack-bar-overrides((
         container-color: $st-color-green-leaf,
+        supporting-text-color: #fff,
     ));
 }
 
 .mat-snack-bar-error {
     @include mat.snack-bar-overrides((
         container-color: $st-color-orange-warning,
+        supporting-text-color: #fff,
     ));
 }
 
