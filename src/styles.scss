@@ -10,19 +10,34 @@
 /**********************************************************************************************************************
  * GLOBAL DEFAULTS
  **********************************************************************************************************************/
+:root {
+    --st-dark-base: #2d3034; // the one color to change for another dark mode
+    --st-dark-map: 1; // strength of the dark map filter
+    color-scheme: light dark;
+}
+
+:root.st-light {
+    color-scheme: light;
+}
+
+:root.st-dark {
+    color-scheme: dark;
+}
+
 $st-font-family: 'Quicksand', sans-serif;
 $st-font-size-h1: 20px;
 $st-font-size-h2: 18px;
 $st-font-size-p: 16px;
 
-$st-background-color: #fafafa;
-$st-background-color-button: #fff;
+$st-dark-base: var(--st-dark-base);
+$st-background-color: light-dark(#fafafa, $st-dark-base);
+$st-background-color-button: light-dark(#fff, color-mix(in oklab, $st-dark-base, #fff 9%));
 
-$st-color-gray-primary: #666;
-$st-color-gray-secondary: #999;
-$st-color-gray-light: #ccc;
-$st-color-blue-accent: #343d46;
-$st-color-orange-trail: #cc7832;
+$st-color-gray-primary: light-dark(#666, color-mix(in oklab, $st-dark-base, #fff 90%));
+$st-color-gray-secondary: light-dark(#999, color-mix(in oklab, $st-dark-base, #fff 62%));
+$st-color-gray-light: light-dark(#ccc, color-mix(in oklab, $st-dark-base, #fff 26%));
+$st-color-blue-accent: light-dark(#343d46, color-mix(in oklab, $st-dark-base, #fff 72%));
+$st-color-orange-trail: light-dark(#cc7832, #d9965f);
 $st-color-blue-tint: #add8e6;
 $st-color-green-leaf: #91aa5d;
 $st-color-yellow-warning: #daa520;
@@ -47,7 +62,7 @@ $st-menu-fab-z-index: $st-menu-z-index + 20;
 $st-menu-mobile-z-index: $st-menu-z-index + 15;
 
 $st-map-height: var(--st-map-height, 50svh); // fixed to the initial viewport
-$st-map-height-gt-sm: 280px;
+$st-map-height-gt-sm: 300px;
 $st-map-search-width: 320px;
 $st-map-z-index: $st-menu-z-index;
 
@@ -71,7 +86,7 @@ $st-content-bottom-spacer: 10000px; // enable scrolling past bottom of content a
 
 $st-zoom: var(--st-zoom, 1); // set per breakpoint below
 $st-zoom-gt-sm: 1.1;
-$st-zoom-gt-md: 1.2;
+$st-zoom-gt-md: 1.1;
 $st-zoom-gt-md-min-height: 750px; // shorter windows keep the smaller zoom to leave room for content
 
 $st-input-width: 100%;
@@ -79,6 +94,11 @@ $st-input-width-gt-sm: 400px;
 /**********************************************************************************************************************
  * GLOBAL EFFECTS/DECORATIONS
  **********************************************************************************************************************/
+@mixin st-transparency($opacity:.9) {
+    $percentage: $opacity * 100%;
+    background-color: color-mix(in srgb, $st-background-color $percentage, transparent) !important;
+}
+
 @mixin st-shadow($display) {
     @if $display == top {
         @include utils.st-polyfill-property(box-shadow, 0 -8px 10px -10px rgba(0, 0, 0, 0.2));
@@ -87,10 +107,6 @@ $st-input-width-gt-sm: 400px;
     } @else {
         @include utils.st-polyfill-property(box-shadow, none);
     }
-}
-
-@mixin st-transparency($opacity:.9) {
-    background-color: rgba($st-background-color, $opacity) !important;
 }
 
 $st-line: 1px dotted $st-color-gray-light;
@@ -151,13 +167,11 @@ body {
     }
 }
 
-// Overlay panes are positioned in viewport pixels by the cdk. Hence, only their content is allowed to be zoomed.
 st-root,
 .cdk-overlay-pane > * {
     zoom: $st-zoom;
 }
 
-// Inline popovers (e.g. autocomplete) are rendered within the zoomed root.
 st-root .cdk-overlay-popover {
     zoom: calc(1 / $st-zoom);
 }
@@ -434,4 +448,31 @@ mat-slide-toggle {
 
 .st-bg-accent-blue {
     background-color: $st-color-blue-accent !important;
+}
+
+/**********************************************************************************************************************
+ * DARK SURFACES
+ **********************************************************************************************************************/
+html.st-dark {
+    @include mat.dialog-overrides((
+        container-color: $st-background-color-button,
+    ));
+    @include mat.autocomplete-overrides((
+        background-color: $st-background-color-button,
+    ));
+    @include mat.select-overrides((
+        panel-background-color: $st-background-color-button,
+    ));
+    @include mat.tooltip-overrides((
+        container-color: $st-color-gray-light,
+        supporting-text-color: #fff,
+    ));
+
+    // Enabled buttons of the fab dial look the same as in light mode.
+    .st-fab-button-container button:not(:disabled) {
+        color-scheme: light;
+        @include mat.fab-overrides((
+            small-container-color: $st-background-color-button,
+        ));
+    }
 }

@@ -8,7 +8,6 @@ $st-chart-size: 120px;
 }
 
 .st-chart-canvas {
-    // Chart.js does not support css zoom for pointer events. Hence, the canvas is scaled by its size.
     zoom: calc(1 / styles.$st-zoom);
     width: calc($st-chart-size * styles.$st-zoom);
     height: calc($st-chart-size * styles.$st-zoom);

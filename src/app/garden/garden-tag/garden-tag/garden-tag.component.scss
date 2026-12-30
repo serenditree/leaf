@@ -5,3 +5,9 @@
 :host(.no-hover:hover) {
     cursor: default !important;
 }
+
+:host-context(.st-dark) qrcode {
+    display: block;
+    padding: 8px;
+    background-color: #fff;
+}

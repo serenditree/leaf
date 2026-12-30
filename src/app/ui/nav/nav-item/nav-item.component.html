@@ -21,7 +21,11 @@
             </span>
         } @else if (icon) {
             <a>
-                <mat-icon [fontIcon]="icon" [fontSet]="set"></mat-icon>
+                @if (set === 'material') {
+                    <mat-icon>{{ icon }}</mat-icon>
+                } @else {
+                    <mat-icon [fontIcon]="icon" [fontSet]="set"></mat-icon>
+                }
             </a>
         } @else if (text) {
             <a [ngClass]="{'st-nav-item-active': active}">

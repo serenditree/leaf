@@ -11,6 +11,20 @@
     height: 100%;
 }
 
+#st-map .maplibregl-canvas {
+    filter: grayscale(1);
+}
+
+.st-dark #st-map {
+    isolation: isolate;
+    background-color: oklch(from styles.$st-dark-base l 0 0);
+}
+
+.st-dark #st-map .maplibregl-canvas {
+    filter: grayscale(1) invert(var(--st-dark-map));
+    mix-blend-mode: screen;
+}
+
 .st-map-container {
     position: fixed;
     z-index: styles.$st-map-z-index;
@@ -63,7 +77,7 @@
     right: styles.$st-content-margin;
     width: styles.$st-map-search-width;
     height: 100%;
-    border-top: 1px dotted #ccc;
+    border-top: 1px dotted styles.$st-color-gray-light;
     @include styles.st-transparency(.8);
 }
 
@@ -120,6 +134,10 @@ $st-marker-size: 50px;
 .st-marker-icon {
     line-height: $st-marker-size !important;
     cursor: pointer;
+}
+
+.st-dark .st-map-container .st-garden-gray {
+    color: styles.$st-color-green-leaf !important;
 }
 
 $st-map-control-size: 30px;

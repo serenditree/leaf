@@ -1,26 +1,40 @@
 import {Chart, TooltipItem} from 'chart.js/auto';
-import {Component, ElementRef, Input, OnInit, ViewChild, inject, ChangeDetectionStrategy} from '@angular/core';
+import {
+    Component,
+    ElementRef,
+    Input,
+    OnDestroy,
+    OnInit,
+    ViewChild,
+    inject,
+    ChangeDetectionStrategy
+} from '@angular/core';
 import {FenceService} from '../../fence/service/fence.service';
 import {FenceType} from '../../fence/model/fence-type.enum';
 import {PollOption} from '../model/poll-option';
 import {PollService} from '../service/poll.service';
 import {Poll} from '../model/poll';
+import {Subscription} from 'rxjs';
+import {ThemeService} from '../../ui/theme/service/theme.service';
 import {StUtils} from '../../utils/st-utils';
 import {NgClass} from '@angular/common';
 import {MatRadioGroup, MatRadioButton} from '@angular/material/radio';
 import {ReactiveFormsModule, FormsModule} from '@angular/forms';
 import {MatButton} from '@angular/material/button';
 
-@Component({
-    selector: 'st-chart',
-    templateUrl: './chart.component.html',
-    styleUrls: ['./chart.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgClass, MatRadioGroup, ReactiveFormsModule, FormsModule, MatRadioButton, MatButton]
-})
-export class ChartComponent implements OnInit {
+@Component(
+    {
+        selector: 'st-chart',
+        templateUrl: './chart.component.html',
+        styleUrls: ['./chart.component.scss'],
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [NgClass, MatRadioGroup, ReactiveFormsModule, FormsModule, MatRadioButton, MatButton]
+    }
+)
+export class ChartComponent implements OnInit, OnDestroy {
     private readonly _pollService = inject(PollService);
     private readonly _fenceService = inject(FenceService);
+    private readonly _themeService = inject(ThemeService);
 
     private static readonly DEFAULT_FONT = {
         family: 'Quicksand',
@@ -30,7 +44,6 @@ export class ChartComponent implements OnInit {
     private static readonly ANIMATION_DURATION = 1400;
     private static readonly DISPLAY_LEGEND = false;
     private static readonly CHART_TYPE = 'doughnut';
-    private static readonly HOVER_BORDER_COLOR = '#fff';
     private static readonly COLOR_SCHEME = [
         'rgb(120,144,156)',
         'rgba(167, 192, 205, 1)',
@@ -53,6 +66,7 @@ export class ChartComponent implements OnInit {
     private _selectedIndex = -1;
     private _totalVotes = 0;
     private _isVotingAllowed = false;
+    private _themeSubscription!: Subscription;
 
     @ViewChild('chartCanvas', {static: true})
     private readonly _chartCanvas!: ElementRef;
@@ -96,40 +110,53 @@ export class ChartComponent implements OnInit {
 
         if (this._fenceService.isAuthenticated()) {
             this._fenceService.isAuthorized(FenceType.POLL, this._poll.id, 'vote')
-                .subscribe({
-                    next: (response) => {
-                        this._isVotingAllowed = response.ok();
-                    },
-                    error: () => {
-                        this._isVotingAllowed = false;
+                .subscribe(
+                    {
+                        next: (response) => {
+                            this._isVotingAllowed = response.ok();
+                        },
+                        error: () => {
+                            this._isVotingAllowed = false;
+                        }
                     }
-                });
+                );
         }
 
         this._initChart();
         this._setChartData();
+        this._themeSubscription = this._themeService.isDarkObservable.subscribe(() => this._chart.update('none'));
+    }
+
+    ngOnDestroy(): void {
+        this._themeSubscription.unsubscribe();
     }
 
     public vote(): void {
         this._isVotingAllowed = false;
 
         this._pollService.vote(this.poll.id, this.pollOptions[this.selectedIndex].id)
-            .subscribe({
-                next: () => {
-                    this.pollOptions[this.selectedIndex].votes += 1;
-                    this._totalVotes += 1;
-                    this._setChartData(true);
-                },
-                error: (error) => {
-                    // TODO feedback
-                    this._isVotingAllowed = true;
-                    console.error(error);
+            .subscribe(
+                {
+                    next: () => {
+                        this.pollOptions[this.selectedIndex].votes += 1;
+                        this._totalVotes += 1;
+                        this._setChartData(true);
+                    },
+                    error: (error) => {
+                        // TODO feedback
+                        this._isVotingAllowed = true;
+                        console.error(error);
+                    }
                 }
-            });
+            );
     }
 
     public legendColor(index: number): string {
         return ChartComponent.COLOR_SCHEME[index % ChartComponent.COLOR_SCHEME.length];
+    }
+
+    private _borderColor(): string {
+        return getComputedStyle(document.body).backgroundColor;
     }
 
     private _initChart(): void {
@@ -144,7 +171,8 @@ export class ChartComponent implements OnInit {
                             data: [],
                             backgroundColor: ChartComponent.COLOR_SCHEME,
                             hoverBackgroundColor: ChartComponent.COLOR_SCHEME_HOVER,
-                            hoverBorderColor: ChartComponent.HOVER_BORDER_COLOR
+                            borderColor: this._borderColor,
+                            hoverBorderColor: this._borderColor
                         }
                     ]
                 },

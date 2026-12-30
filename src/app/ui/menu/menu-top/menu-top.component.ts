@@ -12,29 +12,33 @@ import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MenuMainComponent} from '../menu-main/menu-main.component';
 import {SearchComponent} from '../../../search/search/search.component';
+import {ThemeService} from '../../theme/service/theme.service';
 
-@Component({
-    selector: 'st-menu-top',
-    templateUrl: './menu-top.component.html',
-    styleUrls: ['./menu-top.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
-        MenuComponent,
-        RouterLink,
-        NavContainerComponent,
-        NavItemComponent,
-        MatIcon,
-        MatTooltip,
-        MenuMainComponent,
-        SearchComponent
-    ]
-})
+@Component(
+    {
+        selector: 'st-menu-top',
+        templateUrl: './menu-top.component.html',
+        styleUrls: ['./menu-top.component.scss'],
+        encapsulation: ViewEncapsulation.None,
+        changeDetection: ChangeDetectionStrategy.Eager,
+        imports: [
+            MenuComponent,
+            RouterLink,
+            NavContainerComponent,
+            NavItemComponent,
+            MatIcon,
+            MatTooltip,
+            MenuMainComponent,
+            SearchComponent
+        ]
+    }
+)
 export class MenuTopComponent implements OnInit, OnDestroy {
     private readonly _fenceService = inject(FenceService);
     private readonly _searchService = inject(SearchService);
     private readonly _layoutService = inject(LayoutService);
     private readonly _menuService = inject(MenuService);
+    private readonly _themeService = inject(ThemeService);
     private readonly _router = inject(Router);
 
     private _showSearch = false;
@@ -49,11 +53,15 @@ export class MenuTopComponent implements OnInit, OnDestroy {
     }
 
     get showShadow(): boolean {
-        return ! this._menuService.isMenuMobileActive;
+        return !this._menuService.isMenuMobileActive;
     }
 
     get fenceService(): FenceService {
         return this._fenceService;
+    }
+
+    get themeService(): ThemeService {
+        return this._themeService;
     }
 
     ngOnInit(): void {

@@ -6,6 +6,9 @@
                     <st-menu-main
                         align="right">
                         <st-nav-item routerLink="/about" text="About/Legal"></st-nav-item>
+                        <st-nav-item (click)="themeService.toggle()"
+                                     [text]="themeService.isDark ? 'Light mode' : 'Dark mode'">
+                        </st-nav-item>
                         @if (!fenceService.isAuthenticated()) {
                             <st-nav-item (click)="fenceService.signInRedirect()" text="Sign in"></st-nav-item>
                         } @else {

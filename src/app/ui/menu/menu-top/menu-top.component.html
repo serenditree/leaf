@@ -8,6 +8,14 @@
     <div class="st-menu-top-top">
         <st-nav-container align="right">
             <st-nav-item routerLink="/about" text="About/Legal"></st-nav-item>
+            <st-nav-item (click)="themeService.toggle()"
+                         [icon]="themeService.isDark ? 'light_mode' : 'dark_mode'"
+                         [matTooltip]="themeService.isDark ? 'light mode' : 'dark mode'"
+                         class="st-menu-top-icon-margin st-menu-top-theme"
+                         matTooltipPosition="below"
+                         matTooltipShowDelay="1000"
+                         set="material">
+            </st-nav-item>
             @if (!fenceService.isAuthenticated()) {
                 <st-nav-item (click)="fenceService.signInRedirect()"
                              class="st-menu-top-icon-margin"

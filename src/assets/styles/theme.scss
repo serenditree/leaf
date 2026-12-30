@@ -54,7 +54,19 @@ $serenditree-light: mat.m2-define-light-theme((
     )
 ));
 
+$serenditree-dark: mat.m2-define-dark-theme((
+    color: (
+        primary: $serenditree-primary,
+        accent: $serenditree-accent,
+        warn: $serenditree-warn,
+    )
+));
+
 @include mat.all-component-themes($serenditree-light);
+
+html.st-dark {
+    @include mat.all-component-colors($serenditree-dark);
+}
 /**********************************************************************************************************************
  * TYPOGRAPHY
  **********************************************************************************************************************/

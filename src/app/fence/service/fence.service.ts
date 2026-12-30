@@ -10,6 +10,7 @@ import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
 import {StMaple} from '../../utils/st-maple';
 import {StDraft} from '../../utils/st-draft';
 import {StOak} from '../../utils/st-oak';
+import {ThemeService} from '../../ui/theme/service/theme.service';
 import {UiResponse} from '../../ui/model/ui-response';
 import {CompletedVerification, PendingVerification, Verification, VerificationProvider} from '../model/verification';
 import {VerificationPurpose} from '../model/verification-purpose.enum';
@@ -21,6 +22,7 @@ export class FenceService {
     private readonly _router = inject(Router);
     private readonly _route = inject(ActivatedRoute);
     private readonly _messageService = inject(MessageService);
+    private readonly _themeService = inject(ThemeService);
 
     public static readonly ID_KEY = X_HTTP_HEADERS.ID;
     public static readonly USERNAME_KEY = X_HTTP_HEADERS.USERNAME;
@@ -155,6 +157,7 @@ export class FenceService {
                 // Removes all auth information. Only the server can delete the HttpOnly session cookie.
                 this._principal = null;
                 localStorage.clear();
+                this._themeService.save();
                 this._http.post<void>(StMaple.joinUrl(FenceService.BASE_URL_USER, 'sign-out'), null).subscribe({
                     error: (error: HttpErrorResponse) => console.warn('Session cookie not deleted.', error)
                 });
