@@ -39,7 +39,7 @@ export class SeedTrailComponent {
 
     public onSeedsUpdate(seeds: Seed[]): void {
         this._parent = seeds[0];
-        // The trail is its first seed's, whose trail ID is its own ID.
-        this._ownerId = seeds.find((seed) => seed.id === seed.trailId)?.userId ?? null;
+        // Only owners extend their trails: any seed will do. The first one might be removed or not on the list.
+        this._ownerId = seeds[0]?.userId ?? null;
     }
 }
