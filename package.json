@@ -13,12 +13,12 @@
         "lint-fix": "ng lint --fix"
     },
     "dependencies": {
-        "@angular/cdk": "^22.3.5",
+        "@angular/cdk": "^22.3.6",
         "@angular/common": "^22.3.4",
         "@angular/compiler": "^22.3.4",
         "@angular/core": "^22.3.4",
         "@angular/forms": "^22.3.4",
-        "@angular/material": "^22.3.5",
+        "@angular/material": "^22.3.6",
         "@angular/platform-browser": "^22.3.4",
         "@angular/router": "^22.3.4",
         "@angular/service-worker": "^22.3.4",
@@ -46,6 +46,6 @@
         "eslint": "^10.17.0",
         "ts-node": "^10.9.2",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.77.0"
+        "typescript-eslint": "^8.79.0"
     }
 }
