@@ -14,8 +14,9 @@ import {MatMiniFabButton} from '@angular/material/button';
 export class NavItemComponent {
     private _text!: string;
     private _textUnderline!: false;
-    private _set = 'fa';
     private _icon!: string;
+    private _iconRight!: string;
+    private _iconOutlined = false;
     private _iconClassList!: string[];
     private _routerLink!: string | null;
     private _routerLinkActiveOptions: {exact: boolean} | IsActiveMatchOptions = {exact: true};
@@ -41,15 +42,6 @@ export class NavItemComponent {
         this._textUnderline = value;
     }
 
-    get set(): string {
-        return this._set;
-    }
-
-    @Input()
-    set set(value: string) {
-        this._set = value;
-    }
-
     get icon(): string {
         return this._icon;
     }
@@ -57,6 +49,24 @@ export class NavItemComponent {
     @Input()
     set icon(value: string) {
         this._icon = value;
+    }
+
+    get iconRight(): string {
+        return this._iconRight;
+    }
+
+    @Input()
+    set iconRight(value: string) {
+        this._iconRight = value;
+    }
+
+    get iconOutlined(): boolean {
+        return this._iconOutlined;
+    }
+
+    @Input()
+    set iconOutlined(value: boolean) {
+        this._iconOutlined = value;
     }
 
     get iconClassList(): string[] {

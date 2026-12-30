@@ -4,27 +4,25 @@
             <st-nav-item (click)="water()"
                          [disabled]="!waterOrPruneAllowed"
                          [iconClassList]="['st-tint-blue']"
-                         icon="fa-tint"
+                         icon="water_drop"
                          text="Water">
             </st-nav-item>
             <st-nav-item (click)="nubit()"
                          [disabled]="!nubitAllowed"
                          [iconClassList]="['st-tint-green']"
-                         icon="fa-tint"
+                         icon="water_drop"
                          text="Nub&apos;it">
             </st-nav-item>
             <st-nav-item (click)="prune()"
                          [disabled]="!waterOrPruneAllowed"
                          [iconClassList]="['st-prune-gray']"
                          icon="content_cut"
-                         set="material"
                          text="Prune">
             </st-nav-item>
             @if (isOwner) {
                 <st-nav-item (click)="delete()"
                              [iconClassList]="['st-prune-gray']"
                              icon="delete"
-                             set="material"
                              text="Remove">
                 </st-nav-item>
             }
@@ -37,7 +35,7 @@
                  [fab]="true"
                  [iconClassList]="['st-tint-blue']"
                  animate.enter="st-stagger st-stagger-1"
-                 icon="fa-tint"
+                 icon="water_drop"
                  text="Water">
     </st-nav-item>
     <st-nav-item (click)="nubit()"
@@ -45,7 +43,7 @@
                  [fab]="true"
                  [iconClassList]="['st-tint-green']"
                  animate.enter="st-stagger st-stagger-2"
-                 icon="fa-tint"
+                 icon="water_drop"
                  text="Nub&apos;it">
     </st-nav-item>
     <st-nav-item (click)="prune()"
@@ -54,7 +52,6 @@
                  [iconClassList]="['st-prune-gray']"
                  animate.enter="st-stagger st-stagger-3"
                  icon="content_cut"
-                 set="material"
                  text="Prune">
     </st-nav-item>
     <st-nav-item (click)="share()"
@@ -62,7 +59,6 @@
                  [iconClassList]="['st-prune-gray']"
                  animate.enter="st-stagger st-stagger-4"
                  icon="share"
-                 set="material"
                  text="Share">
     </st-nav-item>
     @if (isOwner) {
@@ -71,7 +67,6 @@
                      [iconClassList]="['st-prune-gray']"
                      animate.enter="st-stagger st-stagger-5"
                      icon="delete"
-                     set="material"
                      text="Remove">
         </st-nav-item>
     }
@@ -119,7 +114,7 @@
                 [iconClassList]="['st-leaf-green']"
                 [routerLink]="'/seeds/' + seed.parentId"
                 [state]="seedState"
-                icon="fa-leaf"
+                icon="eco"
                 text="To root">
             </st-nav-item>
         }
@@ -129,7 +124,7 @@
                 [routerLink]="'/gardens/' + seed.gardenId"
                 [state]="seedState"
                 class="st-seed-navigation"
-                icon="fa-tag"
+                icon="local_offer"
                 text="To garden">
             </st-nav-item>
         }
@@ -139,7 +134,6 @@
                 [routerLink]="'/trail/' + (seed.trailId || seed.id)"
                 class="st-seed-navigation"
                 icon="gesture"
-                set="material"
                 text="To trail">
             </st-nav-item>
         }

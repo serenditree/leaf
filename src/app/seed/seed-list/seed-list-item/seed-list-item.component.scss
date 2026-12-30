@@ -16,7 +16,7 @@
 .st-seed-list-item-pointer {
     color: variables.$st-color-green-leaf;
     overflow: hidden;
-    vertical-align: -10%
+    margin: -3px 3px -3px -2px; // the padding of the glyph
 }
 
 .st-seed-list-item-badges {

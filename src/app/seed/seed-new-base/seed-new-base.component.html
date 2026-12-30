@@ -56,11 +56,7 @@
                enterkeyhint="done"
                inputmode="search"
                matInput>
-        <mat-icon (click)="addTag()"
-                  fontIcon="fa-plus-circle"
-                  fontSet="fa"
-                  matSuffix>
-        </mat-icon>
+        <mat-icon (click)="addTag()" matSuffix>add_circle</mat-icon>
         <mat-error>duplicated or invalid tag</mat-error>
     </mat-form-field>
     <mat-autocomplete #autocomplete class="opaque">
@@ -80,7 +76,7 @@
                         matTooltip="remove tag"
                         matTooltipShowDelay="700"
                         type="button">
-                    <mat-icon fontIcon="fa-minus-circle" fontSet="fa"></mat-icon>
+                    <mat-icon>remove_circle</mat-icon>
                 </button>
                 #{{ tag.value }}
             </li>

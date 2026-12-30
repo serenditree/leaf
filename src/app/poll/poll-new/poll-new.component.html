@@ -10,7 +10,7 @@
                                 matTooltip="remove poll {{pollIndex + 1}}"
                                 matTooltipShowDelay="700"
                                 type="button">
-                            <mat-icon fontIcon="fa-minus-circle" fontSet="fa"></mat-icon>
+                            <mat-icon>remove_circle</mat-icon>
                         </button>
                     }
                 </h2>
@@ -27,11 +27,7 @@
                                enterkeyhint="done"
                                formControlName="optionInput"
                                matInput>
-                        <mat-icon (click)="addOption(pollIndex)"
-                                  fontIcon="fa-plus-circle"
-                                  fontSet="fa"
-                                  matSuffix>
-                        </mat-icon>
+                        <mat-icon (click)="addOption(pollIndex)" matSuffix>add_circle</mat-icon>
                         @if (optionInputInvalid(pollIndex)) {
                             <mat-error>
                                 option already exists
@@ -51,7 +47,7 @@
                                         matTooltip="remove option"
                                         matTooltipShowDelay="700"
                                         type="button">
-                                    <mat-icon fontIcon="fa-minus-circle" fontSet="fa"></mat-icon>
+                                    <mat-icon>remove_circle</mat-icon>
                                 </button>
                                 &nbsp;{{ option.get('text')?.value }}
                             </li>
@@ -63,7 +59,7 @@
     </div>
     <br>
     <button (click)="addPoll()" class="st-button" type="button">
-        <mat-icon fontIcon="fa-plus-circle" fontSet="fa"></mat-icon>
+        <mat-icon>add_circle</mat-icon>
         Add another poll
     </button>
 </form>

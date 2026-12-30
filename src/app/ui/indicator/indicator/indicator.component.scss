@@ -8,7 +8,9 @@ $st-indicator-offset: -$st-indicator-total-size * .5;
 $st-indicator-radius: 50%;
 
 .st-indicator {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     z-index: variables.$st-menu-z-index + 1;
     top: 50%;
@@ -17,8 +19,6 @@ $st-indicator-radius: 50%;
     height: $st-indicator-size;
     margin-top: $st-indicator-offset;
     margin-left: $st-indicator-offset;
-    line-height: $st-indicator-size;
-    text-align: center;
     font-size: variables.$st-font-size-h1;
     border: 1px solid rgba(153, 153, 153, .7);
     @include variables.st-transparency(.3);

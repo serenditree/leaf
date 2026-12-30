@@ -484,15 +484,18 @@ export class MapService implements OnDestroy {
     private _createMarkerElement(id: string, size: number, type: MarkerType): HTMLElement {
         const markerElement = document.createElement('div');
         markerElement.className = 'st-marker';
+        markerElement.style.fontSize = `${size}px`;
 
         const markerIcon = document.createElement('em');
-        markerIcon.style.fontSize = `${size}px`;
-        markerIcon.className = 'fa st-marker-icon';
+        markerIcon.className = 'material-icons st-marker-icon';
 
         if (type === MarkerType.SEED || type === MarkerType.TRAIL) {
-            markerIcon.classList.add('fa-leaf', 'st-leaf-green');
+            markerIcon.textContent = 'eco';
+            markerIcon.classList.add('st-leaf-green');
+            markerIcon.style.rotate = `${Math.floor(Math.random() * 360)}deg`;
         } else {
-            markerIcon.classList.add('fa-tag', 'st-garden-gray');
+            markerIcon.textContent = 'local_offer';
+            markerIcon.classList.add('st-garden-gray');
         }
 
         if (Math.random() > .5) {

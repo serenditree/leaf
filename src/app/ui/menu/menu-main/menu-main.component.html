@@ -7,11 +7,27 @@
             text="Discover">
         </st-nav-item>
     } @else {
-        <st-nav-item routerLink="/seeds" text="Seeds"></st-nav-item>
-        <st-nav-item routerLink="/gardens" text="Gardens"></st-nav-item>
+        <st-nav-item [iconOutlined]="true"
+                     iconRight="eco"
+                     routerLink="/seeds"
+                     text="Seeds">
+        </st-nav-item>
+        <st-nav-item [iconOutlined]="true"
+                     iconRight="local_offer"
+                     routerLink="/gardens"
+                     text="Gardens">
+        </st-nav-item>
     }
-    <st-nav-item routerLink="/seed" text="Seed"></st-nav-item>
-    <st-nav-item routerLink="/cultivate" text="Cultivate"></st-nav-item>
+    <st-nav-item [iconOutlined]="true"
+                 [iconRight]="isMobile ? 'grain' : ''"
+                 routerLink="/seed"
+                 text="Seed">
+    </st-nav-item>
+    <st-nav-item [iconOutlined]="true"
+                 [iconRight]="isMobile ? 'new_label' : ''"
+                 routerLink="/cultivate"
+                 text="Cultivate">
+    </st-nav-item>
     @if (!isMobile) {
         <st-nav-item
             [routerLinkActiveOptions]="{exact: false}"
@@ -20,10 +36,11 @@
         </st-nav-item>
     }
     @if (isMobile) {
-        <st-nav-item
-            [routerLinkActiveOptions]="{exact: true}"
-            routerLink="/user/settings"
-            text="Settings">
+        <st-nav-item [iconOutlined]="true"
+                     [routerLinkActiveOptions]="{exact: true}"
+                     iconRight="person"
+                     routerLink="/user/settings"
+                     text="Settings">
         </st-nav-item>
     }
 </st-nav-container>

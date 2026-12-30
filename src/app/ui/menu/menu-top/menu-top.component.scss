@@ -124,9 +124,8 @@ $st-menu-top-home-font-size-gt-sm: variables.$st-font-size-h1 + 4px;
     margin-left: 9px !important;
 }
 
-.st-menu-top-theme a {
+.st-menu-top-top .mat-icon,
+.st-menu-top-nav .mat-icon {
     position: relative;
-    top: -1.3px;
-    left: 2px;
-    font-size: 19px; // inherited by the icon
+    left: 2px; // the padding of the glyphs
 }

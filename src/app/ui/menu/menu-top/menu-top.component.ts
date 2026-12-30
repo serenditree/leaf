@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit, ViewEncapsulation, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FenceService} from '../../../fence/service/fence.service';
 import {LayoutService} from '../../layout/service/layout.service';
-import {Router, RouterLink} from '@angular/router';
+import {Router, RouterLink, RouterLinkActive} from '@angular/router';
 import {SearchService} from '../../../search/service/search.service';
 import {Subscription} from 'rxjs/internal/Subscription';
 import {MenuService} from '../service/menu.service';
@@ -24,6 +24,7 @@ import {ThemeService} from '../../theme/service/theme.service';
         imports: [
             MenuComponent,
             RouterLink,
+            RouterLinkActive,
             NavContainerComponent,
             NavItemComponent,
             MatIcon,

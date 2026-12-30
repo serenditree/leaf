@@ -2,7 +2,6 @@ import {EXACT_MATCH_TRUE} from './utils/st-const';
 import {AfterViewInit, Component, HostListener, OnDestroy, inject, ChangeDetectionStrategy} from '@angular/core';
 import {LayoutService} from './ui/layout/service/layout.service';
 import {MapService} from './map/service/map.service';
-import {MatIconRegistry} from '@angular/material/icon';
 import {NavigationEnd, Router, RouterOutlet} from '@angular/router';
 import {SearchService} from './search/service/search.service';
 import {Subscription, BehaviorSubject} from 'rxjs';
@@ -16,17 +15,16 @@ import {MenuMobileComponent} from './ui/menu/menu-mobile/menu-mobile.component';
 import {MenuFabComponent} from './ui/menu/menu-fab/menu-fab.component';
 
 @Component({
-    selector: 'st-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [MenuTopComponent, MapComponent, MenuSubComponent, MenuMobileComponent, RouterOutlet, MenuFabComponent]
-})
+               selector: 'st-root',
+               templateUrl: './app.component.html',
+               styleUrls: ['./app.component.scss'],
+               changeDetection: ChangeDetectionStrategy.Eager,
+               imports: [MenuTopComponent, MapComponent, MenuSubComponent, MenuMobileComponent, RouterOutlet, MenuFabComponent]
+           })
 export class AppComponent implements AfterViewInit, OnDestroy {
     private readonly _updateService = inject(UpdateService);
 
     private readonly _router = inject(Router);
-    private readonly _matIconRegistry = inject(MatIconRegistry);
     private readonly _layoutService = inject(LayoutService);
     private readonly _searchService = inject(SearchService);
     private readonly _mapService = inject(MapService);
@@ -38,7 +36,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     private _mapNavigationSubscription!: Subscription;
 
     constructor() {
-        this._matIconRegistry.registerFontClassAlias('fa');
         this._fixMapHeight();
     }
 

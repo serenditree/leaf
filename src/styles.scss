@@ -4,8 +4,6 @@
 @use "assets/styles/variables" as *;
 
 @import "material-icons/iconfont/material-icons.css";
-@import "material-symbols/index.css";
-@import "font-awesome/css/font-awesome.css";
 @import "typeface-quicksand/index.css";
 
 /**********************************************************************************************************************
@@ -273,9 +271,10 @@ mat-slide-toggle {
 /**********************************************************************************************************************
  * ICON
  **********************************************************************************************************************/
-.material-icons:not(.st-fab-icon) {
+.material-icons:not(.st-fab-icon),
+.material-icons-outlined {
     vertical-align: middle !important;
-    font-size: inherit !important;
+    font-size: 1.2em !important; // compensates the padding of the glyphs
 }
 
 .mat-icon {

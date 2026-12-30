@@ -11,7 +11,7 @@
             </st-nav-item>
             @if (!isMobile) {
                 <st-nav-item (click)="toggleFilter()"
-                             [icon]="isFilterFocused ? 'fa-close' : 'fa-filter'"
+                             [icon]="isFilterFocused ? 'close' : 'filter_alt'"
                              [ngClass]="{
                              'st-menu-sub-filter': true,
                              'st-warning-orange': !isFilterFocused && isFilterModified
