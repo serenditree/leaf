@@ -13,8 +13,11 @@ import {MatButton} from '@angular/material/button';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {MatFormField} from '@angular/material/input';
 import {MatSelect} from '@angular/material/select';
+import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
 import {MatOption} from '@angular/material/autocomplete';
 import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
+import {ThemeService} from '../../ui/theme/service/theme.service';
+import {ThemeType} from '../../ui/theme/model/theme-type.enum';
 
 @Component(
     {
@@ -29,6 +32,8 @@ import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
             FormsModule,
             MatFormField,
             MatSelect,
+            MatRadioButton,
+            MatRadioGroup,
             MatOption,
             StGreetingPipe
         ]
@@ -40,9 +45,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
     private readonly _confirmDialog = inject(MatDialog);
     private readonly _userService = inject(UserService);
     private readonly _fenceService = inject(FenceService);
+    private readonly _themeService = inject(ThemeService);
 
     private _queryParamsSubscription!: Subscription;
 
+    public readonly themeType = ThemeType;
     public readonly exportCount = UserService.EXPORT_COUNT;
     public countryControl = new UntypedFormControl(null, Validators.required);
     public providers: VerificationProvider[] = [];
@@ -85,6 +92,14 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
     get username(): string {
         return this._fenceService.getUsername() ?? '';
+    }
+
+    get theme(): ThemeType {
+        return this._themeService.theme;
+    }
+
+    set theme(value: ThemeType) {
+        this._themeService.theme = value;
     }
 
     get isVerified(): boolean {

@@ -15,3 +15,16 @@ mat-checkbox {
         label-text-color: variables.$st-color-gray-primary,
     ));
 }
+
+mat-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-left: calc((var(--mat-radio-state-layer-size, 40px) - 20px) / -2);
+
+    .mat-mdc-radio-button.mat-accent { // set per button by the theme
+        @include mat.radio-overrides((
+            label-text-color: variables.$st-color-gray-primary,
+        ));
+    }
+}

@@ -17,14 +17,6 @@
                          routerLink="/about"
                          routerLinkActive="st-leaf-green">
             </st-nav-item>
-            <st-nav-item (click)="themeService.toggle()"
-                         [iconOutlined]="true"
-                         [icon]="themeService.isDark ? 'light_mode' : 'dark_mode'"
-                         [matTooltip]="themeService.isDark ? 'light mode' : 'dark mode'"
-                         class="st-menu-top-icon-margin"
-                         matTooltipPosition="below"
-                         matTooltipShowDelay="1000">
-            </st-nav-item>
             @if (!fenceService.isAuthenticated()) {
                 <st-nav-item (click)="fenceService.signInRedirect()"
                              class="st-menu-top-icon-margin"

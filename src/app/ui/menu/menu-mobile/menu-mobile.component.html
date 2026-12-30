@@ -10,11 +10,6 @@
                                      routerLink="/about"
                                      text="About/Legal/Contact">
                         </st-nav-item>
-                        <st-nav-item (click)="themeService.toggle()"
-                                     [iconOutlined]="true"
-                                     [iconRight]="themeService.isDark ? 'light_mode' : 'dark_mode'"
-                                     [text]="themeService.isDark ? 'Light mode' : 'Dark mode'">
-                        </st-nav-item>
                         <st-nav-item [iconOutlined]="true"
                                      iconRight="person"
                                      routerLink="/user/settings"
