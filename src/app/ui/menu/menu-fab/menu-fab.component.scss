@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 
 .st-fab.no-shadow {
@@ -7,23 +7,23 @@
 
 .st-fab {
     position: fixed;
-    z-index: styles.$st-menu-fab-z-index;
-    right: styles.$st-menu-fab-bottom-right;
-    bottom: styles.$st-menu-fab-bottom;
+    z-index: variables.$st-menu-fab-z-index;
+    right: variables.$st-menu-fab-bottom-right;
+    bottom: variables.$st-menu-fab-bottom;
 }
 
 @media (display-mode: standalone) {
     .st-fab {
-        bottom: styles.$st-menu-fab-bottom-standalone;
+        bottom: variables.$st-menu-fab-bottom-standalone;
     }
 }
 
 .st-fab.filter, .st-fab.back {
-    right: styles.$st-menu-fab-bottom-right + styles.$st-menu-fab-bottom-spacing !important;
+    right: variables.$st-menu-fab-bottom-right + variables.$st-menu-fab-bottom-spacing !important;
 }
 
 .st-fab.filter-active {
-    background: styles.$st-color-orange-warning;
+    background: variables.$st-color-orange-warning;
 }
 
 .st-fab-icon {

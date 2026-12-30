@@ -1,13 +1,13 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/animations";
 
 @include animations.st-fade-enter();
 
 .fab-backdrop {
     position: fixed;
-    z-index: styles.$st-menu-fab-z-index;
+    z-index: variables.$st-menu-fab-z-index;
     width: 100%;
-    top: styles.$st-menu-top-height;
+    top: variables.$st-menu-top-height;
     bottom: 0;
     left: 0;
     background: rgba(0, 0, 0, .32);
@@ -15,9 +15,9 @@
 
 .fab-container {
     position: fixed;
-    bottom: styles.$st-menu-fab-bottom;
-    right: styles.$st-menu-fab-bottom-right + styles.$st-menu-fab-bottom-spacing * 2;
-    z-index: styles.$st-menu-fab-z-index + 1;
+    bottom: variables.$st-menu-fab-bottom;
+    right: variables.$st-menu-fab-bottom-right + variables.$st-menu-fab-bottom-spacing * 2;
+    z-index: variables.$st-menu-fab-z-index + 1;
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
@@ -35,13 +35,13 @@
 
 @media (display-mode: standalone) {
     .fab-container {
-        bottom: styles.$st-menu-fab-bottom-standalone;
+        bottom: variables.$st-menu-fab-bottom-standalone;
     }
 }
 
 .fab-toggle {
     float: right;
-    z-index: styles.$st-menu-fab-z-index + 1;
+    z-index: variables.$st-menu-fab-z-index + 1;
 }
 
 .st-fab-icon {

@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 
 .flex-row {
@@ -34,7 +34,7 @@
 
     st-menu-mobile st-nav-item {
         margin: 0 !important;
-        border-bottom: 1px solid styles.$st-color-gray-secondary;
+        border-bottom: 1px solid variables.$st-color-gray-secondary;
     }
     st-menu-mobile st-nav-item:last-of-type {
         border-bottom: none;

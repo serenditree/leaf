@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 
 header {
@@ -9,16 +9,16 @@ header {
 .st-content-sub,
 .st-content-no-map {
     position: relative;
-    width: styles.$st-content-width;
-    margin: styles.$st-content-start auto styles.$st-content-bottom-spacer auto;
+    width: variables.$st-content-width;
+    margin: variables.$st-content-start auto variables.$st-content-bottom-spacer auto;
 }
 
 @include media.gt-sm {
     .st-content,
     .st-content-sub,
     .st-content-no-map {
-        width: styles.$st-content-width-gt-sm;
-        margin-top: styles.$st-content-start-gt-sm;
+        width: variables.$st-content-width-gt-sm;
+        margin-top: variables.$st-content-start-gt-sm;
     }
 }
 
@@ -26,39 +26,39 @@ header {
     .st-content,
     .st-content-sub,
     .st-content-no-map {
-        width: styles.$st-content-width-gt-lg;
+        width: variables.$st-content-width-gt-lg;
     }
 }
 
 .st-content-sub {
-    margin-top: styles.$st-content-start-sub;
+    margin-top: variables.$st-content-start-sub;
 }
 
 @include media.gt-sm {
     .st-content-sub {
-        margin-top: styles.$st-content-start-sub-gt-sm;
+        margin-top: variables.$st-content-start-sub-gt-sm;
     }
 }
 
 .st-content-no-map {
-    margin-top: styles.$st-content-start-no-map;
+    margin-top: variables.$st-content-start-no-map;
 }
 
 @include media.gt-sm {
     .st-content-no-map {
-        margin-top: styles.$st-content-start-no-map-gt-sm;
+        margin-top: variables.$st-content-start-no-map-gt-sm;
     }
 }
 
 .st-content-elevator {
     position: relative;
-    background-color: styles.$st-background-color;
+    background-color: variables.$st-background-color;
     padding: 10px;
-    height: styles.$st-content-bottom-spacer;
+    height: variables.$st-content-bottom-spacer;
 }
 
 .st-content-elevator-enabled {
-    z-index: styles.$st-menu-z-index + 10;
+    z-index: variables.$st-menu-z-index + 10;
 }
 
 .st-content-elevator-disabled {

@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/animations";
 
 @include animations.st-fade-enter(animations.$st-animation-duration-enter-mobile);
@@ -9,15 +9,15 @@
 
 .st-menu-mobile {
     position: fixed;
-    top: styles.$st-menu-top-height;
+    top: variables.$st-menu-top-height;
     right: 0;
     bottom: 0;
     width: 100%;
-    z-index: styles.$st-menu-mobile-z-index;
-    background-color: styles.$st-background-color;
+    z-index: variables.$st-menu-mobile-z-index;
+    background-color: variables.$st-background-color;
     display: flex;
     flex-direction: column;
-    @include styles.st-transparency(.9);
+    @include variables.st-transparency(.9);
 }
 
 .st-menu-mobile-inner-menu, .st-menu-mobile-inner-filter {
@@ -26,7 +26,7 @@
 
 .st-menu-mobile-inner-menu {
     margin-top: auto;
-    margin-bottom: styles.$st-menu-fab-bottom + styles.$st-menu-fab-size + 50px;
+    margin-bottom: variables.$st-menu-fab-bottom + variables.$st-menu-fab-size + 50px;
 }
 
 .st-menu-mobile-inner-filter {

@@ -1,0 +1,89 @@
+@use "./utils";
+
+/**********************************************************************************************************************
+ * GLOBAL VARIABLES AND MIXINS
+ **********************************************************************************************************************/
+// Emits no css on its own: components must use this file instead of styles.scss which would copy all global rules.
+$st-font-family: 'Quicksand', sans-serif;
+$st-font-size-h1: 20px;
+$st-font-size-h2: 18px;
+$st-font-size-p: 16px;
+
+$st-dark-base: var(--st-dark-base);
+$st-background-color: light-dark(#fafafa, $st-dark-base);
+$st-background-color-button: light-dark(#fff, color-mix(in oklab, $st-dark-base, #fff 9%));
+
+$st-color-gray-primary: light-dark(#666, color-mix(in oklab, $st-dark-base, #fff 90%));
+$st-color-gray-secondary: light-dark(#999, color-mix(in oklab, $st-dark-base, #fff 62%));
+$st-color-gray-light: light-dark(#ccc, color-mix(in oklab, $st-dark-base, #fff 26%));
+$st-color-blue-accent: light-dark(#343d46, color-mix(in oklab, $st-dark-base, #fff 72%));
+$st-color-orange-trail: light-dark(#cc7832, #d9965f);
+$st-color-blue-tint: #add8e6;
+$st-color-green-leaf: #91aa5d;
+$st-color-yellow-warning: #daa520;
+$st-color-orange-warning: $st-color-orange-trail;
+
+$st-menu-z-index: 1000; // mat-bottom-sheet reference
+
+$st-menu-top-height: 60px;
+$st-menu-top-height-gt-sm: 100px;
+$st-menu-top-z-index: $st-menu-z-index + 20;
+$st-menu-sub-height: 80px;
+$st-menu-sub-height-standalone-delta: 20px;
+$st-menu-sub-height-gt-sm: 40px;
+
+$st-menu-fab-bottom: 20px;
+$st-menu-fab-bottom-standalone: $st-menu-fab-bottom + $st-menu-sub-height-standalone-delta * .5;
+$st-menu-fab-bottom-right: 20px;
+$st-menu-fab-bottom-spacing: 60px;
+$st-menu-fab-size: 36px;
+$st-menu-fab-z-index: $st-menu-z-index + 20;
+
+$st-menu-mobile-z-index: $st-menu-z-index + 15;
+
+$st-map-height: var(--st-map-height, 50svh); // fixed to the initial viewport
+$st-map-height-gt-sm: 300px;
+$st-map-search-width: 320px;
+$st-map-z-index: $st-menu-z-index;
+
+$st-content-start: calc($st-menu-top-height + $st-map-height);
+$st-content-start-gt-sm: $st-menu-top-height-gt-sm + $st-map-height-gt-sm + $st-menu-sub-height-gt-sm;
+
+$st-content-start-sub: $st-content-start;
+$st-content-start-sub-gt-sm: $st-content-start-gt-sm + $st-menu-sub-height-gt-sm;
+
+$st-content-start-no-map: $st-menu-top-height;
+$st-content-start-no-map-gt-sm: $st-menu-top-height-gt-sm + $st-menu-sub-height-gt-sm;
+
+$st-content-width: 100%;
+$st-content-width-gt-sm: 70%;
+$st-content-width-gt-lg: 50%;
+$st-content-margin: 0;
+$st-content-margin-gt-sm: (100% - $st-content-width-gt-sm) * 0.5;
+$st-content-margin-gt-lg: (100% - $st-content-width-gt-lg) * 0.5;
+
+$st-content-bottom-spacer: 10000px; // enable scrolling past bottom of content and always hide map
+
+$st-zoom: var(--st-zoom, 1); // set per breakpoint below
+$st-zoom-gt-sm: 1.1;
+$st-zoom-gt-md: 1.1;
+$st-zoom-gt-md-min-height: 750px; // shorter windows keep the smaller zoom to leave room for content
+
+$st-input-width: 100%;
+$st-input-width-gt-sm: 400px;
+$st-line: 1px dotted $st-color-gray-light;
+
+@mixin st-transparency($opacity:.9) {
+    $percentage: $opacity * 100%;
+    background-color: color-mix(in srgb, $st-background-color $percentage, transparent) !important;
+}
+
+@mixin st-shadow($display) {
+    @if $display == top {
+        @include utils.st-polyfill-property(box-shadow, 0 -8px 10px -10px rgba(0, 0, 0, 0.2));
+    } @else if $display == bottom {
+        @include utils.st-polyfill-property(box-shadow, 0 8px 10px -10px rgba(0, 0, 0, 0.2));
+    } @else {
+        @include utils.st-polyfill-property(box-shadow, none);
+    }
+}

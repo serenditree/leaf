@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 @use "assets/styles/animations";
 
@@ -26,7 +26,7 @@
 }
 
 .mat-mdc-button {
-    background-color: styles.$st-background-color-button !important;
+    background-color: variables.$st-background-color-button !important;
 }
 
 .st-reset {

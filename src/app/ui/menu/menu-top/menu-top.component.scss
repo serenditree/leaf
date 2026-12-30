@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 @use "assets/styles/animations";
 
@@ -6,38 +6,38 @@
 
 .st-menu-top {
     position: fixed;
-    z-index: styles.$st-menu-z-index + 20;
+    z-index: variables.$st-menu-z-index + 20;
     top: 0;
     width: 100%;
-    height: styles.$st-menu-top-height;
-    background-color: styles.$st-background-color;
+    height: variables.$st-menu-top-height;
+    background-color: variables.$st-background-color;
 }
 
 @include media.lt-md() {
     .st-menu-top {
-        @include styles.st-transparency();
+        @include variables.st-transparency();
     }
 
     .st-menu-top.st-shadow {
-        @include styles.st-shadow(bottom);
+        @include variables.st-shadow(bottom);
     }
 }
 
 @include media.gt-sm {
     .st-menu-top {
-        height: styles.$st-menu-top-height-gt-sm;
+        height: variables.$st-menu-top-height-gt-sm;
     }
 }
 
 $st-menu-top-ref: 30px;
-$st-menu-top-home-font-size: styles.$st-font-size-h1 + 4px;
-$st-menu-top-home-font-size-gt-sm: styles.$st-font-size-h1 + 4px;
+$st-menu-top-home-font-size: variables.$st-font-size-h1 + 4px;
+$st-menu-top-home-font-size-gt-sm: variables.$st-font-size-h1 + 4px;
 
 .st-menu-top-home {
     position: absolute;
     top: 0;
     display: flex;
-    height: styles.$st-menu-top-height;
+    height: variables.$st-menu-top-height;
     align-items: center;
     font-size: $st-menu-top-home-font-size;
     font-weight: bold;
@@ -57,10 +57,10 @@ $st-menu-top-home-font-size-gt-sm: styles.$st-font-size-h1 + 4px;
 @include media.gt-sm {
     .st-menu-top-home {
         // share the main menu's baseline (Quicksand's ascent is 1em, so the baseline sits one font-size below the top)
-        top: styles.$st-menu-top-height-gt-sm
+        top: variables.$st-menu-top-height-gt-sm
             - $st-menu-top-ref
             + 3px
-            + styles.$st-font-size-p
+            + variables.$st-font-size-p
             - $st-menu-top-home-font-size-gt-sm;
         display: block;
         font-size: $st-menu-top-home-font-size-gt-sm;
@@ -80,7 +80,7 @@ $st-menu-top-home-font-size-gt-sm: styles.$st-font-size-h1 + 4px;
 
 .st-menu-top-nav,
 .st-menu-top-close-btn {
-    top: styles.$st-menu-top-height - $st-menu-top-ref + 3px;
+    top: variables.$st-menu-top-height - $st-menu-top-ref + 3px;
     right: 0;
 }
 
@@ -99,7 +99,7 @@ $st-menu-top-home-font-size-gt-sm: styles.$st-font-size-h1 + 4px;
 @include media.gt-sm {
     .st-menu-top-nav,
     .st-menu-top-close-btn {
-        top: styles.$st-menu-top-height-gt-sm - $st-menu-top-ref + 3px;
+        top: variables.$st-menu-top-height-gt-sm - $st-menu-top-ref + 3px;
     }
 
     .st-menu-top-top,
@@ -110,13 +110,13 @@ $st-menu-top-home-font-size-gt-sm: styles.$st-font-size-h1 + 4px;
 }
 
 .st-menu-top-search-input {
-    top: styles.$st-menu-top-height - $st-menu-top-ref - 25px;
+    top: variables.$st-menu-top-height - $st-menu-top-ref - 25px;
     right: 20px;
 }
 
 @include media.gt-sm {
     .st-menu-top-search-input {
-        top: styles.$st-menu-top-height-gt-sm - $st-menu-top-ref - 25px;
+        top: variables.$st-menu-top-height-gt-sm - $st-menu-top-ref - 25px;
     }
 }
 

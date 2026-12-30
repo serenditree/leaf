@@ -1,20 +1,20 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 
 .st-menu {
     position: relative;
-    width: styles.$st-content-width;
+    width: variables.$st-content-width;
     margin: auto;
 }
 
 @include media.gt-sm {
     .st-menu {
-        width: styles.$st-content-width-gt-sm;
+        width: variables.$st-content-width-gt-sm;
     }
 }
 
 @include media.gt-lg {
     .st-menu {
-        width: styles.$st-content-width-gt-lg;
+        width: variables.$st-content-width-gt-lg;
     }
 }

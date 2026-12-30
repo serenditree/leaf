@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 
 $st-chart-size: 120px;
@@ -8,9 +8,9 @@ $st-chart-size: 120px;
 }
 
 .st-chart-canvas {
-    zoom: calc(1 / styles.$st-zoom);
-    width: calc($st-chart-size * styles.$st-zoom);
-    height: calc($st-chart-size * styles.$st-zoom);
+    zoom: calc(1 / variables.$st-zoom);
+    width: calc($st-chart-size * variables.$st-zoom);
+    height: calc($st-chart-size * variables.$st-zoom);
     position: relative;
     margin-bottom: 20px;
 }

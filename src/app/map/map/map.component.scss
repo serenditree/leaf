@@ -1,4 +1,4 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 @use "assets/styles/utils";
 @use "assets/styles/animations";
@@ -17,7 +17,7 @@
 
 .st-dark #st-map {
     isolation: isolate;
-    background-color: oklch(from styles.$st-dark-base l 0 0);
+    background-color: oklch(from variables.$st-dark-base l 0 0);
 }
 
 .st-dark #st-map .maplibregl-canvas {
@@ -27,42 +27,42 @@
 
 .st-map-container {
     position: fixed;
-    z-index: styles.$st-map-z-index;
-    top: styles.$st-menu-top-height;
+    z-index: variables.$st-map-z-index;
+    top: variables.$st-menu-top-height;
     width: 100%;
-    height: styles.$st-map-height;
+    height: variables.$st-map-height;
 }
 
 @include media.lt-md {
     .st-map-container.st-shadow {
-        @include styles.st-shadow(bottom);
+        @include variables.st-shadow(bottom);
     }
 }
 
 @include media.gt-sm {
     .st-map-container {
-        top: styles.$st-menu-top-height-gt-sm;
-        height: styles.$st-map-height-gt-sm;
+        top: variables.$st-menu-top-height-gt-sm;
+        height: variables.$st-map-height-gt-sm;
     }
 }
 
 .st-map-container-overlay {
     position: absolute;
-    z-index: styles.$st-map-z-index + 1;
-    width: styles.$st-content-margin;
+    z-index: variables.$st-map-z-index + 1;
+    width: variables.$st-content-margin;
     height: 100%;
-    @include styles.st-transparency(.5);
+    @include variables.st-transparency(.5);
 }
 
 @include media.gt-sm {
     .st-map-container-overlay {
-        width: styles.$st-content-margin-gt-sm;
+        width: variables.$st-content-margin-gt-sm;
     }
 }
 
 @include media.gt-lg {
     .st-map-container-overlay {
-        width: styles.$st-content-margin-gt-lg;
+        width: variables.$st-content-margin-gt-lg;
     }
 }
 
@@ -72,42 +72,42 @@
 
 .st-map-container-overlay-search {
     position: absolute;
-    z-index: styles.$st-map-z-index + 1;
+    z-index: variables.$st-map-z-index + 1;
     top: 0;
-    right: styles.$st-content-margin;
-    width: styles.$st-map-search-width;
+    right: variables.$st-content-margin;
+    width: variables.$st-map-search-width;
     height: 100%;
-    border-top: 1px dotted styles.$st-color-gray-light;
-    @include styles.st-transparency(.8);
+    border-top: 1px dotted variables.$st-color-gray-light;
+    @include variables.st-transparency(.8);
 }
 
 .st-map-container-overlay-filter {
     position: absolute;
-    z-index: styles.$st-map-z-index + 1;
+    z-index: variables.$st-map-z-index + 1;
     top: 0;
-    left: styles.$st-content-margin;
+    left: variables.$st-content-margin;
     height: 100%;
     padding: 0 14px;
-    @include styles.st-transparency(.8);
+    @include variables.st-transparency(.8);
 }
 
 @include media.gt-sm {
     .st-map-container-overlay-search {
-        right: styles.$st-content-margin-gt-sm;
+        right: variables.$st-content-margin-gt-sm;
     }
 
     .st-map-container-overlay-filter {
-        left: styles.$st-content-margin-gt-sm;
+        left: variables.$st-content-margin-gt-sm;
     }
 }
 
 @include media.gt-lg {
     .st-map-container-overlay-search {
-        right: styles.$st-content-margin-gt-lg;
+        right: variables.$st-content-margin-gt-lg;
     }
 
     .st-map-container-overlay-filter {
-        left: styles.$st-content-margin-gt-lg;
+        left: variables.$st-content-margin-gt-lg;
     }
 }
 
@@ -123,12 +123,12 @@ $st-marker-size: 50px;
 
 .st-marker.mouseover {
     border: 1px solid rgba(153, 153, 153, .7) !important;
-    @include styles.st-transparency(.3);
+    @include variables.st-transparency(.3);
 }
 
 .st-marker.click {
     border: 1px solid rgba(153, 153, 153, .7) !important;
-    @include styles.st-transparency(.7);
+    @include variables.st-transparency(.7);
 }
 
 .st-marker-icon {
@@ -137,7 +137,7 @@ $st-marker-size: 50px;
 }
 
 .st-dark .st-map-container .st-garden-gray {
-    color: styles.$st-color-green-leaf !important;
+    color: variables.$st-color-green-leaf !important;
 }
 
 $st-map-control-size: 30px;
@@ -146,7 +146,7 @@ $st-map-control-left: -$st-map-control-size - $st-map-control-margin;
 
 .st-map-control {
     position: absolute;
-    z-index: styles.$st-map-z-index + 1;
+    z-index: variables.$st-map-z-index + 1;
     bottom: $st-map-control-margin;
     left: $st-map-control-left;
     width: $st-map-control-size;
@@ -154,17 +154,17 @@ $st-map-control-left: -$st-map-control-size - $st-map-control-margin;
     cursor: pointer;
     font-size: 16px;
     text-align: center;
-    @include styles.st-transparency(.5);
+    @include variables.st-transparency(.5);
     @include utils.st-polyfill-property(border-radius, 50%);
 }
 
 .st-map-control:hover {
     color: inherit;
-    @include styles.st-transparency(.7);
+    @include variables.st-transparency(.7);
 }
 
 .st-map-control-icon:hover {
-    color: styles.$st-color-green-leaf;
+    color: variables.$st-color-green-leaf;
 }
 
 .material-icons.st-map-control-icon {

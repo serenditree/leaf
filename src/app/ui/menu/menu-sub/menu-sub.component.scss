@@ -1,25 +1,25 @@
-@use "styles";
+@use "assets/styles/variables";
 @use "assets/styles/media";
 
 .st-menu-sub {
     position: fixed;
     width: 100%;
-    height: styles.$st-menu-sub-height;
-    line-height: styles.$st-menu-sub-height;
-    @include styles.st-transparency();
+    height: variables.$st-menu-sub-height;
+    line-height: variables.$st-menu-sub-height;
+    @include variables.st-transparency();
 }
 
 @include media.gt-sm {
     .st-menu-sub {
-        z-index: styles.$st-menu-z-index - 1;
-        top: styles.$st-menu-top-height-gt-sm + styles.$st-map-height-gt-sm;
-        height: styles.$st-menu-sub-height-gt-sm;
-        line-height: styles.$st-menu-sub-height-gt-sm;
+        z-index: variables.$st-menu-z-index - 1;
+        top: variables.$st-menu-top-height-gt-sm + variables.$st-map-height-gt-sm;
+        height: variables.$st-menu-sub-height-gt-sm;
+        line-height: variables.$st-menu-sub-height-gt-sm;
     }
 }
 
 .st-menu-sub.decentralized {
-    width: styles.$st-content-width;
+    width: variables.$st-content-width;
 }
 
 .st-menu-sub.decentralized > .st-menu {
@@ -28,13 +28,13 @@
 
 @include media.gt-sm {
     .st-menu-sub.decentralized {
-        width: styles.$st-content-width-gt-sm;
+        width: variables.$st-content-width-gt-sm;
     }
 }
 
 @include media.gt-lg {
     .st-menu-sub.decentralized {
-        width: styles.$st-content-width-gt-lg;
+        width: variables.$st-content-width-gt-lg;
     }
 }
 
