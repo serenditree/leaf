@@ -91,7 +91,10 @@ export class FenceService {
     }
 
     private static async _codeChallenge(codeVerifier: string): Promise<string> {
-        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+        const digest = await crypto.subtle.digest(
+            'SHA-256',
+            new TextEncoder().encode(codeVerifier)
+        );
 
         return FenceService._base64Url(new Uint8Array(digest));
     }
@@ -158,9 +161,16 @@ export class FenceService {
                 this._principal = null;
                 localStorage.clear();
                 this._themeService.save();
-                this._http.post<void>(StMaple.joinUrl(FenceService.BASE_URL_USER, 'sign-out'), null).subscribe({
-                    error: (error: HttpErrorResponse) => console.warn('Session cookie not deleted.', error)
-                });
+                this._http
+                    .post<void>(StMaple.joinUrl(FenceService.BASE_URL_USER, 'sign-out'), null)
+                    .subscribe(
+                        {
+                            error: (error: HttpErrorResponse) => console.warn(
+                                'Session cookie not deleted.',
+                                error
+                            )
+                        }
+                    );
                 if (!expired) {
                     // Drafts are kept across an expired session, but must not outlive a deliberate sign-out.
                     StDraft.clearAll();
@@ -280,24 +290,26 @@ export class FenceService {
                 verification,
                 {observe: 'response'}
             )
-            .subscribe({
-                next: (response) => {
-                    if (response.ok) {
-                        this._messageService.info('Verified!');
-                        // The new token comes in the session cookie.
-                        const verified = response.headers.get(FenceService.VERIFIED_KEY);
-                        localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
+            .subscribe(
+                {
+                    next: (response) => {
+                        if (response.ok) {
+                            this._messageService.info('Verified!');
+                            // The new token comes in the session cookie.
+                            const verified = response.headers.get(FenceService.VERIFIED_KEY);
+                            localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
+                        }
+                    },
+                    error: (error: HttpErrorResponse) => {
+                        this._messageService.error(
+                            error.status === HTTP_STATUS.CONFLICT
+                                ? 'This ID has already been used for a verification.'
+                                : 'Verification failed.'
+                        );
+                        console.error(error);
                     }
-                },
-                error: (error: HttpErrorResponse) => {
-                    this._messageService.error(
-                        error.status === HTTP_STATUS.CONFLICT
-                            ? 'This ID has already been used for a verification.'
-                            : 'Verification failed.'
-                    );
-                    console.error(error);
                 }
-            });
+            );
     }
 
     /**
@@ -349,20 +361,24 @@ export class FenceService {
                 this._http.get<void>(
                     StMaple.joinUrl(FenceService._getEndpoint(fence), entityId, action),
                     {observe: 'response'}
-                ).subscribe({
-                    next: () => {
-                        observer.next(new UiResponse(HTTP_STATUS.OK, 'ok'));
-                        observer.complete();
-                    },
-                    error: (error) => {
-                        FenceService._handleFenceError(observer, error);
+                ).subscribe(
+                    {
+                        next: () => {
+                            observer.next(new UiResponse(HTTP_STATUS.OK, 'ok'));
+                            observer.complete();
+                        },
+                        error: (error) => {
+                            FenceService._handleFenceError(observer, error);
+                        }
                     }
-                });
+                );
             });
         } else {
-            authorizedObservable = new Observable((observer) => {
-                observer.error(new UiResponse(HTTP_STATUS.UNAUTHORIZED, 'Authentication required.'));
-            });
+            authorizedObservable = new Observable(
+                (observer) => {
+                    observer.error(new UiResponse(HTTP_STATUS.UNAUTHORIZED, 'Authentication required.'));
+                }
+            );
         }
 
         return authorizedObservable;
@@ -374,31 +390,42 @@ export class FenceService {
 
     private _authenticate(url: string, redirect: string, authHeaders: HttpHeaders): Observable<UiResponse> {
 
-        return new Observable((observer) => {
+        return new Observable(
+            (observer) => {
 
-            this._http.post<void>(url, null, {headers: authHeaders, observe: 'response'}).subscribe({
-                next: (response) => {
-                    const id = response.headers.get(FenceService.ID_KEY);
-                    const username = response.headers.get(FenceService.USERNAME_KEY);
-                    const verified = response.headers.get(FenceService.VERIFIED_KEY);
-
-                    localStorage.setItem(FenceService.ID_KEY, id ?? '');
-                    localStorage.setItem(FenceService.USERNAME_KEY, username ?? '');
-                    localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
-
-                    this._principal = new Principal(+id!, username!);
-
-                    if (redirect !== FenceService.USER_GARDEN_LANDING_PATH) {
-                        // Landing page already greets...
-                        this._messageService.info(FenceService.GREETING.transform(username ?? ''));
+                this._http.post<void>(
+                    url,
+                    null,
+                    {
+                        headers: authHeaders,
+                        observe: 'response'
                     }
-                    observer.complete();
-                    void this._router.navigate([redirect ?? '/']);
-                },
-                error: (error) => {
-                    FenceService._handleFenceError(observer, error);
-                }
-            });
-        });
+                ).subscribe(
+                    {
+                        next: (response) => {
+                            const id = response.headers.get(FenceService.ID_KEY);
+                            const username = response.headers.get(FenceService.USERNAME_KEY);
+                            const verified = response.headers.get(FenceService.VERIFIED_KEY);
+
+                            localStorage.setItem(FenceService.ID_KEY, id ?? '');
+                            localStorage.setItem(FenceService.USERNAME_KEY, username ?? '');
+                            localStorage.setItem(FenceService.VERIFIED_KEY, verified ?? '');
+
+                            this._principal = new Principal(+id!, username!);
+
+                            if (redirect !== FenceService.USER_GARDEN_LANDING_PATH) {
+                                // Landing page already greets...
+                                this._messageService.info(FenceService.GREETING.transform(username ?? ''));
+                            }
+                            observer.complete();
+                            void this._router.navigate([redirect ?? '/']);
+                        },
+                        error: (error) => {
+                            FenceService._handleFenceError(observer, error);
+                        }
+                    }
+                );
+            }
+        );
     }
 }

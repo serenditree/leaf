@@ -22,7 +22,12 @@ export class FenceInterceptor implements HttpInterceptor {
 
         // The session cookie goes to the API only, and counts there only with this header.
         if (FenceInterceptor.API_BASE_URLS.some((url) => req.url.startsWith(url))) {
-            fenceReq = req.clone({withCredentials: true, setHeaders: {[X_HTTP_HEADERS.REQUESTED_WITH]: 'leaf'}});
+            fenceReq = req.clone(
+                {
+                    withCredentials: true,
+                    setHeaders: {[X_HTTP_HEADERS.REQUESTED_WITH]: 'leaf'}
+                }
+            );
         } else {
             fenceReq = req;
         }
@@ -30,14 +35,15 @@ export class FenceInterceptor implements HttpInterceptor {
         return next
             .handle(fenceReq)
             .pipe(
-                catchError((httpErrorResponse: HttpErrorResponse) => {
-                    if (httpErrorResponse &&
-                        httpErrorResponse.status === HTTP_STATUS.UNAUTHORIZED &&
-                        httpErrorResponse.headers.has(FenceService.AUTHENTICATE_KEY)) {
-                        this._fenceService.signOut(true);
+                catchError(
+                    (httpErrorResponse: HttpErrorResponse) => {
+                        if (httpErrorResponse?.status === HTTP_STATUS.UNAUTHORIZED &&
+                            httpErrorResponse.headers.has(FenceService.AUTHENTICATE_KEY)) {
+                            this._fenceService.signOut(true);
+                        }
+                        return throwError(() => httpErrorResponse);
                     }
-                    return throwError(httpErrorResponse);
-                })
+                )
             );
     }
 }
