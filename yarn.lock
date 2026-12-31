@@ -138,7 +138,7 @@
     "@oxc-parser/binding-wasm32-wasi" "0.158.0"
     lmdb "3.5.9"
 
-"@angular/cdk@^22.3.5":
+"@angular/cdk@^22.3.6":
   version "22.3.6"
   resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-22.3.6.tgz#4ee0bf66c7a0f991d8fb76d774387dad39f81c87"
   integrity sha512-Im3ysXe7k12rplENTdhdrI8HrAKrgShhmbRoK6Sl1zZsfuoFnbHdPHdtu9gt7mxfny57L9wOjLclzkQjt7J0+A==
@@ -215,7 +215,7 @@
   resolved "https://registry.yarnpkg.com/@angular/language-service/-/language-service-22.3.4.tgz#5fb6cd67e33360e77f9aac02a2e6dc3ee2f9fbe8"
   integrity sha512-kES8gORh5fa1UL+sKzH4T7+BNHMj2+3cv/TqwR6zcbDfku+M+/qwvoPHGptUxRdcmBq6fB7HFZw7CtFnVeFt6A==
 
-"@angular/material@^22.3.5":
+"@angular/material@^22.3.6":
   version "22.3.6"
   resolved "https://registry.yarnpkg.com/@angular/material/-/material-22.3.6.tgz#6dbcc7d9d87dadf196358001b800c96de9db3939"
   integrity sha512-hR9bdiDCtavkvLnfdP7eS9Jl1ACYZ9R+JasWd0UkeWJrbSt6YX7liIhBSykHkpe0+SwFQEoYi2Lq86lGXFWsYA==
@@ -5363,7 +5363,7 @@ typeface-quicksand@^1.1.13:
   resolved "https://registry.npmjs.org/typeface-quicksand/-/typeface-quicksand-1.1.13.tgz"
   integrity sha512-sStzisPEpHfgPDE7EQvaDj9j5kxF56xeJgVc/8F2cchmI1IeuQ5ZE3ufTchSSpKbGRddgjgfWGUyjb7RqtJORA==
 
-typescript-eslint@^8.77.0:
+typescript-eslint@^8.79.0:
   version "8.79.0"
   resolved "https://registry.yarnpkg.com/typescript-eslint/-/typescript-eslint-8.79.0.tgz#be597a354bb3f4dbbacb19ceb799a511e31e0004"
   integrity sha512-X0NgCgaj+3dIQieK/Z0d2ws/eHkrl81d6hNgjuSwh5ELU83MVDxhmwsrzgd2o5cVdKNq2FuWRgcbBT83tfsUEQ==
