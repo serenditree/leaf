@@ -7,31 +7,21 @@
             text="Discover">
         </st-nav-item>
     } @else {
-        <st-nav-item [iconOutlined]="true"
-                     iconRight="eco"
-                     routerLink="/seeds"
+        <st-nav-item routerLink="/seeds"
                      text="Seeds">
         </st-nav-item>
-        <st-nav-item [iconOutlined]="true"
-                     iconRight="local_offer"
-                     routerLink="/gardens"
+        <st-nav-item routerLink="/gardens"
                      text="Gardens">
         </st-nav-item>
     }
-    <st-nav-item [iconOutlined]="true"
-                 [iconRight]="isMobile ? 'grain' : ''"
-                 routerLink="/seed"
+    <st-nav-item routerLink="/seed"
                  text="Seed">
     </st-nav-item>
-    <st-nav-item [iconOutlined]="true"
-                 [iconRight]="isMobile ? 'new_label' : ''"
-                 routerLink="/cultivate"
+    <st-nav-item routerLink="/cultivate"
                  text="Cultivate">
     </st-nav-item>
     @if (isMobile) {
-        <st-nav-item [iconOutlined]="true"
-                     iconRight="home"
-                     routerLink="/"
+        <st-nav-item routerLink="/"
                      text="Home">
         </st-nav-item>
     }

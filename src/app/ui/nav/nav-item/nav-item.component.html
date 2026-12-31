@@ -6,10 +6,6 @@
                 [routerLink]="routerLink"
                 routerLinkActive="st-nav-item-active">
                 <span [class.st-underline]="textUnderline">{{ text }}</span>
-                @if (iconRight) {
-                    <mat-icon [fontSet]="iconOutlined ? 'material-icons-outlined' : ''"
-                              class="st-nav-item-icon-right">{{ iconRight }}</mat-icon>
-                }
             </a>
         } @else if (icon && text) {
             <span [ngClass]="{'st-nav-item-disabled': disabled, 'st-nav-item-animated': true}">
@@ -25,10 +21,6 @@
         } @else if (text) {
             <a [ngClass]="{'st-nav-item-active': active}">
                 <span [class.st-underline]="textUnderline">{{ text }}</span>
-                @if (iconRight) {
-                    <mat-icon [fontSet]="iconOutlined ? 'material-icons-outlined' : ''"
-                              class="st-nav-item-icon-right">{{ iconRight }}</mat-icon>
-                }
             </a>
         } @else {
             <ng-content></ng-content>

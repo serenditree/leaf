@@ -15,7 +15,6 @@ export class NavItemComponent {
     private _text!: string;
     private _textUnderline!: false;
     private _icon!: string;
-    private _iconRight!: string;
     private _iconOutlined = false;
     private _iconClassList!: string[];
     private _routerLink!: string | null;
@@ -49,15 +48,6 @@ export class NavItemComponent {
     @Input()
     set icon(value: string) {
         this._icon = value;
-    }
-
-    get iconRight(): string {
-        return this._iconRight;
-    }
-
-    @Input()
-    set iconRight(value: string) {
-        this._iconRight = value;
     }
 
     get iconOutlined(): boolean {

@@ -5,24 +5,18 @@
                 <div class="st-menu-mobile-inner-menu">
                     <st-menu-main
                         align="right">
-                        <st-nav-item [iconOutlined]="true"
-                                     iconRight="info"
-                                     routerLink="/about"
+                        <st-nav-item routerLink="/about"
                                      text="About/Legal/Contact">
                         </st-nav-item>
-                        <st-nav-item [iconOutlined]="true"
-                                     iconRight="person"
-                                     routerLink="/user/settings"
+                        <st-nav-item routerLink="/user/settings"
                                      text="Settings">
                         </st-nav-item>
                         @if (!fenceService.isAuthenticated()) {
                             <st-nav-item (click)="fenceService.signInRedirect()"
-                                         iconRight="power_settings_new"
                                          text="Sign in">
                             </st-nav-item>
                         } @else {
                             <st-nav-item (click)="fenceService.signOut()"
-                                         iconRight="power_settings_new"
                                          text="Sign out">
                             </st-nav-item>
                         }
