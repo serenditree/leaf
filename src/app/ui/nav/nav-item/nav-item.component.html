@@ -10,7 +10,7 @@
         } @else if (icon && text) {
             <span [ngClass]="{'st-nav-item-disabled': disabled, 'st-nav-item-animated': true}">
                 <a>
-                    <em [ngClass]="['material-icons'].concat(iconClassList)">{{ icon }}</em>
+                    <mat-icon [ngClass]="iconClassList">{{ icon }}</mat-icon>
                     <span [class.st-underline]="textUnderline">{{ text }}</span>
                 </a>
             </span>

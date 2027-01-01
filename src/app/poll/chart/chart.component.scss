@@ -56,5 +56,8 @@ $st-chart-size: 120px;
 
 .material-icons.st-radio-label,
 .material-icons.st-chart-label {
+    width: auto;
+    height: auto;
     font-size: 20px !important;
+    vertical-align: -.23em !important; // centered on capital letters
 }

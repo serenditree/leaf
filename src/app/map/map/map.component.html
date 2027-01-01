@@ -4,7 +4,7 @@
     <st-indicator [show]="showIndicator" tooltip="the map you shall move"></st-indicator>
     <div class="st-map-container-overlay right">
         <button (click)="locate()" aria-label="locate me" class="st-button st-map-control" type="button">
-            <em class="material-icons st-map-control-icon">near_me</em>
+            <mat-icon class="st-map-control-icon">near_me</mat-icon>
         </button>
         <button
             #tooltip="matTooltip"
@@ -15,7 +15,7 @@
             aria-label="map attribution"
             class="st-button st-map-control st-map-control-info"
             type="button">
-            <em class="material-icons st-map-control-icon st-flip-vertically">priority_high</em>
+            <mat-icon class="st-map-control-icon st-flip-vertically">priority_high</mat-icon>
         </button>
     </div>
     @if (showSearchOverlay) {

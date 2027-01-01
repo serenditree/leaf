@@ -4,8 +4,8 @@
         [matTooltip]="tooltip"
         [ngClass]="{'st-indicator': true, 'st-pulse': progressActive}"
         matTooltipPosition="above">
-        <em [ngClass]="isGardenView ? 'st-garden-gray' : 'st-leaf-green'" class="material-icons">
+        <mat-icon [ngClass]="isGardenView ? 'st-garden-gray' : 'st-leaf-green'">
             {{ isGardenView ? 'local_offer' : 'eco' }}
-        </em>
+        </mat-icon>
     </div>
 }

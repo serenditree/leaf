@@ -15,8 +15,12 @@
 
 .st-seed-list-item-pointer {
     color: variables.$st-color-green-leaf;
-    overflow: hidden;
+    width: auto;
+    height: auto;
+    overflow: hidden !important; // clips the glyph while sliding
     margin: -3px 3px -3px -2px; // the padding of the glyph
+    position: relative;
+    top: -.08em; // centered on capital letters
 }
 
 .st-seed-list-item-badges {

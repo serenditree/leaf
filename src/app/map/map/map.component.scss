@@ -168,6 +168,8 @@ $st-map-control-left: -$st-map-control-size - $st-map-control-margin;
 }
 
 .material-icons.st-map-control-icon {
+    width: auto;
+    height: auto;
     font-size: inherit !important;
     line-height: $st-map-control-size !important;
 }

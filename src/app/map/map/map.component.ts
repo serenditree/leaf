@@ -32,6 +32,7 @@ import {Subscription} from 'rxjs';
 import {bbox, bezierSpline, lineString} from '@turf/turf';
 import {environment} from '../../../environments/environment';
 import {IndicatorComponent} from '../../ui/indicator/indicator/indicator.component';
+import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {FilterComponent} from '../../search/filter/filter.component';
 
@@ -43,7 +44,7 @@ setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url)
     styleUrls: ['./map.component.scss'],
     encapsulation: ViewEncapsulation.None, // styles for markers in MarkerService
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [IndicatorComponent, MatTooltip, FilterComponent]
+    imports: [IndicatorComponent, MatIcon, MatTooltip, FilterComponent]
 })
 export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     private readonly _mapService = inject(MapService);

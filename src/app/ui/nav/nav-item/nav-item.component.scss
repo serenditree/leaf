@@ -11,7 +11,9 @@
     font-weight: bold;
 }
 
-.st-nav-item-animated a > em {
+.st-nav-item-animated a > mat-icon {
+    width: auto;
+    height: auto;
     @include utils.st-polyfill-property(transition, 'all .2s ease-out');
     vertical-align: -.23em !important; // centered on capital letters
     margin-right: 3px;
@@ -21,7 +23,7 @@
     color: inherit !important;
 }
 
-.st-nav-item-animated:not(.st-nav-item-disabled) a:hover > em {
+.st-nav-item-animated:not(.st-nav-item-disabled) a:hover > mat-icon {
     @include utils.st-polyfill-property(transform, scale(1.5));
 }
 

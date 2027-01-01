@@ -1,6 +1,7 @@
 import {AbstractListItem} from '../../../ui/list/list/abstract-list-item';
 import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Garden} from '../../model/garden';
+import {MatIcon} from '@angular/material/icon';
 import {StEllipsisPipe} from '../../../utils/pipes/st-ellipsis.pipe';
 
 @Component({
@@ -8,7 +9,7 @@ import {StEllipsisPipe} from '../../../utils/pipes/st-ellipsis.pipe';
     templateUrl: './garden-list-item.component.html',
     styleUrls: ['./garden-list-item.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [StEllipsisPipe]
+    imports: [MatIcon, StEllipsisPipe]
 })
 export class GardenListItemComponent extends AbstractListItem<Garden> {
     get garden(): Garden {

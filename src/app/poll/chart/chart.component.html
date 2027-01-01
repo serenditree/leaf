@@ -17,7 +17,7 @@
                             [value]="i"
                             [disabled]="!isVotingAllowed"
                             class="st-radio-button">
-                            <em class="material-icons st-radio-label" [style.color]="legendColor(i)">label</em>
+                            <mat-icon class="st-radio-label" [style.color]="legendColor(i)">label</mat-icon>
                             {{ option.text }}
                         </mat-radio-button>
                     }
@@ -32,7 +32,7 @@
             <div class="st-chart-legend">
                 @for (option of pollOptions; track option; let i = $index) {
                     <div>
-                        <em class="material-icons st-chart-label" [style.color]="legendColor(i)">label</em>
+                        <mat-icon class="st-chart-label" [style.color]="legendColor(i)">label</mat-icon>
                         {{ option.text }}
                     </div>
                 }

@@ -20,6 +20,7 @@ import {StUtils} from '../../utils/st-utils';
 import {NgClass} from '@angular/common';
 import {MatRadioGroup, MatRadioButton} from '@angular/material/radio';
 import {ReactiveFormsModule, FormsModule} from '@angular/forms';
+import {MatIcon} from '@angular/material/icon';
 import {MatButton} from '@angular/material/button';
 
 @Component(
@@ -28,7 +29,7 @@ import {MatButton} from '@angular/material/button';
         templateUrl: './chart.component.html',
         styleUrls: ['./chart.component.scss'],
         changeDetection: ChangeDetectionStrategy.Eager,
-        imports: [NgClass, MatRadioGroup, ReactiveFormsModule, FormsModule, MatRadioButton, MatButton]
+        imports: [NgClass, MatRadioGroup, ReactiveFormsModule, FormsModule, MatRadioButton, MatButton, MatIcon]
     }
 )
 export class ChartComponent implements OnInit, OnDestroy {

@@ -25,4 +25,9 @@ $st-indicator-radius: 50%;
     @include utils.st-polyfill-property(border-radius, $st-indicator-radius)
 }
 
+.st-indicator mat-icon {
+    width: auto;
+    height: auto;
+}
+
 @include animations.st-pulse(1.4)

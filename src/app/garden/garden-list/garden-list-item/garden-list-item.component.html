@@ -1,9 +1,9 @@
 <article [id]="garden.id" class="st-seed-list-item">
     <p>
         @if (active) {
-            <em animate.enter="st-slide-enter-horizontal"
-                animate.leave="st-slide-leave-horizontal"
-                class="material-icons st-seed-list-item-pointer">arrow_forward</em>
+            <mat-icon animate.enter="st-slide-enter-horizontal"
+                      animate.leave="st-slide-leave-horizontal"
+                      class="st-seed-list-item-pointer">arrow_forward</mat-icon>
         }
         <strong>{{ garden.title }}</strong> by {{ garden.username }}
         <span class="st-seed-list-item-badges st-secondary-gray">
