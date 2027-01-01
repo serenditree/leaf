@@ -12,6 +12,7 @@ import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MenuMainComponent} from '../menu-main/menu-main.component';
 import {SearchComponent} from '../../../search/search/search.component';
+import {ThemeService} from '../../theme/service/theme.service';
 
 @Component(
     {
@@ -38,6 +39,7 @@ export class MenuTopComponent implements OnInit, OnDestroy {
     private readonly _searchService = inject(SearchService);
     private readonly _layoutService = inject(LayoutService);
     private readonly _menuService = inject(MenuService);
+    private readonly _themeService = inject(ThemeService);
     private readonly _router = inject(Router);
 
     private _showSearch = false;
@@ -57,6 +59,10 @@ export class MenuTopComponent implements OnInit, OnDestroy {
 
     get fenceService(): FenceService {
         return this._fenceService;
+    }
+
+    get themeService(): ThemeService {
+        return this._themeService;
     }
 
     ngOnInit(): void {

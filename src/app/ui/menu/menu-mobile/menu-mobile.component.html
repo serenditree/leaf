@@ -8,6 +8,9 @@
                         <st-nav-item routerLink="/about"
                                      text="About/Legal/Contact">
                         </st-nav-item>
+                        <st-nav-item (click)="themeService.toggle()"
+                                     [text]="themeService.isDark ? 'Light mode' : 'Dark mode'">
+                        </st-nav-item>
                         <st-nav-item routerLink="/user/settings"
                                      text="Settings">
                         </st-nav-item>
