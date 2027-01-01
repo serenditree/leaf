@@ -45,13 +45,13 @@ $st-animation-sharp-curve: cubic-bezier(0.4, 0.0, 0.6, 1);
     .st-slide-#{$direction} {
         display: grid;
         #{$property}: 0fr;
+        overflow: hidden;
     }
 
     // Expects a single child without margins, which would stay visible.
     .st-slide-#{$direction} > * {
         min-width: 0;
         min-height: 0;
-        overflow: hidden;
     }
 
     .st-slide-#{$direction}.is-active {
@@ -74,32 +74,29 @@ $st-animation-sharp-curve: cubic-bezier(0.4, 0.0, 0.6, 1);
 /**********************************************************************************************************************
  * SLIDE ENTER
  **********************************************************************************************************************/
-// Vertical slides expect a single child without margins, which would stay visible.
-@mixin st-slide-enter($direction, $duration: $st-animation-duration, $max-width: 1000px) {
+// Expects a single child without margins, which would stay visible.
+@mixin st-slide-enter($direction, $duration: $st-animation-duration) {
     $property: '';
-    $from: 0;
-    $to: $max-width;
+    $display: grid;
     @if $direction == vertical {
         $property: grid-template-rows;
-        $from: 0fr;
-        $to: 1fr;
     } @else if $direction == horizontal {
-        $property: max-width;
+        $property: grid-template-columns;
+        $display: inline-grid; // stays in line with text
     } @else {
         @error "st-slide-enter expects $direction to be 'vertical' or 'horizontal'";
     }
 
-    @if $direction == vertical {
-        .st-slide-enter-vertical,
-        .st-slide-leave-vertical {
-            display: grid;
-        }
+    .st-slide-enter-#{$direction},
+    .st-slide-leave-#{$direction} {
+        display: $display;
+        overflow: hidden;
+    }
 
-        .st-slide-enter-vertical > *,
-        .st-slide-leave-vertical > * {
-            min-height: 0;
-            overflow: hidden;
-        }
+    .st-slide-enter-#{$direction} > *,
+    .st-slide-leave-#{$direction} > * {
+        min-width: 0;
+        min-height: 0;
     }
 
     .st-slide-enter-#{$direction} {
@@ -111,10 +108,10 @@ $st-animation-sharp-curve: cubic-bezier(0.4, 0.0, 0.6, 1);
 
     @include utils.st-polyfill-keyframes(st-slide-enter-#{$direction}) {
         from {
-            #{$property}: $from;
+            #{$property}: 0fr;
         }
         to {
-            #{$property}: $to;
+            #{$property}: 1fr;
         }
     }
 
@@ -127,10 +124,10 @@ $st-animation-sharp-curve: cubic-bezier(0.4, 0.0, 0.6, 1);
 
     @include utils.st-polyfill-keyframes(st-slide-leave-#{$direction}) {
         from {
-            #{$property}: $to;
+            #{$property}: 1fr;
         }
         to {
-            #{$property}: $from;
+            #{$property}: 0fr;
         }
     }
 }

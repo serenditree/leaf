@@ -1,4 +1,4 @@
 @use "../../../seed/seed-list/seed-list-item/seed-list-item.component";
 @use "assets/styles/animations";
 
-@include animations.st-slide-enter(horizontal);
+@include animations.st-slide-enter(horizontal, 200ms);

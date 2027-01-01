@@ -2,7 +2,7 @@
 @use "assets/styles/media";
 @use "assets/styles/animations";
 
-@include animations.st-slide-enter(horizontal);
+@include animations.st-slide-enter(horizontal, 200ms);
 
 :host {
     display: block; // offsetTop of inline hosts is not reliable for scrolling

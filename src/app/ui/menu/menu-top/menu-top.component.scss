@@ -3,6 +3,7 @@
 @use "assets/styles/animations";
 
 @include animations.st-fade-enter();
+@include animations.st-slide-enter(horizontal);
 
 .st-menu-top {
     position: fixed;
@@ -122,6 +123,10 @@ $st-menu-top-home-font-size-gt-sm: variables.$st-font-size-h1 + 4px;
 
 .st-menu-top-icon-margin {
     margin-left: 9px !important;
+}
+
+.st-menu-top-account {
+    display: flex; // contains the margin of the item
 }
 
 .st-menu-top-top .mat-icon,
