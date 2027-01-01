@@ -6,8 +6,12 @@
     cursor: default !important;
 }
 
-:host-context(.st-dark) qrcode {
+qrcode {
     display: block;
-    padding: 8px;
+    line-height: 0; // no gap below the canvas
     background-color: #fff;
+}
+
+:host-context(.st-dark):not(.no-hover) qrcode {
+    background-color: transparent;
 }
