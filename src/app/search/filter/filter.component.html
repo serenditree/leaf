@@ -21,20 +21,24 @@
         }
         @if (showUserFilter) {
             <div animate.enter="st-slide-enter-vertical" animate.leave="st-slide-leave-vertical">
-                <mat-slide-toggle
-                    checked="true"
-                    (change)="resetUser()">
-                    User: &#47;{{ filter.username }}
-                </mat-slide-toggle>
+                <div>
+                    <mat-slide-toggle
+                        checked="true"
+                        (change)="resetUser()">
+                        User: &#47;{{ filter.username }}
+                    </mat-slide-toggle>
+                </div>
             </div>
         }
         @if (filter.tags) {
             <div animate.enter="st-slide-enter-vertical" animate.leave="st-slide-leave-vertical">
-                <mat-slide-toggle
-                    checked="true"
-                    (change)="resetTags()">
-                    Tag: {{ filter.tags | tags }}
-                </mat-slide-toggle>
+                <div>
+                    <mat-slide-toggle
+                        checked="true"
+                        (change)="resetTags()">
+                        Tag: {{ filter.tags | tags }}
+                    </mat-slide-toggle>
+                </div>
             </div>
         }
     </div>

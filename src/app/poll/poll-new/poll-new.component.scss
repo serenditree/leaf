@@ -2,3 +2,24 @@
 @use "assets/styles/animations";
 
 @include animations.st-slide-enter(vertical);
+
+// Moves the outer margins of the content out of the sliding child. They would not collapse while sliding.
+.st-poll {
+    margin: 15px 0 16px;
+
+    h2 {
+        margin-top: 0;
+    }
+
+    ul {
+        margin: 0;
+    }
+
+    li:first-child {
+        margin-top: 16px;
+    }
+
+    li:last-child {
+        margin-bottom: 0;
+    }
+}

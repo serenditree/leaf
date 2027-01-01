@@ -69,16 +69,18 @@
     </mat-autocomplete>
     <ul>
         @for (tag of tagsArray.controls; track tag; let tagIndex = $index) {
-            <li animate.enter="st-slide-vertical-enter" animate.leave="st-slide-vertical-leave">
-                <button (click)="removeTag(tagIndex)"
-                        aria-label="remove tag"
-                        class="st-button"
-                        matTooltip="remove tag"
-                        matTooltipShowDelay="700"
-                        type="button">
-                    <mat-icon>remove_circle</mat-icon>
-                </button>
-                #{{ tag.value }}
+            <li animate.enter="st-slide-enter-vertical" animate.leave="st-slide-leave-vertical">
+                <div>
+                    <button (click)="removeTag(tagIndex)"
+                            aria-label="remove tag"
+                            class="st-button"
+                            matTooltip="remove tag"
+                            matTooltipShowDelay="700"
+                            type="button">
+                        <mat-icon>remove_circle</mat-icon>
+                    </button>
+                    #{{ tag.value }}
+                </div>
             </li>
         }
     </ul>

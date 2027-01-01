@@ -2,6 +2,7 @@
 @use "assets/styles/media";
 @use "assets/styles/animations";
 
+@include animations.st-slide-enter(vertical);
 
 .flex-row {
     display: flex;
