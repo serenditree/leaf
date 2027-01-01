@@ -11,8 +11,8 @@
                         <st-nav-item (click)="themeService.toggle()"
                                      [text]="themeService.isDark ? 'Light mode' : 'Dark mode'">
                         </st-nav-item>
-                        <st-nav-item routerLink="/user/settings"
-                                     text="Settings">
+                        <st-nav-item routerLink="/user/account"
+                                     text="Account">
                         </st-nav-item>
                         @if (!fenceService.isAuthenticated()) {
                             <st-nav-item (click)="fenceService.signInRedirect()"

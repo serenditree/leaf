@@ -35,7 +35,7 @@ export class FenceService {
     private static readonly BASE_URL_USER_AUTH = StMaple.joinUrl(environment.API_BASE_URL_USER, 'auth');
     private static readonly BASE_URL_SEED_AUTH = StMaple.joinUrl(environment.API_BASE_URL_SEED, 'auth');
     private static readonly BASE_URL_POLL_AUTH = StMaple.joinUrl(environment.API_BASE_URL_POLL, 'auth');
-    private static readonly SETTINGS_PATH = '/user/settings';
+    private static readonly ACCOUNT_PATH = '/user/account';
     private static readonly PENDING_VERIFICATION_KEY = 'st-verification';
 
     private static readonly GREETING = new StGreetingPipe();
@@ -224,7 +224,7 @@ export class FenceService {
                 state: FenceService._randomString(),
                 nonce: FenceService._randomString(),
                 codeVerifier: FenceService._randomString(),
-                redirectUri: window.location.origin + FenceService.SETTINGS_PATH
+                redirectUri: window.location.origin + FenceService.ACCOUNT_PATH
             };
             const authorizationUrl = new URL(provider.authorizationEndpoint);
             authorizationUrl.searchParams.set('response_type', 'code');
@@ -412,10 +412,7 @@ export class FenceService {
 
                             this._principal = new Principal(+id!, username!);
 
-                            if (redirect !== FenceService.SETTINGS_PATH) {
-                                // The settings page already greets...
-                                this._messageService.info(FenceService.GREETING.transform(username ?? ''));
-                            }
+                            this._messageService.info(FenceService.GREETING.transform(username ?? ''));
                             observer.complete();
                             void this._router.navigate([redirect ?? '/']);
                         },

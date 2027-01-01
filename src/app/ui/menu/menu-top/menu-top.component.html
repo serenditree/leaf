@@ -36,14 +36,14 @@
             }
             @if (fenceService.isAuthenticated()) {
                 <st-nav-item [iconOutlined]="true"
-                             aria-label="settings"
+                             aria-label="account"
                              class="st-menu-top-icon-margin"
-                             icon="person"
-                             matTooltip="settings"
+                             icon="account_circle"
+                             matTooltip="account"
                              matTooltipPosition="below"
                              matTooltipShowDelay="1000"
                              role="link"
-                             routerLink="/user/settings"
+                             routerLink="/user/account"
                              routerLinkActive="st-leaf-green">
                 </st-nav-item>
                 <st-nav-item (click)="fenceService.signOut()"

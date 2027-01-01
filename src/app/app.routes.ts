@@ -1,3 +1,4 @@
+import {AccountComponent} from './user/account/account.component';
 import {AboutComponent} from './about/about/about.component';
 import {FenceGuard, FenceGuardChild} from './fence/feature/fence.guard';
 import {GardenComponent} from './garden/garden/garden.component';
@@ -9,7 +10,6 @@ import {SeedListComponent} from './seed/seed-list/seed-list/seed-list.component'
 import {SeedNewComponent} from './seed/seed-new/seed-new.component';
 import {SeedTrailComponent} from './seed/seed-trail/seed-trail.component';
 import {seedParentResolver} from './seed/feature/seed-parent.resolver';
-import {SettingsComponent} from './user/settings/settings.component';
 import {SignInComponent} from './fence/sign-in/sign-in.component';
 import {SignUpComponent} from './fence/sign-up/sign-up.component';
 
@@ -105,15 +105,15 @@ export const routes: Routes = [
     {
         path: 'user',
         pathMatch: 'full',
-        redirectTo: '/user/settings'
+        redirectTo: '/user/account'
     },
     {
         path: 'user',
         canActivateChild: [FenceGuardChild],
         children: [
             {
-                path: 'settings',
-                component: SettingsComponent,
+                path: 'account',
+                component: AccountComponent,
                 data: {
                     submenu: true
                 }

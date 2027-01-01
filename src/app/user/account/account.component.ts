@@ -14,13 +14,12 @@ import {MatCheckbox} from '@angular/material/checkbox';
 import {MatFormField} from '@angular/material/input';
 import {MatSelect} from '@angular/material/select';
 import {MatOption} from '@angular/material/autocomplete';
-import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
 
 @Component(
     {
-        selector: 'st-settings',
-        templateUrl: './settings.component.html',
-        styleUrls: ['./settings.component.scss'],
+        selector: 'st-account',
+        templateUrl: './account.component.html',
+        styleUrls: ['./account.component.scss'],
         changeDetection: ChangeDetectionStrategy.Eager,
         imports: [
             MatButton,
@@ -29,12 +28,11 @@ import {StGreetingPipe} from '../../utils/pipes/st-greeting.pipe';
             FormsModule,
             MatFormField,
             MatSelect,
-            MatOption,
-            StGreetingPipe
+            MatOption
         ]
     }
 )
-export class SettingsComponent implements OnInit, OnDestroy {
+export class AccountComponent implements OnInit, OnDestroy {
     private readonly _route = inject(ActivatedRoute);
     private readonly _router = inject(Router);
     private readonly _confirmDialog = inject(MatDialog);
@@ -81,10 +79,6 @@ export class SettingsComponent implements OnInit, OnDestroy {
 
     ngOnDestroy(): void {
         this._queryParamsSubscription.unsubscribe();
-    }
-
-    get username(): string {
-        return this._fenceService.getUsername() ?? '';
     }
 
     get isVerified(): boolean {
