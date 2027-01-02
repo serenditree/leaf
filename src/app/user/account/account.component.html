@@ -59,7 +59,7 @@
         </p>
     }
     <p>
-        <mat-checkbox [(ngModel)]="includeContributions">Select to delete all your contributions, too!</mat-checkbox>
+        <mat-checkbox [(ngModel)]="includeContributions">Delete all your contributions, too!</mat-checkbox>
     </p>
     <button (click)="delete()" color="accent" [disabled]="isVerified && !countryControl.value" mat-button>
         delete

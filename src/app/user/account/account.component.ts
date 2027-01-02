@@ -44,7 +44,7 @@ export class AccountComponent implements OnInit, OnDestroy {
     public readonly exportCount = UserService.EXPORT_COUNT;
     public countryControl = new UntypedFormControl(null, Validators.required);
     public providers: VerificationProvider[] = [];
-    public includeContributions = false;
+    public includeContributions = true;
 
     ngOnInit(): void {
         this._queryParamsSubscription = this._route.queryParams.subscribe((params) => {
